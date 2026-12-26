@@ -13,8 +13,8 @@
 <style>
 /*
   PLACEHOLDER BUILD
-  The remaining pictures on this page (sky plate, sky video, paper plane,
-  shell / pearl / capsule) are CSS or SVG placeholders.
+  The remaining pictures on this page (sky plate, sky video,
+  conch / pearl / capsule) are CSS or SVG placeholders.
   The About me photo is real: assets/portrait.jpg.
   The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
   and assets/butterfly_still.jpg.
@@ -36,7 +36,7 @@
   --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
   --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
   /* sizes below are overwritten by the script on load and on resize */
-  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
+  --u:1px; --n:1; --hfs:106px; --bh:53px; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
   --eo:cubic-bezier(.215,.61,.355,1); --eg:cubic-bezier(.25,.75,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -100,8 +100,10 @@ body.dark-nav .nav .btn:hover{background:var(--sparkle)}
 }
 .hw{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
 .hw span{display:inline-block;visibility:hidden}
-.icons i{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform,opacity}
-.icons svg{display:block;width:100%;height:100%}
+.blocks i{
+  position:absolute;left:0;top:0;height:var(--bh);border-radius:calc(var(--bh)*.22);
+  box-shadow:0 calc(var(--bh)*.14) calc(var(--bh)*.32) rgba(31,36,48,.14);opacity:0;will-change:transform,opacity;
+}
 .hero-sub{
   position:absolute;left:0;right:0;top:calc(41% + var(--hfs)*.82);padding:0 16px;text-align:center;
   font-size:max(14px,calc(var(--hfs)*.17));font-weight:400;letter-spacing:-.01em;line-height:1.4;
@@ -109,24 +111,31 @@ body.dark-nav .nav .btn:hover{background:var(--sparkle)}
 }
 .hero-sub .nw{white-space:nowrap}
 .hero-go{
-  position:absolute;left:50%;top:calc(41% + var(--hfs)*1.3 + 64px*var(--n));
-  width:max(48px,calc(56px*var(--n)));height:max(48px,calc(56px*var(--n)));margin:0 0 0 calc(max(48px,calc(56px*var(--n)))/-2);padding:0;
+  position:absolute;left:0;right:0;top:calc(41% + var(--hfs)*1.3 + 64px*var(--n));
+  width:max-content;margin:0 auto;padding:0;
+  display:flex;flex-direction:column;align-items:center;
+  border:0;border-radius:calc(12px*var(--n));background:none;color:var(--ink);font:inherit;
+  cursor:pointer;pointer-events:auto;opacity:0;will-change:transform,opacity;-webkit-tap-highlight-color:transparent;
+}
+.go-ring{
+  width:max(48px,calc(56px*var(--n)));height:max(48px,calc(56px*var(--n)));
   display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(31,36,48,.18);border-radius:50%;background:transparent;color:var(--ink);
-  cursor:pointer;pointer-events:auto;opacity:0;will-change:transform,opacity;
+  border:1px solid rgba(31,36,48,.18);border-radius:50%;
   transition:background .25s,color .25s;
 }
-.hero-go svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)));transform:rotate(90deg)}
-.hero-go span{display:flex;animation:goBob 1.6s ease-in-out infinite}
-.hero-go:hover,.hero-go:focus-visible{background:var(--ink);color:#F1ECEA}
-.hero-go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@keyframes goBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.plane{
-  position:absolute;left:0;top:0;width:calc(var(--u)*62);height:calc(var(--u)*62);
-  margin:calc(var(--u)*-31) 0 0 calc(var(--u)*-31);opacity:0;will-change:transform,opacity;
+.go-ring svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)));transform:rotate(90deg);transition:transform .25s}
+.go-ring span{display:flex;animation:goBob 1.6s ease-in-out infinite}
+.go-label{
+  margin-top:calc(10px*var(--n));font-size:max(12px,calc(13px*var(--n)));font-weight:500;line-height:1.3;
+  letter-spacing:.02em;color:var(--muted);white-space:nowrap;transition:color .25s;
 }
-/* PLACEHOLDER: paper plane (sprite crop [.594,.613,.891,.816] of the sticker sheet) */
-.plane svg{display:block;width:100%;height:100%;transform:rotate(-18deg);filter:drop-shadow(0 3px 4px rgba(31,36,48,.18))}
+@media (hover:hover) and (pointer:fine){
+  .hero-go:hover .go-ring{background:var(--ink);color:#F1ECEA}
+  .hero-go:hover .go-label{color:var(--ink)}
+  .hero-go:hover .go-ring svg{transform:translateY(3px) rotate(90deg)}
+}
+.hero-go:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@keyframes goBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 
@@ -150,16 +159,19 @@ body.m .process{top:17%}
   font-size:calc(var(--pfs)*.27);font-weight:400;color:#5B5A62;margin-top:calc(var(--pfs)*.42);line-height:1.35;
   opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo) .7s,transform .5s var(--eo) .7s;
 }
-.process .cta{
-  height:calc(var(--pfs)*.64);font-size:calc(var(--pfs)*.25);
-  padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);
-  margin-top:calc(var(--pfs)*.38);gap:calc(var(--pfs)*.12);
+.hint{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  height:max(24px,calc(var(--pfs)*.6));padding:0 calc(var(--pfs)*.36);margin-top:calc(var(--pfs)*.38);
+  border:1px solid rgba(31,36,48,.14);border-radius:999px;
+  font-size:max(12px,calc(var(--pfs)*.23));font-weight:500;letter-spacing:.02em;line-height:1;color:var(--muted);
   opacity:0;transform:translateY(8px);
-  transition:opacity .5s var(--eo) .85s,transform .5s var(--eo) .85s,background .25s;
+  transition:opacity .5s var(--eo) .85s,transform .5s var(--eo) .85s;
 }
-.process .cta svg{width:calc(var(--pfs)*.27);height:calc(var(--pfs)*.27)}
-.process.on .w,.process.on .sub,.process.on .cta{opacity:1;transform:none;filter:none}
-.process:not(.on) .w,.process:not(.on) .sub,.process:not(.on) .cta{transition:none}
+.hint i{font-style:normal;margin:0 .6em}
+.hint .tap{display:none}
+@media (hover:none){.hint .tap{display:inline}.hint .click{display:none}}
+.process.on .w,.process.on .sub,.process.on .hint{opacity:1;transform:none;filter:none}
+.process:not(.on) .w,.process:not(.on) .sub,.process:not(.on) .hint{transition:none}
 
 /* Cards: four typographic designs, repeated three times around the wheel */
 .cards{position:absolute;inset:0;z-index:2;--cw:235}
@@ -171,6 +183,7 @@ body.m .process{top:17%}
   border-radius:calc(var(--cw)*.075px);
   opacity:0;outline:none;will-change:transform,opacity;-webkit-tap-highlight-color:transparent;
 }
+.card{cursor:pointer}
 .card-face{
   display:flex;flex-direction:column;width:100%;height:100%;padding:calc(var(--cw)*.08px);
   border-radius:inherit;background:var(--kb);color:var(--kc);
@@ -182,6 +195,8 @@ body.m .process{top:17%}
     transform:translateY(calc(var(--cw)*-.03px));
     box-shadow:0 calc(var(--cw)*.08px) calc(var(--cw)*.2px) rgba(31,36,48,.3),inset 0 0 0 1px rgba(255,255,255,.18);
   }
+  .card:hover .k-arrow{background:var(--kc)}
+  .card:hover .k-arrow svg{stroke:var(--kb);transform:translate(1.5px,-1.5px)}
 }
 .card:focus-visible .card-face{outline:2px solid var(--ink);outline-offset:4px}
 .k-top{
@@ -197,7 +212,67 @@ body.m .process{top:17%}
 }
 .k-title .nb{white-space:nowrap}
 .k-rule{height:1px;background:currentColor;opacity:.35;margin:calc(var(--cw)*.06px) 0 calc(var(--cw)*.045px)}
-.k-proof{font-size:calc(var(--cw)*.055px);font-weight:400;line-height:1.2;white-space:nowrap;opacity:.8}
+.k-foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--cw)*.025px)}
+.k-proof{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;
+  font-size:calc(var(--cw)*.051px);font-weight:400;line-height:1.2;white-space:nowrap;opacity:.8;      /* a touch smaller than before, so every proof line fits beside the arrow */
+}
+.k-arrow{
+  flex:none;display:flex;align-items:center;justify-content:center;
+  width:calc(var(--cw)*.11px);height:calc(var(--cw)*.11px);
+  border:1.4px solid currentColor;border-radius:50%;opacity:.85;
+  transition:background .3s cubic-bezier(.25,.75,.2,1);
+}
+.k-arrow svg{
+  display:block;width:45%;height:45%;overflow:visible;
+  fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke .3s cubic-bezier(.25,.75,.2,1),transform .3s cubic-bezier(.25,.75,.2,1);
+}
+
+/* Living glyphs: every part has a rest state; .is-live (the centred or hovered card) eases to the loop's first frame, then loops */
+.gp{transition:fill-opacity .3s,stroke-dashoffset .3s,transform .3s,r .3s}
+.gf{fill:currentColor;fill-opacity:0}
+.gf.on{fill-opacity:1}
+.g-bl{transform-origin:29px 29px}
+.g-in{r:9px}
+.g-nd{transform-box:fill-box;transform-origin:center}
+.g-ln{stroke-dasharray:1;stroke-dashoffset:0}
+.card.is-live .g-progress .gf{fill-opacity:0;animation:3.2s linear .3s infinite}
+.card.is-live .g-progress .gf:nth-child(1){animation-name:gP1}
+.card.is-live .g-progress .gf:nth-child(2){animation-name:gP2}
+.card.is-live .g-progress .gf:nth-child(3){animation-name:gP3}
+.card.is-live .g-progress .gf:nth-child(4){animation-name:gP4}
+@keyframes gP1{0%{fill-opacity:0}8%,80%{fill-opacity:1}92%,100%{fill-opacity:0}}
+@keyframes gP2{0%,12%{fill-opacity:0}20%,80%{fill-opacity:1}92%,100%{fill-opacity:0}}
+@keyframes gP3{0%,24%{fill-opacity:0}32%,80%{fill-opacity:1}92%,100%{fill-opacity:0}}
+@keyframes gP4{0%,36%{fill-opacity:0}44%,80%{fill-opacity:1}92%,100%{fill-opacity:0}}
+/* blocks, in document order: top-left, top-right, bottom-left, bottom-right. The solid pair walks clockwise, .25s cross-fades */
+.card.is-live .g-blocks .gf{animation:3.2s linear .3s infinite}
+.card.is-live .g-blocks .gf:nth-child(1){fill-opacity:1;animation-name:gB1}
+.card.is-live .g-blocks .gf:nth-child(2){fill-opacity:0;animation-name:gB2}
+.card.is-live .g-blocks .gf:nth-child(3){fill-opacity:1;animation-name:gB4}
+.card.is-live .g-blocks .gf:nth-child(4){fill-opacity:0;animation-name:gB3}
+@keyframes gB1{0%,25%{fill-opacity:1}32.8%,75%{fill-opacity:0}82.8%,100%{fill-opacity:1}}
+@keyframes gB2{0%{fill-opacity:0}7.8%,50%{fill-opacity:1}57.8%,100%{fill-opacity:0}}
+@keyframes gB3{0%,25%{fill-opacity:0}32.8%,75%{fill-opacity:1}82.8%,100%{fill-opacity:0}}
+@keyframes gB4{0%{fill-opacity:1}7.8%,50%{fill-opacity:0}57.8%,100%{fill-opacity:1}}
+.card.is-live .g-bl{animation:gA1 3.6s ease-in-out .3s infinite}
+.card.is-live .g-in{animation:gA2 3.6s ease-in-out .3s infinite}
+@keyframes gA1{0%{transform:rotate(0deg)}40%,55%{transform:rotate(60deg)}95%,100%{transform:rotate(0deg)}}
+@keyframes gA2{0%{r:9px}40%,55%{r:4px}95%,100%{r:9px}}
+.card.is-live .g-ln{stroke-dashoffset:1;animation:3.2s linear .3s infinite}
+.card.is-live .g-ln.l1{animation-name:gN1}
+.card.is-live .g-ln.l2{animation-name:gN2}
+.card.is-live .g-nd{animation:3.2s ease-in-out .3s infinite}
+.card.is-live .g-nd.n1{animation-name:gN3}
+.card.is-live .g-nd.n2{animation-name:gN4}
+.card.is-live .g-nd.n3{animation-name:gN5}
+@keyframes gN1{0%{stroke-dashoffset:1}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes gN2{0%,25%{stroke-dashoffset:1}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes gN3{0%{transform:scale(1)}5%{transform:scale(1.35)}10%,100%{transform:scale(1)}}
+@keyframes gN4{0%,25%{transform:scale(1)}30%{transform:scale(1.35)}35%,100%{transform:scale(1)}}
+@keyframes gN5{0%,50%{transform:scale(1)}55%{transform:scale(1.35)}60%,100%{transform:scale(1)}}
+.cards.covered .gp{animation-play-state:paused!important}
 
 /* Sky panel */
 .sky{position:absolute;inset:0;z-index:6;visibility:hidden;overflow:hidden;background:var(--sky1)}
@@ -624,12 +699,14 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
-  .hero-go span{animation:none}
+  .go-ring span{animation:none}
+  .go-ring,.go-ring svg,.go-label{transition:none}
+  .hero-go:hover .go-ring svg{transform:rotate(90deg)}
   #story,#manifesto{height:auto}
   .stage{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;padding-top:100vh;padding-top:100svh}      /* the hero keeps the first screen to itself */
   .cards{position:relative;inset:auto;order:0;height:100vh;height:100svh;overflow:hidden}
   .process{position:relative;top:auto!important;order:1;padding:14vh 16px;opacity:1!important;visibility:visible!important}
-  .process .w,.sub,.process .cta{opacity:1;transform:none;filter:none;transition:none}
+  .process .w,.sub,.hint{opacity:1;transform:none;filter:none;transition:none}
   .sky{position:relative;inset:auto;order:2;height:100vh;height:100svh;visibility:visible!important;clip-path:none!important;opacity:1!important}
   .about{padding-top:calc(60px*var(--n))}
   .ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-dots i{opacity:1;transform:none;filter:none;transition:none}
@@ -644,7 +721,9 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   .pop{transform:rotate(var(--r,0deg)) scale(1);transition:none}
   .spacer{display:none}
   .rv{opacity:1;transform:none;transition:none}
-  .card-face{transition:none}
+  .card-face,.k-arrow,.k-arrow svg,.gp{transition:none}
+  .card:hover .k-arrow svg{transform:none}
+  .card.is-live .gp{animation:none!important}
   .faq-row{opacity:1;transform:none;transition:none}
   .faq-a,.faq-q,.faq-q svg{transition:none}
   .zh .w{opacity:1;transform:none;filter:none;transition:none}
@@ -662,13 +741,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="spark" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></symbol>
-  <!-- PLACEHOLDER: paper plane -->
-  <symbol id="plane" viewBox="0 0 100 100">
-    <path d="M6 28 94 50 40 56z" fill="#fff"/>
-    <path d="M40 56 94 50 30 80z" fill="#DCE3EE"/>
-    <path d="M40 56 30 80 47 63z" fill="#B4BFD2"/>
-  </symbol>
-  <!-- PLACEHOLDER: conch shell -->
+  <!-- PLACEHOLDER: conch -->
   <symbol id="conch" viewBox="0 0 107 100">
     <defs>
       <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6F1"/><stop offset=".55" stop-color="#F7CFC9"/><stop offset="1" stop-color="#E3A3A8"/></linearGradient>
@@ -698,28 +771,28 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   <header class="hero">
     <h1 class="headline" aria-label="Yasser Bodiat, Design Lead">
       <span class="hw" aria-hidden="true"></span>
-      <span class="icons" aria-hidden="true"></span>
+      <span class="blocks" aria-hidden="true"></span>
     </h1>
     <p class="hero-sub"><span class="nw">Design Leader.</span> <span class="nw">Design at Scale.</span> <span class="nw">Digital Product Specialist</span></p>
-    <button type="button" class="hero-go" data-go="cases" aria-label="Scroll to case studies"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
-    <div class="plane" aria-hidden="true"><svg><use href="#plane"/></svg></div>
+    <button type="button" class="hero-go" data-go="cases" aria-label="Scroll to see work"><span class="go-ring"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="go-label" aria-hidden="true">Scroll to see work</span></button>
   </header>
 
   <div class="stage">
     <div class="process" id="process">
       <h2>
-        <span class="w g">From</span>
-        <span class="w">research</span>
-        <span class="w chip" aria-hidden="true"><span class="chip-g"><i style="background:#E6D3BE"></i><i style="background:#C9A3A3"></i><i style="background:#5E6B7A"></i><i style="background:#F1ECEA"></i></span></span>
+        <span class="w g">Pick</span>
+        <span class="w g">a</span>
+        <span class="w">case</span>
+        <span class="w">study</span>
+        <span class="w chip" aria-hidden="true"><span class="chip-g"><i style="background:#E6D3BE"></i><i style="background:#C9A3A3"></i><i style="background:#5E6B7A"></i><i style="background:#F1ECEA"></i></span></span><br>
         <span class="w g">to</span>
-        <span class="w">roadmap</span><br>
-        <span class="w">built</span>
-        <span class="w g">through</span>
+        <span class="w g">see</span>
+        <span class="w g">the</span>
         <span class="w">real</span>
         <span class="w">process</span>
       </h2>
-      <p class="sub">Leading design across five insurance brands — from first audit to live product.</p>
-      <a class="btn cta" href="#case-studies" data-go="cases">View All Case Studies<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="sub">Each card opens the full story: the problem, the decisions, and what shipped.</p>
+      <p class="hint">Scroll to turn<i aria-hidden="true">·</i><span class="click">Click a card to open</span><span class="tap">Tap a card to open</span></p>
     </div>
 
     <div class="cards" id="case-studies"></div>
@@ -925,7 +998,7 @@ const smooth = finePointer && !reduced;
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
-const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $('.hero-sub'), heroGo = $('.hero-go');
+const hw = $('.hw'), blockLayer = $('.blocks'), heroSub = $('.hero-sub'), heroGo = $('.hero-go');
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
 const blackout = $('.blackout'), skyFade = $('.sky-fade');
@@ -948,7 +1021,7 @@ navLinks.forEach((a, i) => a.style.setProperty('--i', i));
 $$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
 $$('.zh').forEach(h => $$('.w', h).forEach((el, i) => el.style.setProperty('--i', i)));   // same recipe on the dark headlines
 
-/* ───────────── hero headline: characters + pixel icons ───────────── */
+/* ───────────── hero headline: characters + tone blocks ───────────── */
 const TEXT = 'YASSER BODIAT';
 const chars = [...TEXT].map(c => {
   const s = document.createElement('span');
@@ -956,40 +1029,33 @@ const chars = [...TEXT].map(c => {
   hw.appendChild(s);
   return s;
 });
-const PAL = { k: '#1F2430', b: '#7DA3BB', w: '#FFFFFF', p: '#DDAD95' };
-const ICONS = [
-  ['........k', '......kkb', '....kkwkb', '..kkwwkb.', 'kkwwwkbb.', '..kkkbb..', '....kb...', '....k....', '.........'], // plane
-  ['...kkk...', '..kbwbk..', '.kbwbwbk.', 'kbwbwbwbk', 'kwbwbwbwk', '.kbwbwbk.', '..kbbbk..', '...kkk...', '.........'], // shell
-  ['....k....', '....kb...', '....kbb..', '...wkbbb.', '..wwkbbb.', '....k....', 'kkkkkkkkk', '.kpppppk.', '..kkkkk..'], // boat
-  ['...kkk...', '..kbbbk..', '...kwk...', '...kbk...', '...kwk...', '...kbk...', '..kwwwk..', '..kbbbk..', '.kkkkkkk.'], // lighthouse
-  ['.........', '...kkk..k', '..kbbbkkk', '.kbwbbbbk', 'kbbbbbkkk', '.kbbbbk.k', '..kkkk...', '.........', '.........'], // fish
-  ['.........', '...kkk...', '..kbbbk..', '.kbwwbbk.', 'kbw..kbbk', 'kb....kbk', 'bbbbbbbbb', 'kkkkkkkkk', '.........'], // wave
-  ['....p....', '.p..k..p.', '...kpk...', '..kpppk..', 'pkpppppkp', '..kpppk..', '...kpk...', '.p..k..p.', '....p....']  // sun
-];
-const icons = ICONS.map(rows => {
+// seven rounded blocks in the card tones: [width × block height, colour]
+const BLOCKS = [[1, '#1F2A44'], [1.6, '#E6D3BE'], [1, '#C9A3A3'], [1, '#5E6B7A'], [1.6, '#1F2A44'], [1, '#E6D3BE'], [1, '#C9A3A3']];
+const INK = [31, 36, 48];
+const BRGB = BLOCKS.map(b => [1, 3, 5].map(k => parseInt(b[1].slice(k, k + 2), 16)));
+const blocks = BLOCKS.map(b => {
   const el = document.createElement('i');
-  let r = '';
-  rows.forEach((row, y) => [...row].forEach((c, x) => {
-    if (c !== '.') r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`;
-  }));
-  el.innerHTML = `<svg viewBox="0 0 9 9" shape-rendering="crispEdges">${r}</svg>`;
-  iconLayer.appendChild(el);
+  el.style.background = b[1];
+  blockLayer.appendChild(el);
   return el;
 });
-const NCH = chars.length, NIC = icons.length;
+const NCH = chars.length, NIC = blocks.length;
 const LETTERS = [...TEXT].filter(c => c !== ' ').length;           // non-space characters
-const MORPH_END = 1.9 + NCH * .22;                                 // the name is complete
-const SUB_T0 = MORPH_END + .14, SUB_T1 = SUB_T0 + .5;              // hero sub-line reveal
+const DROP_T0 = .35, DROP_GAP = .09;                               // block j drops in at DROP_T0 + j × DROP_GAP
+const MORPH_T0 = 1.3, MORPH_DT = .17;                              // one more character every MORPH_DT
+const MORPH_END = MORPH_T0 + NCH * MORPH_DT;                       // the name is complete
+const SUB_T0 = MORPH_END + .15, SUB_T1 = MORPH_END + .65;          // hero sub-line reveal
+const GO_T0 = MORPH_END + .45, GO_T1 = MORPH_END + .95;            // scroll cue reveal
 const lettersLeft = k => [...TEXT.slice(k)].filter(c => c !== ' ').length;
-const iconsAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
+const blocksAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
 
 /* ───────────── cards ───────────── */
-// glyphs: [width, height, shapes] — stroked with currentColor, fill none unless stated
+// glyphs: [width, height, shapes] — stroked with currentColor. Every animated part is a .gp; .gf parts fade between outline and solid
 const GLYPHS = {
-  progress: [96, 20, `<rect x="1" y="5" width="20" height="10" rx="5" fill="currentColor"/><rect x="26" y="5" width="20" height="10" rx="5" fill="currentColor"/><rect x="51" y="5" width="20" height="10" rx="5"/><rect x="76" y="5" width="20" height="10" rx="5"/>`],
-  blocks: [56, 56, `<rect x="2" y="2" width="23" height="23" rx="4" fill="currentColor"/><rect x="31" y="2" width="23" height="23" rx="4"/><rect x="2" y="31" width="23" height="23" rx="4"/><rect x="31" y="31" width="23" height="23" rx="4" fill="currentColor"/>`],
-  aperture: [58, 58, `<circle cx="29" cy="29" r="26"/><circle cx="29" cy="29" r="9"/><path d="M29 3 L38 22 M55 29 L36 33 M29 55 L20 36 M3 29 L22 25"/>`],
-  nodes: [70, 50, `<path d="M12 38 L35 12 L58 38"/><circle cx="12" cy="38" r="7" fill="currentColor" stroke="none"/><circle cx="35" cy="12" r="7" fill="currentColor" stroke="none"/><circle cx="58" cy="38" r="7" fill="currentColor" stroke="none"/>`]
+  progress: [96, 20, `<rect class="gp gf on" x="1" y="5" width="20" height="10" rx="5"/><rect class="gp gf on" x="26" y="5" width="20" height="10" rx="5"/><rect class="gp gf" x="51" y="5" width="20" height="10" rx="5"/><rect class="gp gf" x="76" y="5" width="20" height="10" rx="5"/>`],
+  blocks: [56, 56, `<rect class="gp gf on" x="2" y="2" width="23" height="23" rx="4"/><rect class="gp gf" x="31" y="2" width="23" height="23" rx="4"/><rect class="gp gf" x="2" y="31" width="23" height="23" rx="4"/><rect class="gp gf on" x="31" y="31" width="23" height="23" rx="4"/>`],
+  aperture: [58, 58, `<circle cx="29" cy="29" r="26"/><circle class="gp g-in" cx="29" cy="29" r="9"/><path class="gp g-bl" d="M29 3 L38 22 M55 29 L36 33 M29 55 L20 36 M3 29 L22 25"/>`],
+  nodes: [70, 50, `<path class="gp g-ln l1" pathLength="1" d="M12 38 L35 12"/><path class="gp g-ln l2" pathLength="1" d="M35 12 L58 38"/><circle class="gp g-nd n1" cx="12" cy="38" r="7" fill="currentColor" stroke="none"/><circle class="gp g-nd n2" cx="35" cy="12" r="7" fill="currentColor" stroke="none"/><circle class="gp g-nd n3" cx="58" cy="38" r="7" fill="currentColor" stroke="none"/>`]
 };
 const DESIGNS = [
   { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign', page: 'sales.html',
@@ -1015,15 +1081,41 @@ const cards = Array.from({ length: NC }, (_, i) => {
   else { el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; }
   el.innerHTML = `<span class="card-face">` +
     `<span class="k-top"><span>${d.n}</span><span>${d.tag}</span></span>` +
-    `<span class="k-glyph"><svg viewBox="0 0 ${gw} ${gh}" style="--gw:${(gw / 235).toFixed(4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg></span>` +
+    `<span class="k-glyph"><svg class="g-${d.glyph}" viewBox="0 0 ${gw} ${gh}" style="--gw:${(gw / 235).toFixed(4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg></span>` +
     `<span class="k-title"><span>${d.title}</span></span>` +
     `<span class="k-rule"></span>` +
-    `<span class="k-proof">${d.proof}</span>` +
+    `<span class="k-foot"><span class="k-proof">${d.proof}</span><span class="k-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 L11 5 M6 5 H11 V10"/></svg></span></span>` +
     `</span>`;
   cardsEl.appendChild(el);
   return el;
 });
 const disp = cards.map(() => [0, 0, 0, 1, 0]);
+
+// living glyphs: a card is live while it is hovered or sits at the centre of the wheel
+const GP_PROPS = ['fillOpacity', 'strokeDashoffset', 'transform', 'r'];
+const cardLive = cards.map(() => false), cardHover = cards.map(() => false);
+const cardParts = cards.map(el => $$('.gp', el));
+function setLive(i, on) {
+  if (cardLive[i] === on) return;
+  cardLive[i] = on;
+  const el = cards[i];
+  if (on) { el.classList.add('is-live'); return; }
+  // hold every part where its loop left it, drop the loop, then let go: the parts ease back to rest instead of snapping
+  const parts = cardParts[i];
+  const held = parts.map(g => { const cs = getComputedStyle(g); return GP_PROPS.map(k => cs[k]); });
+  parts.forEach((g, j) => {
+    g.style.transition = 'none';
+    GP_PROPS.forEach((k, m) => { if (held[j][m]) g.style[k] = held[j][m]; });
+  });
+  el.classList.remove('is-live');
+  if (parts[0]) void getComputedStyle(parts[0]).fillOpacity;
+  parts.forEach(g => { g.style.transition = ''; GP_PROPS.forEach(k => { g.style[k] = ''; }); });
+}
+if (finePointer && !reduced) cards.forEach((el, i) => {
+  el.addEventListener('pointerenter', () => { cardHover[i] = true; });
+  el.addEventListener('pointerleave', () => { cardHover[i] = false; });
+});
+const LIVE_P0 = .235, LIVE_P1 = .62;      // the wheel is formed and on screen
 
 /* ───────────── manifesto track ───────────── */
 (() => {
@@ -1071,7 +1163,7 @@ const disp = cards.map(() => [0, 0, 0, 1, 0]);
 const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 
 /* ───────────── layout / scaling ───────────── */
-let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, ic = 66, navH = 86;
+let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, bh = 53, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
 let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [], flyF = [0, 0, 1, 0], flyC = [0, 0, 1, 0];
 let careerTop = 0, careerOn = false;
@@ -1110,7 +1202,8 @@ function layout() {
   u = Math.min(W / 1440, H / 800);
   n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
   hfs = mobile ? Math.min(W * .12, H * .09) : Math.min(W * .074, H * .135);
-  ic = hfs * .62;
+  bh = hfs * .5;
+  blocks.forEach((el, i) => { el.style.width = (BLOCKS[i][0] * bh).toFixed(2) + 'px'; });
   const pfs = mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062);
   const sfs = mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078);
   const mfs = mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1);
@@ -1118,7 +1211,7 @@ function layout() {
   navH = 86 * n;
   const set = (k, v) => root.style.setProperty(k, v);
   set('--u', u + 'px'); set('--n', n);
-  set('--hfs', hfs + 'px'); set('--ic', ic + 'px');
+  set('--hfs', hfs + 'px'); set('--bh', bh + 'px');
   set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px');
   set('--flyh', (mobile ? W * 1.0125 : Math.min(H * .92, W * .56)) + 'px');
   // butterfly poses: [x, y, scale, opacity] of the box centre
@@ -1130,7 +1223,7 @@ function layout() {
   }
   cardsEl.style.setProperty('--cw', cw);
 
-  // scroll button: 64n under the sub-line (which can wrap), kept clear of the bottom of the screen
+  // scroll cue: 64n under the sub-line (which can wrap), kept clear of the bottom of the screen
   const goS = heroGo.offsetHeight;
   heroGo.style.top = Math.max(heroSub.offsetTop + heroSub.offsetHeight + 12, Math.min(heroSub.offsetTop + heroSub.offsetHeight + 64 * n, H - goS - 24)) + 'px';
 
@@ -1172,22 +1265,27 @@ function docTop(el) {
   return y;
 }
 
-/* ───────────── hero: icon-to-letter morph ───────────── */
+/* ───────────── hero: block-to-letter morph ───────────── */
+const blockW = i => BLOCKS[i][0] * bh;
 function headState(k) {
-  const m = iconsAt(k);
-  const gap = ic * .2;
+  const m = blocksAt(k), first = NIC - m;
   const L = charOff[k] + (k === NCH ? hfs * .035 : 0);   // trailing tracking does not count toward the ink width
-  const G = k > 0 && m > 0 ? gap * 1.6 : 0;
-  const iw = m ? m * ic + (m - 1) * gap : 0;
-  const x0 = (W - (L + G + iw)) / 2;
-  return { m, x0, ix: x0 + charOff[k] + G };
+  const G = k > 0 && m > 0 ? bh * .32 + hfs * .035 : 0;  // .32 × bh of clear space after the last letter's ink
+  let bwid = m ? (m - 1) * bh * .2 : 0;
+  for (let i = first; i < NIC; i++) bwid += blockW(i);
+  const x0 = (W - (L + G + bwid)) / 2;
+  return { first, x0, ix: x0 + charOff[k] + G };
 }
-const iconX = (S, i) => S.ix + (i - (NIC - S.m)) * (ic * 1.2);
+function blockX(S, i) {
+  let x = S.ix;
+  for (let j = S.first; j < i; j++) x += blockW(j) + bh * .2;
+  return x;
+}
 
 function heroUpdate(t) {
-  const mt = (t - 1.9) / .22;
+  const mt = (t - MORPH_T0) / MORPH_DT;
   const s = clamp(Math.floor(mt), 0, NCH);
-  const f = t < 1.9 || s >= NCH ? 0 : mt - s;
+  const f = t < MORPH_T0 || s >= NCH ? 0 : mt - s;
   const A = headState(s), B = headState(Math.min(s + 1, NCH));
   const g = eGlide(f);
   const rowX = lerp(A.x0, B.x0, g);
@@ -1201,46 +1299,25 @@ function heroUpdate(t) {
     } else c.style.visibility = 'hidden';
   }
   for (let i = 0; i < NIC; i++) {
-    const el = icons[i];
-    const aliveA = i >= NIC - A.m, aliveB = i >= NIC - B.m;
-    if (!aliveA) { el.style.opacity = 0; continue; }
-    const t0 = i === 0 ? 1.27 : 1.27 + .03 + (i - 1) * .07;
-    let op = i === 0 ? seg(t, t0, t0 + .06) : seg(t, t0, t0 + .12);
-    let sx = i === 0 ? 1 : backOut(seg(t, t0, t0 + .32)), sc = sx, rot = 0, bright = 1, x;
-    if (aliveB) x = lerp(iconX(A, i), iconX(B, i), g);
+    const el = blocks[i];
+    if (i < A.first) { el.style.opacity = 0; continue; }
+    const t0 = DROP_T0 + i * DROP_GAP;
+    let op = seg(t, t0, t0 + .12), sx = 1, sc = 1, rot = 0, col = BLOCKS[i][1], x;
+    const y = -bh / 2 - bh * 1.2 * (1 - backOut(seg(t, t0, t0 + .45), 1.2));      // drops in from above, with a small overshoot
+    if (i >= B.first) x = lerp(blockX(A, i), blockX(B, i), g);
     else {
-      // this icon is consumed by the letter that is appearing: squash into an ink stroke
-      const letterMid = B.x0 + charOff[s] + (charOff[s + 1] - charOff[s] - ic) / 2;
-      x = lerp(iconX(A, i), letterMid, g);
+      // this block is consumed by the letter that is appearing: it collapses into an ink stroke
+      const letterMid = B.x0 + charOff[s] + (charOff[s + 1] - charOff[s] - blockW(i)) / 2;
+      x = lerp(blockX(A, i), letterMid, g);
       const a = seg(f, 0, .45), b = seg(f, .45, 1);
-      sc = lerp(1, .16, a); sx = lerp(1, 1.25, a);
-      rot = -28 * a - 62 * b; bright = 1 - a; op *= 1 - b;
+      sc = lerp(1, .2, a); sx = lerp(1, 1.1, a);
+      rot = -28 * a - 62 * b; op *= 1 - b;
+      col = `rgb(${BRGB[i].map((v, k) => Math.round(lerp(v, INK[k], a))).join(',')})`;
     }
     el.style.opacity = op;
-    el.style.filter = bright < 1 ? `brightness(${bright})` : '';
-    el.style.transform = `translate3d(${x}px,${-ic / 2}px,0) rotate(${rot}deg) scale(${sx},${sc})`;
+    el.style.background = col;
+    el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${sx},${sc})`;
   }
-}
-
-/* ───────────── hero: paper plane flight ───────────── */
-const PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5],
-  [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
-function planeUpdate(t) {
-  if (t < .33 || t > 1.33) { planeEl.style.opacity = 0; return; }
-  const S0 = headState(0);
-  const pts = PATH.map(p => [p[0], p[1] / 100 * W, p[2] / 100 * H]);
-  pts.push([1.27, iconX(S0, 0) + ic / 2, H * .41]);
-  const tt = Math.min(t, 1.27);
-  let j = 0;
-  while (j < pts.length - 2 && tt > pts[j + 1][0]) j++;
-  const p0 = pts[Math.max(0, j - 1)], p1 = pts[j], p2 = pts[j + 1], p3 = pts[Math.min(pts.length - 1, j + 2)];
-  const v = clamp((tt - p1[0]) / (p2[0] - p1[0]));
-  const cr = k => .5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * v + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * v * v + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * v * v * v);
-  const dcr = k => .5 * ((-p0[k] + p2[k]) + 2 * (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * v + 3 * (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * v * v);
-  const ang = Math.atan2(dcr(2), dcr(1)) * DEG + 18;
-  const out = seg(t, 1.27, 1.33);
-  planeEl.style.opacity = 1 - out;
-  planeEl.style.transform = `translate3d(${cr(1)}px,${cr(2)}px,0) rotate(${ang}deg) scale(${lerp(1, .6, out)})`;
 }
 
 /* ───────────── card targets ───────────── */
@@ -1396,7 +1473,6 @@ function frame(now) {
   // hero intro (time-based)
   if (!heroDone) {
     heroUpdate(t);
-    planeUpdate(t);
     if (t > MORPH_END + .2) heroDone = true;
   }
   // hero headline fades out before it reaches the nav (it scrolls natively, so use the real scroll)
@@ -1408,13 +1484,14 @@ function frame(now) {
   const subIn = eOut(seg(t, SUB_T0, SUB_T1));
   heroSub.style.opacity = subIn * headFade;
   heroSub.style.transform = `translate3d(0,${(8 * (1 - subIn)).toFixed(2)}px,0)`;
-  // scroll button: enters after the sub-line, leaves with the headline
-  const goIn = eOut(seg(t, SUB_T1 + .2, SUB_T1 + .7));
-  heroGo.style.opacity = goIn * headFade;
-  heroGo.style.transform = `translate3d(0,${(8 * (1 - goIn)).toFixed(2)}px,0)`;
-  heroGo.style.visibility = goIn * headFade < .01 ? 'hidden' : 'visible';
 
   const p = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, storyH - H));
+
+  // scroll cue (arrow + label): enters after the sub-line, is gone as soon as the visitor starts scrolling
+  const goIn = eOut(seg(t, GO_T0, GO_T1)), goOp = goIn * headFade * (1 - seg(p, 0, .02));
+  heroGo.style.opacity = goOp;
+  heroGo.style.transform = `translate3d(0,${(6 * (1 - goIn)).toFixed(2)}px,0)`;
+  heroGo.style.visibility = goOp < .01 ? 'hidden' : 'visible';
 
   // cards
   const direct = reduced || snapCards;
@@ -1439,6 +1516,13 @@ function frame(now) {
   snapCards = false;
 
   if (!reduced) {
+    // living glyphs: the centred card of the wheel, plus any hovered card
+    const wheelOn = p >= LIVE_P0 && p <= LIVE_P1 && skyP < .999, rot = wheelRot(p);
+    for (let i = 0; i < NC; i++) {
+      const s = (((i + rot + 6) % NC) + NC) % NC - 6;
+      setLive(i, (cardHover[i] && disp[i][4] > .5) || (wheelOn && Math.abs(s) < .5));
+    }
+
     // process block
     if (p < .05) {
       processEl.style.opacity = 0; processEl.style.visibility = 'hidden';
