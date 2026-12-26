@@ -230,11 +230,10 @@ body.m .process{top:17%}
 }
 
 /* Living glyphs: every part has a rest state; .is-live (the centred or hovered card) eases to the loop's first frame, then loops */
-.gp{transition:fill-opacity .3s,stroke-dashoffset .3s,transform .3s,r .3s}
+.gp{transition:fill-opacity .3s,stroke-dashoffset .3s,transform .3s}
 .gf{fill:currentColor;fill-opacity:0}
 .gf.on{fill-opacity:1}
-.g-bl{transform-origin:29px 29px}
-.g-in{r:9px}
+.g-sun{transform-box:fill-box;transform-origin:center}
 .g-nd{transform-box:fill-box;transform-origin:center}
 .g-ln{stroke-dasharray:1;stroke-dashoffset:0}
 .card.is-live .g-progress .gf{fill-opacity:0;animation:3.2s linear .3s infinite}
@@ -256,10 +255,12 @@ body.m .process{top:17%}
 @keyframes gB2{0%{fill-opacity:0}7.8%,50%{fill-opacity:1}57.8%,100%{fill-opacity:0}}
 @keyframes gB3{0%,25%{fill-opacity:0}32.8%,75%{fill-opacity:1}82.8%,100%{fill-opacity:0}}
 @keyframes gB4{0%{fill-opacity:1}7.8%,50%{fill-opacity:0}57.8%,100%{fill-opacity:1}}
-.card.is-live .g-bl{animation:gA1 3.6s ease-in-out .3s infinite}
-.card.is-live .g-in{animation:gA2 3.6s ease-in-out .3s infinite}
-@keyframes gA1{0%{transform:rotate(0deg)}40%,55%{transform:rotate(60deg)}95%,100%{transform:rotate(0deg)}}
-@keyframes gA2{0%{r:9px}40%,55%{r:4px}95%,100%{r:9px}}
+/* image: the picture generates. The sun pops and fills, then the hills fill; both empty again before the loop repeats */
+.card.is-live .g-image .gf{fill-opacity:0}
+.card.is-live .g-sun{animation:gI1 3.6s ease-in-out .3s infinite}
+.card.is-live .g-hill{animation:gI2 3.6s ease-in-out .3s infinite}
+@keyframes gI1{0%{fill-opacity:0;transform:scale(1)}7%{transform:scale(1.3)}14%,80%{fill-opacity:1;transform:scale(1)}92%,100%{fill-opacity:0;transform:scale(1)}}
+@keyframes gI2{0%,18%{fill-opacity:0}32%,80%{fill-opacity:1}92%,100%{fill-opacity:0}}
 .card.is-live .g-ln{stroke-dashoffset:1;animation:3.2s linear .3s infinite}
 .card.is-live .g-ln.l1{animation-name:gN1}
 .card.is-live .g-ln.l2{animation-name:gN2}
@@ -758,6 +759,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   <div class="links">
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
     <a href="#case-studies" data-go="cases" data-sec="cases">Case Studies</a>
+    <a href="#about" data-go="about" data-sec="about">About me</a>
     <a href="#manifesto" data-go="manifesto" data-sec="manifesto">Manifesto</a>
     <a href="#career" data-go="career" data-sec="career">Career</a>
     <a href="#faq" data-go="faq" data-sec="faq">FAQ</a>
@@ -1054,7 +1056,7 @@ const blocksAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
 const GLYPHS = {
   progress: [96, 20, `<rect class="gp gf on" x="1" y="5" width="20" height="10" rx="5"/><rect class="gp gf on" x="26" y="5" width="20" height="10" rx="5"/><rect class="gp gf" x="51" y="5" width="20" height="10" rx="5"/><rect class="gp gf" x="76" y="5" width="20" height="10" rx="5"/>`],
   blocks: [56, 56, `<rect class="gp gf on" x="2" y="2" width="23" height="23" rx="4"/><rect class="gp gf" x="31" y="2" width="23" height="23" rx="4"/><rect class="gp gf" x="2" y="31" width="23" height="23" rx="4"/><rect class="gp gf on" x="31" y="31" width="23" height="23" rx="4"/>`],
-  aperture: [58, 58, `<circle cx="29" cy="29" r="26"/><circle class="gp g-in" cx="29" cy="29" r="9"/><path class="gp g-bl" d="M29 3 L38 22 M55 29 L36 33 M29 55 L20 36 M3 29 L22 25"/>`],
+  image: [58, 50, `<rect x="2" y="3" width="54" height="44" rx="8"/><circle class="gp gf on g-sun" cx="41" cy="17" r="5.5"/><path class="gp gf on g-hill" d="M10 39 L22 24 L30 33 L36 27 L48 39 Z"/>`],
   nodes: [70, 50, `<path class="gp g-ln l1" pathLength="1" d="M12 38 L35 12"/><path class="gp g-ln l2" pathLength="1" d="M35 12 L58 38"/><circle class="gp g-nd n1" cx="12" cy="38" r="7" fill="currentColor" stroke="none"/><circle class="gp g-nd n2" cx="35" cy="12" r="7" fill="currentColor" stroke="none"/><circle class="gp g-nd n3" cx="58" cy="38" r="7" fill="currentColor" stroke="none"/>`]
 };
 const DESIGNS = [
@@ -1062,7 +1064,7 @@ const DESIGNS = [
     title: 'Sales journey<br>redesign', proof: '−66% steps · CEO-approved', label: 'case study 01' },
   { n: '02', bg: '#E6D3BE', fg: '#1F2430', tag: 'Case study', glyph: 'blocks', name: '100 Blocks design system', page: '100-blocks.html',
     title: '100 Blocks<br>design system', proof: '5 brands, 1 language', label: 'case study 02' },
-  { n: '03', bg: '#C9A3A3', fg: '#1F2430', tag: 'Case study', glyph: 'aperture', name: 'In-house AI imagery',
+  { n: '03', bg: '#C9A3A3', fg: '#1F2430', tag: 'Case study', glyph: 'image', name: 'In-house AI imagery',
     title: '<span class="nb">In-house</span> AI<br>imagery', proof: 'Agency standard, no agency', label: 'case study 03' },
   { n: '04', bg: '#5E6B7A', fg: '#FFFFFF', tag: 'Leadership', glyph: 'nodes', name: 'How I lead',
     title: 'How I lead', proof: 'Lead the person, not the role', label: 'leadership' }
@@ -1092,7 +1094,7 @@ const cards = Array.from({ length: NC }, (_, i) => {
 const disp = cards.map(() => [0, 0, 0, 1, 0]);
 
 // living glyphs: a card is live while it is hovered or sits at the centre of the wheel
-const GP_PROPS = ['fillOpacity', 'strokeDashoffset', 'transform', 'r'];
+const GP_PROPS = ['fillOpacity', 'strokeDashoffset', 'transform'];
 const cardLive = cards.map(() => false), cardHover = cards.map(() => false);
 const cardParts = cards.map(el => $$('.gp', el));
 function setLive(i, on) {
@@ -1423,9 +1425,11 @@ function jump(y) {
   scrollTo(0, y);
 }
 const CASES_P = .24;      // wheel formed, 01 centred
+const ABOUT_P = .76;      // sky panel full, About me showing, before the zoom into the stat card
 const targets = {
   top: () => 0,
   cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
+  about: () => reduced ? sky.getBoundingClientRect().top + scrollY : storyTop + ABOUT_P * (storyH - H),
   manifesto: () => manTop,
   career: () => careerTop,
   faq: () => faqTop,
@@ -1584,7 +1588,7 @@ function frame(now) {
     }
 
     const mid = real + H * .5;
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto' : p >= .09 ? 'cases' : 'home');
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto' : p >= .62 ? 'about' : p >= .09 ? 'cases' : 'home');
     setDark(p > .985 || real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real + navH >= faqTop);
   } else {
@@ -1592,7 +1596,7 @@ function frame(now) {
     setDark(real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real >= manTop - navH * .5);
     setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto'
-      : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
+      : sky.getBoundingClientRect().top <= H * .5 ? 'about' : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
     // no dive: the sky panel cross-fades to the dark colour as it scrolls away
     skyFade.style.opacity = seg(-sky.getBoundingClientRect().top, H * .3, H * .9);
   }
@@ -1776,7 +1780,7 @@ if (document.fonts && document.fonts.ready) {
 }
 addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
 // arriving from a case-study page with a section hash: land on that part of the story
-const hashGo = { '#top': 'top', '#case-studies': 'cases', '#manifesto': 'manifesto', '#career': 'career', '#faq': 'faq', '#contact': 'contact' }[location.hash];
+const hashGo = { '#top': 'top', '#case-studies': 'cases', '#about': 'about', '#manifesto': 'manifesto', '#career': 'career', '#faq': 'faq', '#contact': 'contact' }[location.hash];
 if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
 // arriving with #case-02 (to 04): the wheel, turned so that card sits in the centre (each turn step is a quarter of p .30 to .57)
 const caseGo = /^#case-0([1-4])$/.exec(location.hash);
