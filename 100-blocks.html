@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>100 Blocks — Case study — Yasser Bodiat</title>
-<meta name="description" content="100 Blocks: one block library for five insurance brands. 10 block families, 5 colour themes, live in production on Auto &amp; General.">
+<meta name="description" content="100 Blocks: one block library for five insurance brands. 10 block families, 5 colour themes, live in production on Auto&amp;General.">
 <meta property="og:title" content="100 Blocks — Case study — Yasser Bodiat">
-<meta property="og:description" content="One block library for five insurance brands. Live in production on Auto &amp; General.">
+<meta property="og:description" content="One block library for five insurance brands. Live in production on Auto&amp;General.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F1ECEA">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -408,42 +408,106 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
   --c-sub:var(--subg);--c-trk:var(--trk);
 }
 #system .lab{align-self:center;margin:0}
-#system .sy-found .lab,#system .sy-kid .lab{align-self:flex-start}
 #system .sy-carry{margin-top:calc(56px*var(--n))}
 .sy-h{font-size:var(--tfs);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin:calc(18px*var(--n)) 0 0;max-width:calc(760px*var(--n))}
 .sy-h .g{color:var(--muted)}
 .sy-intro{font-size:max(15px,calc(17px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;max-width:calc(620px*var(--n));margin-top:calc(14px*var(--n))}
-.sy-dia{margin-top:calc(44px*var(--n));width:100%;display:flex;flex-direction:column;align-items:center}
-.sy-src{
-  width:calc(300px*var(--n));min-width:230px;max-width:100%;text-align:left;background:var(--ink);color:#F1ECEA;
-  border-radius:calc(20px*var(--n));padding:calc(20px*var(--n)) calc(24px*var(--n));
-}
-.sy-small{display:flex;align-items:center;gap:calc(8px*var(--n));font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:#D9D4D3}
-.sy-small i{width:max(7px,calc(8px*var(--n)));height:max(7px,calc(8px*var(--n)));border-radius:50%;background:var(--accent);flex:none}
-.sy-t{font-size:max(19px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-top:.35em}
-.sy-s{font-size:max(14px,calc(15px*var(--n)));font-weight:400;line-height:1.35;margin-top:.3em;color:var(--subg)}
-.sy-src .sy-s{color:#C9C5C6}
-/* connector: a 1px line ending in a dot */
-.sy-con{position:relative;width:1px;height:calc(36px*var(--n));min-height:26px;background:rgba(31,36,48,.35);flex:none}
-.sy-con::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin:0 0 -3px -3.5px;border-radius:50%;background:var(--ink)}
 .sy-card{background:var(--card);border:1px solid var(--card-line);border-radius:calc(20px*var(--n));box-shadow:var(--card-shadow);text-align:left}
-.sy-found{width:100%;max-width:calc(980px*var(--n));padding:calc(20px*var(--n));margin-top:calc(8px*var(--n));display:flex;flex-direction:column}
-.sy-found .lab{align-self:flex-start}
-.sy-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(14px*var(--n));margin-top:calc(14px*var(--n))}
-.sy-tile{
-  display:block;text-align:left;min-height:calc(92px*var(--n));border-radius:calc(14px*var(--n));padding:calc(18px*var(--n));
-  background-color:#FFFFFF;border:1px solid rgba(31,36,48,.12);color:var(--ink);
-  transition:background-color .3s var(--inout),color .3s var(--inout),border-color .3s var(--inout);
+/* the system: one library, many pages. A sample of 10 blocks, the five themes, three page frames, a close-up and the stat */
+.bx{
+  width:100%;margin-top:calc(44px*var(--n));display:grid;grid-template-columns:max(190px,calc(230px*var(--n))) minmax(0,1fr);
+  gap:calc(32px*var(--n));align-items:start;text-align:left;
 }
-.sy-tile b{display:block;font-size:max(16px,calc(18px*var(--n)));font-weight:500;letter-spacing:-.015em;line-height:1.25}
-.sy-tile span{display:block;font-size:max(13px,calc(14px*var(--n)));font-weight:400;line-height:1.35;margin-top:.3em;color:var(--subg);transition:color .3s var(--inout)}
-.sy-tile.on{background-color:var(--ink);border-color:var(--ink);color:#F1ECEA}
-.sy-tile.on span{color:#C9C5C6}
-.sy-detail{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;margin:calc(16px*var(--n)) calc(2px*var(--n)) calc(4px*var(--n))}
-.sy-kids{display:flex;justify-content:center;gap:calc(20px*var(--n));width:100%}
-.sy-kid{flex:0 1 calc(300px*var(--n));min-width:0;display:flex;flex-direction:column;align-items:center}
-.sy-kid .sy-card{width:100%;padding:calc(20px*var(--n)) calc(22px*var(--n));margin-top:calc(8px*var(--n))}
-.sy-kid .lab{align-self:flex-start}
+#system .bx .lab{align-self:flex-start}
+.bx-lib{padding:calc(18px*var(--n));display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bx-note{font-size:12px;font-weight:400;color:var(--muted-s);line-height:1.35;margin-top:calc(8px*var(--n))}
+.bx-chips{display:grid;grid-template-columns:1fr 1fr;gap:calc(8px*var(--n));width:100%;margin:calc(12px*var(--n)) 0 calc(22px*var(--n))}
+.bx-chip{
+  height:max(36px,calc(38px*var(--n)));border-radius:calc(10px*var(--n));background-color:#FFFFFF;border:1px solid rgba(31,36,48,.08);
+  font-size:max(12px,calc(13px*var(--n)));font-weight:600;letter-spacing:.06em;color:var(--subg);
+  transition:background-color .25s var(--inout),color .25s var(--inout),border-color .25s var(--inout);
+}
+.bx-chip[aria-pressed="true"]{background-color:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.bx-sws{display:flex;gap:calc(8px*var(--n));width:100%;margin-top:calc(14px*var(--n))}
+.bx-sw{
+  position:relative;flex:1 1 0;max-width:32px;height:24px;border-radius:7px;background-color:var(--sw);
+  box-shadow:inset 0 0 0 1px rgba(31,36,48,.14);transition:box-shadow .25s var(--inout);
+}
+.bx-sw::after{content:"";position:absolute;inset:-8px -4px}      /* a taller hit area */
+.bx-sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(31,36,48,.14),0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.bx-tname{font-size:12px;font-weight:400;color:var(--subg);line-height:1.35;margin-top:calc(12px*var(--n))}
+.bx-reset{font-size:12px;font-weight:400;color:var(--muted-s);min-height:34px;margin-top:calc(4px*var(--n));text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.bx-reset:hover{color:var(--ink)}
+.bx-main{min-width:0}
+.bx-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24px*var(--n));align-items:start}
+.bx-pl{font-size:13px;font-weight:500;color:var(--subg);line-height:1.3;margin-bottom:calc(10px*var(--n))}
+.bx-frame{
+  background:#FFFFFF;border:1px solid var(--card-line);border-radius:calc(18px*var(--n));padding:calc(12px*var(--n));box-shadow:var(--card-shadow);
+  display:flex;flex-direction:column;gap:calc(8px*var(--n));
+}
+/* a block: --tb and --ti are its theme's background and ink; --h its height; --pd its page's place in the stagger */
+.bk{
+  position:relative;height:calc(var(--h)*1px*max(var(--n),.9));border-radius:calc(9px*var(--n));
+  background-color:var(--tb);color:var(--ti);box-shadow:inset 0 0 0 1px rgba(31,36,48,.08);opacity:.9;
+  transition:transform .3s var(--glide) var(--pd,0s),box-shadow .3s linear var(--pd,0s),opacity .3s linear var(--pd,0s),
+    background-color .32s var(--inout),color .32s var(--inout);
+}
+.bk b{position:absolute;left:calc(9px*var(--n));top:calc(7px*var(--n));font-size:10px;font-weight:600;letter-spacing:.08em;line-height:1;opacity:.75}
+.bk i{position:absolute;left:calc(9px*var(--n));bottom:calc(7px*var(--n));width:42%;height:3px;border-radius:9px;background:currentColor;opacity:.35}
+.bk.on{
+  opacity:1;z-index:1;transform:translateY(-2px);
+  box-shadow:inset 0 0 0 1px rgba(31,36,48,.08),0 0 0 2px #FFFFFF,0 0 0 4px var(--ink),0 8px 16px rgba(31,36,48,.2);
+}
+.bx-none{font-size:12px;font-weight:400;color:var(--muted-s);line-height:1.35;min-height:1.35em;margin-top:calc(14px*var(--n));visibility:hidden}
+.bx-none.show{visibility:visible}
+.bx-cl{font-size:12px;font-weight:400;color:var(--muted-s);line-height:1.35;margin-top:calc(10px*var(--n))}
+.bx-row{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 48px*var(--n))/3);gap:calc(24px*var(--n));align-items:center;margin-top:calc(10px*var(--n))}
+.bx-close{
+  height:104px;border-radius:calc(18px*var(--n));padding:16px 20px;display:flex;align-items:center;gap:18px;overflow:hidden;
+  background-color:var(--tb);color:var(--ti);box-shadow:inset 0 0 0 1px rgba(31,36,48,.08),var(--card-shadow);
+  transition:background-color .32s var(--inout),color .32s var(--inout);
+}
+.bx-stat b{display:block;font-size:max(26px,calc(30px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.15;color:var(--ink);white-space:nowrap}
+.bx-stat span{display:block;font-size:13px;font-weight:400;color:var(--subg);line-height:1.4;margin-top:.35em}
+/* close-up wireframe parts, drawn in the theme's ink */
+.wf{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.wf.c{align-items:center}
+.wf.r{flex-direction:row;align-items:center;gap:14px;align-self:stretch}
+.wl{display:block;flex:none;width:var(--w,100%);height:6px;border-radius:9px;background:currentColor;opacity:.3}
+.wl.h{height:13px;opacity:.55}
+.wa{flex:none;width:44px;height:44px;border-radius:50%;background:currentColor;opacity:.3}
+.wi{flex:none;width:min(120px,30%);align-self:stretch;border-radius:10px;background:currentColor;opacity:.16}
+.wb{
+  flex:none;display:inline-flex;align-items:center;align-self:center;height:32px;padding:0 14px;border-radius:99px;
+  background-color:var(--ti);color:var(--tb);font-size:12px;font-weight:500;white-space:nowrap;
+  transition:background-color .32s var(--inout),color .32s var(--inout);
+}
+.wf>.wb{align-self:flex-start;margin-top:3px}
+.wf.c>.wb{align-self:center}
+.wt{flex:1 1 0;min-width:0;align-self:stretch;border:1.5px solid currentColor;border-radius:10px;opacity:.45;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:9px}
+.wp{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px}
+.wd{flex:none;width:22px;height:22px;border-radius:7px;background:currentColor;opacity:.4}
+.wp .wl{flex:1 1 0;width:auto}
+.wq{display:flex;align-items:center;gap:12px}
+.wq .wl{flex:1 1 0;width:auto}
+.wc{flex:none;width:7px;height:7px;margin:-3px 4px 0 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.55}
+/* narrow screens: no card wrapper, the chips in one scrolling row, the three frames still side by side */
+.bxm .bx{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}
+.bxm .bx-lib{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+.bxm .bx-note{margin-top:8px}
+.bxm .bx-chips{display:flex;width:auto;align-self:stretch;overflow-x:auto;gap:8px;margin:8px -16px 14px;padding:4px 16px;scrollbar-width:none}
+.bxm .bx-chips::-webkit-scrollbar{display:none}
+.bxm .bx-chip{flex:none;width:56px;height:38px;border-radius:10px}
+.bxm .bx-sws{gap:10px;margin-top:12px}
+.bxm .bx-pages{gap:8px}
+.bxm .bx-pl{font-size:12px;margin-bottom:8px}
+.bxm .bx-frame{padding:6px;gap:5px;border-radius:12px}
+.bxm .bk{height:calc(var(--h)*.7px);border-radius:6px}
+.bxm .bk b{left:6px;top:5px;font-size:9px}
+.bxm .bk i{left:6px;bottom:5px;height:2px}
+.bxm .bx-row{grid-template-columns:minmax(0,1fr);gap:16px}
+.bxm .bx-close{padding:14px 16px;gap:12px;border-radius:16px}
+.bxm .wi{width:26%}
 .sy-carry{margin-top:calc(56px*var(--n))}
 .sy-rules{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(14px*var(--n));margin-top:calc(16px*var(--n))}
 .sy-rule{padding:calc(16px*var(--n)) calc(18px*var(--n));border-radius:calc(16px*var(--n))}
@@ -451,11 +515,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 .sy-rule b{display:block;font-size:max(16px,calc(17px*var(--n)));font-weight:500;letter-spacing:-.015em;line-height:1.25;margin-top:.35em;color:var(--ink)}
 .sy-rule span{display:block;font-size:max(13px,calc(14px*var(--n)));font-weight:400;line-height:1.4;margin-top:.3em;color:var(--subg)}
 @media (max-width:999px){.sy-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-body.m .sy-tiles,body.m .sy-rules{grid-template-columns:minmax(0,1fr);gap:10px}
-body.m .sy-tile{min-height:0;padding:14px 16px;border-radius:14px}
-body.m .sy-found{padding:16px;border-radius:18px}
-body.m .sy-kids{gap:12px}
-body.m .sy-kid .sy-card{padding:14px;border-radius:18px}
+body.m .sy-rules{grid-template-columns:minmax(0,1fr);gap:10px}
 body.m .sy-rule{padding:14px 16px;border-radius:16px}
 .js #system .rs{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo) var(--d,0s),transform .6s var(--eo) var(--d,0s)}
 .js #system.on .rs{opacity:1;transform:none}
@@ -493,7 +553,8 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
   .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw,.g-mini>.in{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
-  .gt img,.gt-cap,.lb,.lb-img,.sy-tile,.sy-tile span{transition:none}
+  .gt img,.gt-cap,.lb,.lb-img,.bx-chip,.bx-sw,.bk,.bx-close,.wb{transition:none}
+  .bk.on{transform:none}
   .js #system .rs{opacity:1;transform:none;transition:none}
   .gt:hover img,.gt:focus-visible img,.lb-img{transform:none}
 }
@@ -576,7 +637,7 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
           <div class="body">
             <div class="t-text" aria-live="polite">
               <p class="t-name">Live</p>
-              <p class="t-dates">Pages shipping on the Auto &amp; General website</p>
+              <p class="t-dates">Pages shipping on the Auto&amp;General website</p>
             </div>
             <div class="foot">
               <div class="t-slider" role="slider" tabindex="0" aria-label="Project phase" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4" aria-valuetext="Live">
@@ -597,7 +658,7 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
             <div class="q-tile slot"><img src="assets/blocks-quote.jpg" width="800" height="800" alt="A close-up of the 100 Blocks library." decoding="async"><span class="slot-id" aria-hidden="true">IMG-Q</span></div>
             <div class="q-live" aria-live="off">
               <p class="q-quote">“Well researched and considered, not shoot from the hip.”</p>
-              <p class="q-who">Head of Marketing, Auto &amp; General</p>
+              <p class="q-who">Head of Marketing, Auto&amp;General</p>
             </div>
             <div class="q-ctl">
               <div class="q-prog"><div class="q-rail" aria-hidden="true"><div class="q-fill"></div></div><span class="q-count" aria-hidden="true">1 / 3</span></div>
@@ -689,38 +750,38 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
         <!-- [[IMG-01]] to [[IMG-05]]: each tile is a placeholder until its file exists -->
         <div class="g-row g-row1">
         <button class="gt slot" type="button" data-i="0" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-1.jpg" width="1600" height="900" alt="The 100 Blocks library in Figma on a large screen: coded block families, each shown in its colour themes." data-cap="The library · 10 block families" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-01<small>16:9</small></span><span class="gt-cap" aria-hidden="true">The library · 10 block families</span></button>
-        <button class="gt slot" type="button" data-i="1" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-2.jpg" width="1280" height="1600" alt="A hand holding a phone that shows the Auto &amp; General business insurance page." data-cap="Auto &amp; General · Business insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-02<small>4:5</small></span><span class="gt-cap" aria-hidden="true">Auto &amp; General · Business insurance</span></button>
+        <button class="gt slot" type="button" data-i="1" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-2.jpg" width="1280" height="1600" alt="A hand holding a phone that shows the Auto&amp;General business insurance page." data-cap="Auto&amp;General · Business insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-02<small>4:5</small></span><span class="gt-cap" aria-hidden="true">Auto&amp;General · Business insurance</span></button>
         </div>
         <div class="g-row g-row2">
-        <button class="gt slot" type="button" data-i="2" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-3.jpg" width="1600" height="1280" alt="A close-up of product blocks in all five colour themes: white, red, dark red, teal and cream." data-cap="One block · five themes" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-03<small>5:4</small></span><span class="gt-cap" aria-hidden="true">One block · five themes</span></button>
-        <button class="gt slot" type="button" data-i="3" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-4.jpg" width="1600" height="1280" alt="The Auto &amp; General pet insurance page with tabbed price tables, on a laptop and a phone." data-cap="Auto &amp; General · Pet insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-04<small>5:4</small></span><span class="gt-cap" aria-hidden="true">Auto &amp; General · Pet insurance</span></button>
+        <button class="gt slot" type="button" data-i="2" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-3.jpg" width="1600" height="1280" alt="A close-up of product blocks in all five colour themes: white, red, maroon, teal and cream." data-cap="One block · five themes" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-03<small>5:4</small></span><span class="gt-cap" aria-hidden="true">One block · five themes</span></button>
+        <button class="gt slot" type="button" data-i="3" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-4.jpg" width="1600" height="1280" alt="The Auto&amp;General pet insurance page with tabbed price tables, on a laptop and a phone." data-cap="Auto&amp;General · Pet insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-04<small>5:4</small></span><span class="gt-cap" aria-hidden="true">Auto&amp;General · Pet insurance</span></button>
         <button class="gt slot" type="button" data-i="4" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-5.jpg" width="1600" height="1280" alt="The master technical spec for the block library on a wall screen in an office." data-cap="The master technical spec" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-05<small>5:4</small></span><span class="gt-cap" aria-hidden="true">The master technical spec</span></button>
         </div>
       </div>
     </div>
     <div id="system">
       <h2 class="lab rs">The system</h2>
-      <p class="sy-h rs" role="heading" aria-level="2">Built once. <span class="g">Reused everywhere.</span></p>
-      <p class="sy-intro rs">One library, one spec and one naming convention, from Figma to Optimizely to code.</p>
-      <div class="sy-dia">
-        <div class="sy-src rs">
-          <p class="sy-small"><i aria-hidden="true"></i>Built first</p>
-          <p class="sy-t">The block library</p>
-          <p class="sy-s">10 families, 5 themes, desktop and mobile</p>
+      <p class="sy-h rs" role="heading" aria-level="2">40 blocks. Five themes. <span class="g">No two pages alike.</span></p>
+      <p class="sy-intro rs">Every Auto&amp;General page is built from the same library. Order and theme do the rest.</p>
+      <div class="bx" id="bx">
+        <div class="sy-card bx-lib rs">
+          <h3 class="lab">A&amp;G block library</h3>
+          <p class="bx-note">Sample: 10 of 40 blocks</p>
+          <div class="bx-chips" role="group" aria-label="Blocks"></div>
+          <h3 class="lab">A&amp;G themes</h3>
+          <div class="bx-sws" role="group" aria-label="Theme of the selected block"></div>
+          <p class="bx-tname" aria-live="polite">Teal</p>
+          <p class="bx-note">Desktop + mobile twins for every block</p>
+          <button class="bx-reset" type="button">Reset</button>
         </div>
-        <div class="sy-con rs" aria-hidden="true"></div>
-        <div class="sy-card sy-found rs">
-          <h3 class="lab">Shared foundation</h3>
-          <div class="sy-tiles">
-            <div class="sy-tile on"><b>Design tokens</b><span>Colour, type and spacing</span></div>
-            <div class="sy-tile"><b>Block library</b><span>Families and themes</span></div>
-            <div class="sy-tile"><b>Master spec</b><span>Rules and governance</span></div>
+        <div class="bx-main rs">
+          <div class="bx-pages"></div>
+          <p class="bx-none" aria-live="polite"></p>
+          <p class="bx-cl" aria-live="polite">Close-up · TST in Teal</p>
+          <div class="bx-row">
+            <div class="bx-close" aria-hidden="true"></div>
+            <div class="bx-stat"><b>40 × 5 = 200</b><span>block variations from one library, before a single new design</span></div>
           </div>
-          <p class="sy-detail">Lock the layout. Free the content.</p>
-        </div>
-        <div class="sy-kids">
-          <div class="sy-kid rs"><div class="sy-con" aria-hidden="true"></div><div class="sy-card"><p class="lab">Live</p><p class="sy-t">Auto &amp; General</p><p class="sy-s">Business, home and pet pages</p></div></div>
-          <div class="sy-kid rs"><div class="sy-con" aria-hidden="true"></div><div class="sy-card"><p class="lab">Designed for</p><p class="sy-t">Four more brands</p><p class="sy-s">New theme, same blocks</p></div></div>
         </div>
       </div>
       <h3 class="lab sy-carry rs">The rules every block follows</h3>
@@ -772,19 +833,36 @@ const PHASES = [                                     // the stop's label, then t
   { short: 'Request', name: 'The request',          dates: 'April 2025' },
   { short: 'Concept', name: 'Concept',              dates: 'May 2025' },
   { short: 'Pitched', name: 'Pitched to leadership', dates: 'June 2025' },
-  { short: 'Live',    name: 'Live',                 dates: 'Pages shipping on the Auto & General website' }
+  { short: 'Live',    name: 'Live',                 dates: 'Pages shipping on the Auto&General website' }
 ];
 const CURRENT_PHASE = 3;
 const QUOTES = [                                     // attributed by role only, no names
-  { quote: '“Well researched and considered, not shoot from the hip.”', who: 'Head of Marketing, Auto & General', color: '#EFCEBE' },
+  { quote: '“Well researched and considered, not shoot from the hip.”', who: 'Head of Marketing, Auto&General', color: '#EFCEBE' },
   { quote: '“Turns insights and data into clear, impactful design solutions.”', who: 'Head of Marketing, First for Women', color: '#BAD9E6' },
   { quote: '“You raise the bar for design quality.”', who: 'Senior Manager, Digital Platforms', color: '#B0AEC6' }
 ];
+// the five Auto&General colour themes: one source for the At a glance swatches and for The system
+const THEMES = {
+  white:  { name: 'White',  bg: '#FFFFFF', ink: '#1F2430' },
+  red:    { name: 'Red',    bg: '#C13733', ink: '#FFFFFF' },
+  maroon: { name: 'Maroon', bg: '#631B16', ink: '#FFFFFF' },
+  teal:   { name: 'Teal',   bg: '#3D7879', ink: '#FFFFFF' },
+  cream:  { name: 'Cream',  bg: '#F2EADA', ink: '#1F2430' }
+};
+// the sample shown in The system: 10 of the library's 40 blocks
+const BLOCKS = [['HRO', 'Hero'], ['PRD', 'Product'], ['CTA', 'Call to action'], ['CRO', 'Cross-sell'], ['UTI', 'Utility'],
+  ['QNA', 'Q&A'], ['TST', 'Testimonials'], ['VAL', 'Value props'], ['APP', 'App'], ['BLG', 'Blog']];
+// [[CONFIRM: replace with the real block order and theme of each live A&G page]]      each block: code, height in px, theme
+const PAGES = {
+  Business: [['HRO', 64, 'maroon'], ['VAL', 38, 'white'], ['PRD', 58, 'cream'], ['UTI', 34, 'white'], ['TST', 40, 'teal'], ['QNA', 44, 'white']],
+  Home:     [['HRO', 64, 'red'], ['PRD', 50, 'white'], ['CRO', 40, 'cream'], ['TST', 40, 'teal'], ['QNA', 44, 'white'], ['BLG', 38, 'cream']],
+  Pet:      [['HRO', 64, 'teal'], ['VAL', 36, 'cream'], ['PRD', 70, 'white'], ['TST', 40, 'teal'], ['QNA', 44, 'cream'], ['APP', 38, 'maroon']]
+};
 const FIGURES = [                                    // the number counts up from 0; the mini visual under it swaps
   { value: 10, cap: 'Block families', kind: 'chip', items: ['HRO', 'PRD', 'CTA', 'CRO', 'UTI', 'QNA', 'TST', 'VAL', 'APP', 'BLG'],
     label: '10 block families: HRO, PRD, CTA, CRO, UTI, QNA, TST, VAL, APP and BLG' },
-  { value: 5, cap: 'Colour themes per block', kind: 'sw', items: ['#FFFFFF', '#D2232A', '#6C1311', '#1F7A7A', '#F3E9D8'],      // PLACEHOLDER shades: white, red, dark red, teal, cream
-    label: '5 colour themes per block: white, red, dark red, teal and cream' },
+  { value: 5, cap: 'Colour themes per block', kind: 'sw', items: Object.values(THEMES).map(t => t.bg),
+    label: '5 colour themes per block: white, red, maroon, teal and cream' },
   { value: 3, cap: 'Products live', kind: 'pg', items: ['Business', 'Home', 'Pet'],
     label: '3 products live: Business, Home and Pet' }
 ];
@@ -794,7 +872,7 @@ const BRANDS = [                                     // left to right
   { name: 'Budget Insurance', color: '#51A8DC' },
   { name: 'Virseker',         color: '#7CC4C1' },
   { name: 'First For Women',  color: '#C93B75' },
-  { name: 'Auto & General',   color: '#6C1311' }
+  { name: 'Auto&General',   color: '#6C1311' }
 ];
 const TODAY = 'Every brand, the same page.';
 const AIM = 'Distinctive pages, built from shared blocks.';
@@ -812,6 +890,7 @@ function layout() {
   H = innerHeight;
   mobile = W < 820 && W < H * 1.1;
   body.classList.toggle('m', mobile);
+  body.classList.toggle('bxm', mobile || W < 768);      // The system's narrow layout
   n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
   root.style.setProperty('--n', n);
   root.style.setProperty('--tfs', (mobile ? Math.min(W * .062, 28) : Math.min(W * .026, H * .048)) + 'px');
@@ -1206,6 +1285,84 @@ lb.addEventListener('pointercancel', () => { lbX = null; });
 
 /* ───────────── the system ───────────── */
 const sys = $('#system');
+// one block is selected at a time. A chip picks the block; a swatch recolours that block on every page and in the close-up
+const esc = t => t.replace(/&/g, '&amp;');
+const bxChips = $('.bx-chips'), bxSws = $('.bx-sws'), bxPages = $('.bx-pages');
+const bxName = $('.bx-tname'), bxNone = $('.bx-none'), bxLabel = $('.bx-cl'), bxClose = $('.bx-close');
+const TK = Object.keys(THEMES), PK = Object.keys(PAGES);
+let bxSel = 'TST', bxLive = {}, bxOff = {};         // bxLive: each page's current themes; bxOff: themes of blocks that are on no page
+const bxCopy = () => { bxLive = {}; PK.forEach(k => { bxLive[k] = PAGES[k].map(b => b[2]); }); bxOff = {}; };
+bxCopy();
+bxChips.innerHTML = BLOCKS.map(([c, nm]) => `<button class="bx-chip" type="button" data-code="${c}" aria-pressed="false" aria-label="${c}, ${esc(nm)}" title="${esc(nm)}">${c}</button>`).join('');
+bxSws.innerHTML = TK.map(k => `<button class="bx-sw" type="button" data-theme="${k}" aria-pressed="false" aria-label="${THEMES[k].name} theme" title="${THEMES[k].name}" style="--sw:${THEMES[k].bg}"></button>`).join('');
+bxPages.innerHTML = PK.map((k, pi) => `<div class="bx-page"><p class="bx-pl">${k}</p><div class="bx-frame" role="img">` +
+  PAGES[k].map(([c, h]) => `<div class="bk" data-code="${c}" style="--h:${h};--pd:${pi * 60}ms"><b>${c}</b><i></i></div>`).join('') + `</div></div>`).join('');
+const chipEls = $$('.bx-chip'), swEls = $$('.bx-sw'), frameEls = $$('.bx-frame');
+const WB = t => `<span class="wb">${t}</span>`, WL = (w, h) => `<span class="wl${h ? ' h' : ''}" style="--w:${w}%"></span>`;
+const WSIDE = side => `<div class="wf">${WL(56, 1)}${WL(88)}${WL(70)}</div>${side}`;
+const WIRES = {                                      // the content slots of each block
+  HRO: `<div class="wf">${WL(72, 1)}${WL(50)}${WB('Get a quote')}</div><span class="wi"></span>`,
+  PRD: `<div class="wf r">${`<span class="wt">${WL(60)}${WL(40)}</span>`.repeat(3)}</div>`,
+  CTA: `<div class="wf c">${WL(46, 1)}${WB('Get a quote')}</div>`,
+  QNA: `<div class="wf">${`<span class="wq">${WL(100)}<span class="wc"></span></span>`.repeat(3)}</div>`,
+  TST: `<span class="wa"></span><div class="wf">${WL(92)}${WL(80)}${WL(54)}</div>${WB('Get a quote')}`,
+  VAL: `<div class="wf r">${`<span class="wp"><span class="wd"></span>${WL(100)}</span>`.repeat(3)}</div>`,
+  CRO: WSIDE('<span class="wi"></span>'), UTI: WSIDE(WB('Find out more')), APP: WSIDE('<span class="wi"></span>'), BLG: WSIDE('<span class="wi"></span>')
+};
+// the theme a block shows: the one it has on the first page where it appears
+function bxTheme(code) {
+  for (const k of PK) { const j = PAGES[k].findIndex(b => b[0] === code); if (j >= 0) return bxLive[k][j]; }
+  return bxOff[code] || 'white';
+}
+function bxPaint() {
+  let found = false;
+  PK.forEach((k, pi) => {
+    [...frameEls[pi].children].forEach((el, j) => {
+      const t = THEMES[bxLive[k][j]], on = PAGES[k][j][0] === bxSel;
+      el.style.setProperty('--tb', t.bg); el.style.setProperty('--ti', t.ink);
+      el.classList.toggle('on', on);
+      if (on) found = true;
+    });
+    frameEls[pi].setAttribute('aria-label', `${k} page, top to bottom: ` + PAGES[k].map((b, j) => `${b[0]} in ${THEMES[bxLive[k][j]].name}`).join(', '));
+  });
+  const tk = bxTheme(bxSel), t = THEMES[tk];
+  chipEls.forEach(c => { const on = c.dataset.code === bxSel; c.setAttribute('aria-pressed', on ? 'true' : 'false'); c.tabIndex = on ? 0 : -1; });
+  swEls.forEach(w => { const on = w.dataset.theme === tk; w.setAttribute('aria-pressed', on ? 'true' : 'false'); w.tabIndex = on ? 0 : -1; });
+  bxName.textContent = t.name;
+  bxLabel.textContent = `Close-up · ${bxSel} in ${t.name}`;
+  bxNone.textContent = found ? '' : 'Not on these pages yet. Ready to drop in.';
+  bxNone.classList.toggle('show', !found);
+  bxClose.style.setProperty('--tb', t.bg); bxClose.style.setProperty('--ti', t.ink);
+}
+function bxBlock(code) {
+  bxSel = code;
+  bxClose.innerHTML = WIRES[code];
+  fade(bxClose, 300);
+  bxPaint();
+}
+function bxSetTheme(tk) {
+  let any = false;
+  PK.forEach(k => PAGES[k].forEach((b, j) => { if (b[0] === bxSel) { bxLive[k][j] = tk; any = true; } }));
+  if (!any) bxOff[bxSel] = tk;
+  bxPaint();
+}
+chipEls.forEach(c => c.addEventListener('click', () => { if (c.dataset.code !== bxSel) bxBlock(c.dataset.code); }));
+swEls.forEach(w => w.addEventListener('click', () => bxSetTheme(w.dataset.theme)));
+$('.bx-reset').addEventListener('click', () => { bxCopy(); bxPaint(); });
+// arrow keys move through the chips and through the swatches; Enter or Space selects (they are buttons)
+function bxRove(box, els, cols) {
+  box.addEventListener('keydown', e => {
+    const i = els.indexOf(document.activeElement), c = cols();
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowDown' ? c : e.key === 'ArrowUp' ? -c : 0;
+    if (i < 0 || !d) return;
+    e.preventDefault();
+    if (els[i + d]) els[i + d].focus();
+  });
+}
+bxRove(bxChips, chipEls, () => body.classList.contains('bxm') ? 1 : 2);
+bxRove(bxSws, swEls, () => 1);
+bxClose.innerHTML = WIRES[bxSel];
+bxPaint();
 $$('#system .rs').forEach((el, i) => el.style.setProperty('--d', (i * .07).toFixed(2) + 's'));
 let sysOn = false;
 
