@@ -1060,7 +1060,7 @@ const GLYPHS = {
 const DESIGNS = [
   { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign', page: 'sales.html',
     title: 'Sales journey<br>redesign', proof: '−66% steps · CEO-approved', label: 'case study 01' },
-  { n: '02', bg: '#E6D3BE', fg: '#1F2430', tag: 'Case study', glyph: 'blocks', name: '100 Blocks design system',
+  { n: '02', bg: '#E6D3BE', fg: '#1F2430', tag: 'Case study', glyph: 'blocks', name: '100 Blocks design system', page: '100-blocks.html',
     title: '100 Blocks<br>design system', proof: '5 brands, 1 language', label: 'case study 02' },
   { n: '03', bg: '#C9A3A3', fg: '#1F2430', tag: 'Case study', glyph: 'aperture', name: 'In-house AI imagery',
     title: '<span class="nb">In-house</span> AI<br>imagery', proof: 'Agency standard, no agency', label: 'case study 03' },
@@ -1778,6 +1778,10 @@ addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
 // arriving from a case-study page with a section hash: land on that part of the story
 const hashGo = { '#top': 'top', '#case-studies': 'cases', '#manifesto': 'manifesto', '#career': 'career', '#faq': 'faq', '#contact': 'contact' }[location.hash];
 if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
+// arriving with #case-02 (to 04): the wheel, turned so that card sits in the centre (each turn step is a quarter of p .30 to .57)
+const caseGo = /^#case-0([1-4])$/.exec(location.hash);
+if (caseGo) addEventListener('load', () => requestAnimationFrame(() =>
+  jump(reduced ? targets.cases() : storyTop + (caseGo[1] === '1' ? CASES_P : .30 + (caseGo[1] - 1) * .0675) * (storyH - H))));
 requestAnimationFrame(frame);
 })();
 </script>
