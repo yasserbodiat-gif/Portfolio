@@ -18,6 +18,8 @@
   The About me photo is real: assets/portrait.jpg.
   The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
   and assets/butterfly_still.jpg.
+  The hero film is real: 120 stills of Yasser's "Video 3" in assets/hero/
+  (d = 1600 wide, m = 960 wide), stepped through by the scroll.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
 */
 @font-face{
@@ -36,7 +38,7 @@
   --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
   --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
   /* sizes below are overwritten by the script on load and on resize */
-  --u:1px; --n:1; --hfs:106px; --bh:53px; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
+  --u:1px; --n:1; --hfs:106px; --hy:23%; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
   --eo:cubic-bezier(.215,.61,.355,1); --eg:cubic-bezier(.25,.75,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -92,30 +94,27 @@ body.dark-nav .nav .btn:hover{background:var(--sparkle)}
 @media (max-width:819px){.links{display:none}}
 
 /* ───────────── Story ───────────── */
-#story{position:relative;height:1600vh}
+#story{position:relative;height:1900vh}      /* 300vh of hero film, then the 1600vh story */
 .hero{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:9;pointer-events:none;overflow:hidden}
 .headline{
-  position:absolute;left:0;top:41%;width:100%;height:0;
-  font-size:var(--hfs);font-weight:560;letter-spacing:-.035em;line-height:1;color:var(--ink);
+  position:absolute;left:0;right:0;top:var(--hy);transform:translateY(-50%);text-align:center;white-space:nowrap;
+  font-size:var(--hfs);font-weight:560;letter-spacing:-.035em;line-height:1;color:var(--ink);will-change:opacity;
 }
-.hw{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
-.hw span{display:inline-block;visibility:hidden}
-.blocks i{
-  position:absolute;left:0;top:0;height:var(--bh);border-radius:calc(var(--bh)*.22);
-  box-shadow:0 calc(var(--bh)*.14) calc(var(--bh)*.32) rgba(31,36,48,.14);opacity:0;will-change:transform,opacity;
-}
+/* hero film: a canvas the script sizes and fills with one still per scroll step */
+.hero-film{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;will-change:transform,opacity}
+.hero-film.fade{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%);mask-image:linear-gradient(to bottom,transparent,#000 14%)}      /* shorter than the screen: its sky melts into the page */
 .hero-sub{
-  position:absolute;left:0;right:0;top:calc(41% + var(--hfs)*.82);padding:0 16px;text-align:center;
+  position:absolute;left:0;right:0;top:calc(var(--hy) + var(--hfs)*.82);padding:0 16px;text-align:center;
   font-size:max(14px,calc(var(--hfs)*.17));font-weight:400;letter-spacing:-.01em;line-height:1.4;
-  color:var(--muted);opacity:0;will-change:transform,opacity;
+  color:var(--muted);will-change:transform,opacity;
 }
 .hero-sub .nw{white-space:nowrap}
 .hero-go{
-  position:absolute;left:0;right:0;top:calc(41% + var(--hfs)*1.3 + 64px*var(--n));
+  position:absolute;left:0;right:0;top:calc(var(--hy) + var(--hfs)*1.3 + 64px*var(--n));
   width:max-content;margin:0 auto;padding:0;
   display:flex;flex-direction:column;align-items:center;
   border:0;border-radius:calc(12px*var(--n));background:none;color:var(--ink);font:inherit;
-  cursor:pointer;pointer-events:auto;opacity:0;will-change:transform,opacity;-webkit-tap-highlight-color:transparent;
+  cursor:pointer;pointer-events:auto;will-change:transform,opacity;-webkit-tap-highlight-color:transparent;
 }
 .go-ring{
   width:max(48px,calc(56px*var(--n)));height:max(48px,calc(56px*var(--n)));
@@ -770,16 +769,13 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 
 <main id="top">
 <section id="story">
-  <header class="hero">
-    <h1 class="headline" aria-label="Yasser Bodiat, Design Lead">
-      <span class="hw" aria-hidden="true"></span>
-      <span class="blocks" aria-hidden="true"></span>
-    </h1>
-    <p class="hero-sub"><span class="nw">Design Leader.</span> <span class="nw">Design at Scale.</span> <span class="nw">Digital Product Specialist</span></p>
-    <button type="button" class="hero-go" data-go="cases" aria-label="Scroll to see work"><span class="go-ring"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="go-label" aria-hidden="true">Scroll to see work</span></button>
-  </header>
-
   <div class="stage">
+    <canvas class="hero-film" width="1600" height="900" aria-hidden="true"></canvas>
+    <header class="hero">
+      <h1 class="headline" aria-label="Yasser Bodiat, Design Lead"><span aria-hidden="true">YASSER BODIAT</span></h1>
+      <p class="hero-sub"><span class="nw">Design Leader.</span> <span class="nw">Design at Scale.</span> <span class="nw">Digital Product Specialist</span></p>
+      <button type="button" class="hero-go" data-go="cases" aria-label="Scroll to see work"><span class="go-ring"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="go-label" aria-hidden="true">Scroll to see work</span></button>
+    </header>
     <div class="process" id="process">
       <h2>
         <span class="w g">Pick</span>
@@ -1000,7 +996,7 @@ const smooth = finePointer && !reduced;
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
-const hw = $('.hw'), blockLayer = $('.blocks'), heroSub = $('.hero-sub'), heroGo = $('.hero-go');
+const heroSub = $('.hero-sub'), heroGo = $('.hero-go'), film = $('.hero-film');
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
 const blackout = $('.blackout'), skyFade = $('.sky-fade');
@@ -1023,33 +1019,42 @@ navLinks.forEach((a, i) => a.style.setProperty('--i', i));
 $$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
 $$('.zh').forEach(h => $$('.w', h).forEach((el, i) => el.style.setProperty('--i', i)));   // same recipe on the dark headlines
 
-/* ───────────── hero headline: characters + tone blocks ───────────── */
-const TEXT = 'YASSER BODIAT';
-const chars = [...TEXT].map(c => {
-  const s = document.createElement('span');
-  s.textContent = c === ' ' ? '\u00A0' : c;
-  hw.appendChild(s);
-  return s;
+/* ───────────── hero film: stills stepped by the scroll ───────────── */
+const FILM_N = 120;                       // every second frame of the 10 s film
+const FILM_VH = 3, STORY_VH = 19;         // #story is 1900vh tall; the film owns the first 300vh
+const FILM_END = .9;                      // the arch is finished here; the rest of the 300vh holds on it
+const filmSet = Math.min(innerWidth, innerHeight * 1.2) < 820 ? 'm' : 'd';
+const filmImgs = new Array(FILM_N).fill(null);
+const filmCtx = film.getContext('2d');
+let filmShown = -1, filmWant = 0;
+film.width = filmSet === 'm' ? 960 : 1600; film.height = filmSet === 'm' ? 540 : 900;
+function filmDraw() {
+  // nearest still that has arrived, preferring the one just before
+  let k = -1;
+  for (let d = 0; d < FILM_N && k < 0; d++) {
+    if (filmImgs[filmWant - d]) k = filmWant - d;
+    else if (filmImgs[filmWant + d]) k = filmWant + d;
+  }
+  if (k < 0 || k === filmShown) return;
+  filmShown = k;
+  filmCtx.drawImage(filmImgs[k], 0, 0, film.width, film.height);
+}
+function filmLoad(i) {
+  return new Promise(done => {
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => { filmImgs[i] = im; filmDraw(); done(); };
+    im.onerror = done;
+    im.src = `assets/hero/${filmSet}/${String(i).padStart(3, '0')}.webp`;
+  });
+}
+// the first still alone, then the rest in order, four at a time (reduced motion keeps the first still only)
+filmLoad(0).then(() => {
+  if (reduced) return;
+  let next = 1;
+  const run = () => next < FILM_N ? filmLoad(next++).then(run) : 0;
+  for (let k = 0; k < 4; k++) run();
 });
-// seven rounded blocks in the card tones: [width × block height, colour]
-const BLOCKS = [[1, '#1F2A44'], [1.6, '#E6D3BE'], [1, '#C9A3A3'], [1, '#5E6B7A'], [1.6, '#1F2A44'], [1, '#E6D3BE'], [1, '#C9A3A3']];
-const INK = [31, 36, 48];
-const BRGB = BLOCKS.map(b => [1, 3, 5].map(k => parseInt(b[1].slice(k, k + 2), 16)));
-const blocks = BLOCKS.map(b => {
-  const el = document.createElement('i');
-  el.style.background = b[1];
-  blockLayer.appendChild(el);
-  return el;
-});
-const NCH = chars.length, NIC = blocks.length;
-const LETTERS = [...TEXT].filter(c => c !== ' ').length;           // non-space characters
-const DROP_T0 = .35, DROP_GAP = .09;                               // block j drops in at DROP_T0 + j × DROP_GAP
-const MORPH_T0 = 1.3, MORPH_DT = .17;                              // one more character every MORPH_DT
-const MORPH_END = MORPH_T0 + NCH * MORPH_DT;                       // the name is complete
-const SUB_T0 = MORPH_END + .15, SUB_T1 = MORPH_END + .65;          // hero sub-line reveal
-const GO_T0 = MORPH_END + .45, GO_T1 = MORPH_END + .95;            // scroll cue reveal
-const lettersLeft = k => [...TEXT.slice(k)].filter(c => c !== ' ').length;
-const blocksAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
 
 /* ───────────── cards ───────────── */
 // glyphs: [width, height, shapes] — stroked with currentColor. Every animated part is a .gp; .gf parts fade between outline and solid
@@ -1165,11 +1170,10 @@ const LIVE_P0 = .235, LIVE_P1 = .62;      // the wheel is formed and on screen
 const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 
 /* ───────────── layout / scaling ───────────── */
-let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, bh = 53, navH = 86;
+let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
 let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [], flyF = [0, 0, 1, 0], flyC = [0, 0, 1, 0];
 let careerTop = 0, careerOn = false;
-let charOff = [];
 const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
 const DEG = 180 / Math.PI;
 
@@ -1191,11 +1195,6 @@ function wheelRot(p) {
   return -(f + eInOut(u4 - f));
 }
 
-function measureHeadline() {
-  charOff = chars.map(c => c.offsetLeft);
-  charOff.push(hw.offsetWidth);
-}
-
 function layout() {
   W = root.clientWidth || innerWidth;
   H = hero.offsetHeight || innerHeight;
@@ -1204,8 +1203,6 @@ function layout() {
   u = Math.min(W / 1440, H / 800);
   n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
   hfs = mobile ? Math.min(W * .12, H * .09) : Math.min(W * .074, H * .135);
-  bh = hfs * .5;
-  blocks.forEach((el, i) => { el.style.width = (BLOCKS[i][0] * bh).toFixed(2) + 'px'; });
   const pfs = mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062);
   const sfs = mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078);
   const mfs = mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1);
@@ -1213,7 +1210,7 @@ function layout() {
   navH = 86 * n;
   const set = (k, v) => root.style.setProperty(k, v);
   set('--u', u + 'px'); set('--n', n);
-  set('--hfs', hfs + 'px'); set('--bh', bh + 'px');
+  set('--hfs', hfs + 'px');
   set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px');
   set('--flyh', (mobile ? W * 1.0125 : Math.min(H * .92, W * .56)) + 'px');
   // butterfly poses: [x, y, scale, opacity] of the box centre
@@ -1225,9 +1222,19 @@ function layout() {
   }
   cardsEl.style.setProperty('--cw', cw);
 
-  // scroll cue: 64n under the sub-line (which can wrap), kept clear of the bottom of the screen
-  const goS = heroGo.offsetHeight;
-  heroGo.style.top = Math.max(heroSub.offsetTop + heroSub.offsetHeight + 12, Math.min(heroSub.offsetTop + heroSub.offsetHeight + 64 * n, H - goS - 24)) + 'px';
+  // hero film: covers the screen where it can; on tall screens it shows half its width (the arch is the middle third)
+  // and sits on the bottom edge, with its sky melting into the page above it
+  const fw = Math.max(W, Math.min(H * 16 / 9, 2 * W)), fh = fw * 9 / 16;
+  const ft = fh <= H ? H - fh : (H - fh) * .5;
+  film.style.width = fw.toFixed(1) + 'px'; film.style.height = fh.toFixed(1) + 'px';
+  film.style.left = ((W - fw) / 2).toFixed(1) + 'px'; film.style.top = ft.toFixed(1) + 'px';
+  film.classList.toggle('fade', fh < H - 1);
+  // the name, sub-line and scroll cue share the sky: from the nav down to the film's horizon
+  const horizon = ft + fh * .5;
+  set('--hy', (navH + (horizon - navH) * (mobile ? .3 : .26)).toFixed(1) + 'px');
+  // scroll cue: 64n under the sub-line (which can wrap), kept above the horizon
+  const goS = heroGo.offsetHeight, subB = heroSub.offsetTop + heroSub.offsetHeight;
+  heroGo.style.top = Math.max(subB + 12, Math.min(subB + 64 * n, horizon - goS - 12)) + 'px';
 
   // About me: the zoom pivots on the centre of the stat card, measured from the block
   let ax = abStat.offsetWidth / 2, ay = abStat.offsetHeight / 2;
@@ -1237,7 +1244,6 @@ function layout() {
   const acx = abBlock.offsetLeft + ax, acy = abBlock.offsetTop + ay, ar = parseFloat(getComputedStyle(abStat).borderRadius) || 0;
   abMax = 1.1 * Math.max(Math.max(acx, W - acx) / Math.max(1, abStat.offsetWidth / 2 - ar), Math.max(acy, H - acy) / Math.max(1, abStat.offsetHeight / 2 - ar));
 
-  measureHeadline();
   crLayout();
   measureSections();
   trackW = track.offsetWidth;
@@ -1248,10 +1254,13 @@ function layout() {
   }
   snapCards = true;
 }
-let snapCards = true;
+let snapCards = true, filmLen = 0;
+// page position of story progress p (the story starts once the hero film has played)
+const pY = p => storyTop + filmLen + p * (storyH - H - filmLen);
 function measureSections() {
   const r = story.getBoundingClientRect(), m = manifesto.getBoundingClientRect();
   storyTop = r.top + scrollY; storyH = r.height;
+  filmLen = storyH * FILM_VH / STORY_VH;
   manTop = m.top + scrollY; manH = m.height;
   faqTop = faq.getBoundingClientRect().top + scrollY;
   contactTop = contact.getBoundingClientRect().top + scrollY;
@@ -1265,61 +1274,6 @@ function docTop(el) {
   let y = 0;
   while (el) { y += el.offsetTop; el = el.offsetParent; }
   return y;
-}
-
-/* ───────────── hero: block-to-letter morph ───────────── */
-const blockW = i => BLOCKS[i][0] * bh;
-function headState(k) {
-  const m = blocksAt(k), first = NIC - m;
-  const L = charOff[k] + (k === NCH ? hfs * .035 : 0);   // trailing tracking does not count toward the ink width
-  const G = k > 0 && m > 0 ? bh * .32 + hfs * .035 : 0;  // .32 × bh of clear space after the last letter's ink
-  let bwid = m ? (m - 1) * bh * .2 : 0;
-  for (let i = first; i < NIC; i++) bwid += blockW(i);
-  const x0 = (W - (L + G + bwid)) / 2;
-  return { first, x0, ix: x0 + charOff[k] + G };
-}
-function blockX(S, i) {
-  let x = S.ix;
-  for (let j = S.first; j < i; j++) x += blockW(j) + bh * .2;
-  return x;
-}
-
-function heroUpdate(t) {
-  const mt = (t - MORPH_T0) / MORPH_DT;
-  const s = clamp(Math.floor(mt), 0, NCH);
-  const f = t < MORPH_T0 || s >= NCH ? 0 : mt - s;
-  const A = headState(s), B = headState(Math.min(s + 1, NCH));
-  const g = eGlide(f);
-  const rowX = lerp(A.x0, B.x0, g);
-  hw.style.transform = `translate3d(${rowX}px,-50%,0)`;
-  for (let k = 0; k < NCH; k++) {
-    const c = chars[k];
-    if (k < s) { c.style.visibility = 'visible'; c.style.clipPath = 'none'; }
-    else if (k === s && f > .32) {
-      c.style.visibility = 'visible';
-      c.style.clipPath = `inset(-12% ${lerp(100, -8, eOut(seg(f, .32, .9)))}% -12% -8%)`;
-    } else c.style.visibility = 'hidden';
-  }
-  for (let i = 0; i < NIC; i++) {
-    const el = blocks[i];
-    if (i < A.first) { el.style.opacity = 0; continue; }
-    const t0 = DROP_T0 + i * DROP_GAP;
-    let op = seg(t, t0, t0 + .12), sx = 1, sc = 1, rot = 0, col = BLOCKS[i][1], x;
-    const y = -bh / 2 - bh * 1.2 * (1 - backOut(seg(t, t0, t0 + .45), 1.2));      // drops in from above, with a small overshoot
-    if (i >= B.first) x = lerp(blockX(A, i), blockX(B, i), g);
-    else {
-      // this block is consumed by the letter that is appearing: it collapses into an ink stroke
-      const letterMid = B.x0 + charOff[s] + (charOff[s + 1] - charOff[s] - blockW(i)) / 2;
-      x = lerp(blockX(A, i), letterMid, g);
-      const a = seg(f, 0, .45), b = seg(f, .45, 1);
-      sc = lerp(1, .2, a); sx = lerp(1, 1.1, a);
-      rot = -28 * a - 62 * b; op *= 1 - b;
-      col = `rgb(${BRGB[i].map((v, k) => Math.round(lerp(v, INK[k], a))).join(',')})`;
-    }
-    el.style.opacity = op;
-    el.style.background = col;
-    el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${sx},${sc})`;
-  }
 }
 
 /* ───────────── card targets ───────────── */
@@ -1428,8 +1382,8 @@ const CASES_P = .24;      // wheel formed, 01 centred
 const ABOUT_P = .76;      // sky panel full, About me showing, before the zoom into the stat card
 const targets = {
   top: () => 0,
-  cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
-  about: () => reduced ? sky.getBoundingClientRect().top + scrollY : storyTop + ABOUT_P * (storyH - H),
+  cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : pY(CASES_P),
+  about: () => reduced ? sky.getBoundingClientRect().top + scrollY : pY(ABOUT_P),
   manifesto: () => manTop,
   career: () => careerTop,
   faq: () => faqTop,
@@ -1442,7 +1396,7 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
 
 /* ───────────── frame loop ───────────── */
 const T0 = performance.now();
-let last = T0, skyP = 0, heroDone = false, section = 'home', contactOn = false, faqOn = false;
+let last = T0, skyP = 0, section = 'home', contactOn = false, faqOn = false;
 let flyE = 0, flyG = 0, flySet = false, flyWant = false, flyT0 = 0, dark = false;
 const rowOn = faqRows.map(() => false);
 flyVideo.muted = true;
@@ -1474,27 +1428,25 @@ function frame(now) {
     if (Math.abs(ty - sy) < .05) sy = ty;
   } else sy = real;
 
-  // hero intro (time-based)
-  if (!heroDone) {
-    heroUpdate(t);
-    if (t > MORPH_END + .2) heroDone = true;
-  }
-  // hero headline fades out before it reaches the nav (it scrolls natively, so use the real scroll)
-  const headTop = H * .41 - hfs / 2 - (real - storyTop);
-  const fadeStart = Math.min(navH + 1.9 * hfs, H * .41 - hfs / 2);
-  const headFade = seg(headTop, navH + .55 * hfs, fadeStart);
-  headline.style.opacity = headFade;
-  // hero sub-line: fades in and rises after the name completes, then follows the headline's fade rule
-  const subIn = eOut(seg(t, SUB_T0, SUB_T1));
-  heroSub.style.opacity = subIn * headFade;
-  heroSub.style.transform = `translate3d(0,${(8 * (1 - subIn)).toFixed(2)}px,0)`;
-
-  const p = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, storyH - H));
-
-  // scroll cue (arrow + label): enters after the sub-line, is gone as soon as the visitor starts scrolling
-  const goIn = eOut(seg(t, GO_T0, GO_T1)), goOp = goIn * headFade * (1 - seg(p, 0, .02));
-  heroGo.style.opacity = goOp;
-  heroGo.style.transform = `translate3d(0,${(6 * (1 - goIn)).toFixed(2)}px,0)`;
+  // hero film: the scroll steps through the stills; the last tenth of its stretch holds on the finished arch
+  const v = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, filmLen * FILM_END));
+  const p = reduced ? 0 : clamp((sy - storyTop - filmLen) / Math.max(1, storyH - H - filmLen));
+  filmWant = Math.round(v * (FILM_N - 1));
+  filmDraw();
+  // as the story starts, the film leans in and clears for the cards
+  const filmOut = seg(p, 0, .045);
+  film.style.opacity = (1 - filmOut).toFixed(3);
+  film.style.transform = filmOut > 0 ? `scale(${(1 + .06 * eOut(filmOut)).toFixed(4)})` : 'none';
+  film.style.visibility = filmOut >= 1 ? 'hidden' : 'visible';
+  // the name and sub-line are there from the start and clear the sky before the first blocks arrive (about a quarter in)
+  const headOut = seg(v, .05, .19), headOp = 1 - headOut;
+  headline.style.opacity = heroSub.style.opacity = headOp.toFixed(3);
+  headline.style.transform = `translate3d(0,${(-50 - 22 * headOut).toFixed(2)}%,0)`;
+  heroSub.style.transform = `translate3d(0,${(-18 * n * headOut).toFixed(2)}px,0)`;
+  hero.style.visibility = headOp < .01 ? 'hidden' : 'visible';
+  // scroll cue (arrow + label): gone as soon as the visitor starts scrolling
+  const goOp = 1 - seg(v, 0, .035);
+  heroGo.style.opacity = goOp.toFixed(3);
   heroGo.style.visibility = goOp < .01 ? 'hidden' : 'visible';
 
   // cards
@@ -1769,23 +1721,23 @@ else career.classList.add('live');
 
 /* ───────────── boot ───────────── */
 layout();
-if (reduced) { heroUpdate(99); heroDone = true; units.forEach(un => un.el.classList.add('on')); }
+if (reduced) { units.forEach(un => un.el.classList.add('on')); }
 let rz = 0;
 addEventListener('resize', () => {
   cancelAnimationFrame(rz);
-  rz = requestAnimationFrame(() => { layout(); if (heroDone) heroUpdate(99); });
+  rz = requestAnimationFrame(() => { layout(); });
 });
 if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { layout(); if (heroDone) heroUpdate(99); });
+  document.fonts.ready.then(() => { layout(); });
 }
-addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
+addEventListener('load', () => { layout(); });
 // arriving from a case-study page with a section hash: land on that part of the story
 const hashGo = { '#top': 'top', '#case-studies': 'cases', '#about': 'about', '#manifesto': 'manifesto', '#career': 'career', '#faq': 'faq', '#contact': 'contact' }[location.hash];
 if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
 // arriving with #case-02 (to 04): the wheel, turned so that card sits in the centre (each turn step is a quarter of p .30 to .57)
 const caseGo = /^#case-0([1-4])$/.exec(location.hash);
 if (caseGo) addEventListener('load', () => requestAnimationFrame(() =>
-  jump(reduced ? targets.cases() : storyTop + (caseGo[1] === '1' ? CASES_P : .30 + (caseGo[1] - 1) * .0675) * (storyH - H))));
+  jump(reduced ? targets.cases() : pY(caseGo[1] === '1' ? CASES_P : .30 + (caseGo[1] - 1) * .0675))));
 requestAnimationFrame(frame);
 })();
 </script>
