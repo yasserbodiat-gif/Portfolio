@@ -1049,25 +1049,61 @@ const filmBase = filmSmall ? 'm' : 'd';
 const filmBest = filmLite ? filmBase : filmPx > 1900 && !filmSmall ? 'h' : filmPx > 1100 ? 'd' : 'm';
 const filmImgs = { [filmBase]: new Array(FILM_N).fill(null), [filmBest]: new Array(FILM_N).fill(null) };
 const filmCtx = film.getContext('2d');
-let filmShown = '', filmWant = 0;
+let filmShown = '', filmGoal = 0, filmPos = 0, filmLast = 0;
 film.width = FILM_W[filmBest]; film.height = FILM_W[filmBest] * 9 / 16;
-function filmDraw() {
-  // the wanted still, sharp if it has arrived, else light; failing both, the nearest still that has arrived
-  const hi = filmImgs[filmBest], lo = filmImgs[filmBase];
-  let im = hi[filmWant] || lo[filmWant], key = (hi[filmWant] ? 'h' : 'l') + filmWant;
-  for (let d = 1; d < FILM_N && !im; d++) {
-    const k = lo[filmWant - d] || hi[filmWant - d] ? filmWant - d : lo[filmWant + d] || hi[filmWant + d] ? filmWant + d : -1;
-    if (k >= 0) { im = hi[k] || lo[k]; key = (hi[k] ? 'h' : 'l') + k; }
+// stills near the playhead are decoded ahead of time (off the main thread), so drawing one never waits on a decode
+const FILM_NEAR = 4, FILM_KEEP = 6;
+const filmBmp = new Map();                // still index → { set, bmp }, bmp is null while it is being decoded
+const filmSrc = k => filmImgs[filmBest][k] ? filmBest : filmImgs[filmBase][k] ? filmBase : '';
+function filmWarm(c) {
+  if (!window.createImageBitmap) return;
+  for (const [k, e] of filmBmp) if (Math.abs(k - c) > FILM_KEEP && e.bmp) { e.bmp.close(); filmBmp.delete(k); }
+  for (let k = Math.max(0, c - FILM_NEAR); k <= Math.min(FILM_N - 1, c + FILM_NEAR + 1); k++) {
+    const set = filmSrc(k), e = filmBmp.get(k);
+    if (!set || (e && (e.set === set || !e.bmp))) continue;      // nothing to decode, already sharp, or busy
+    const slot = { set, bmp: e ? e.bmp : null, busy: true };
+    filmBmp.set(k, slot);
+    createImageBitmap(filmImgs[set][k]).then(b => {
+      if (filmBmp.get(k) !== slot) { b.close(); return; }
+      if (slot.bmp) slot.bmp.close();
+      slot.bmp = b; slot.busy = false; filmShown = '';
+    }, () => { if (filmBmp.get(k) === slot && !slot.bmp) filmBmp.delete(k); });
   }
-  if (!im || key === filmShown) return;
+}
+// what to draw for still k: [source, tag], or the nearest still that has arrived
+function filmPick(k) {
+  for (let d = 0; d < FILM_N; d++) for (const q of d ? [k - d, k + d] : [k]) {
+    const e = filmBmp.get(q), set = filmSrc(q);
+    if (e && e.bmp) return [e.bmp, e.set + q];
+    if (set) return [filmImgs[set][q], set + q];
+  }
+  return null;
+}
+function filmDraw(dt) {
+  // the playhead glides after the scroll; once the scroll rests it drifts onto a whole still, so a pause never shows a blend
+  const still = Math.abs(filmGoal - filmLast) < .004;
+  filmLast = filmGoal;
+  const goal = still ? Math.round(filmGoal) : filmGoal;
+  if (Math.abs(goal - filmPos) > 30 || !dt) filmPos = goal;      // a jump (nav link, reload) lands at once
+  else filmPos += (goal - filmPos) * (1 - Math.pow(1 - (still ? .12 : .3), dt / 16.67));
+  if (Math.abs(goal - filmPos) < .004) filmPos = goal;
+  const k = Math.min(FILM_N - 1, Math.floor(filmPos)), f = Math.round((filmPos - k) * 40) / 40;
+  filmWarm(k);
+  // between two stills the next one is laid over the first, so slow movement flows instead of stepping
+  const a = filmPick(k), b = f > 0 && k < FILM_N - 1 ? filmPick(k + 1) : null;
+  if (!a) return;
+  const key = a[1] + (b && b[1] !== a[1] ? '+' + b[1] + '@' + f : '');
+  if (key === filmShown) return;
   filmShown = key;
-  filmCtx.drawImage(im, 0, 0, film.width, film.height);
+  filmCtx.globalAlpha = 1;
+  filmCtx.drawImage(a[0], 0, 0, film.width, film.height);
+  if (b && b[1] !== a[1]) { filmCtx.globalAlpha = f; filmCtx.drawImage(b[0], 0, 0, film.width, film.height); }
 }
 function filmLoad(set, i) {
   return new Promise(done => {
     const im = new Image();
     im.decoding = 'async';
-    im.onload = () => { filmImgs[set][i] = im; filmDraw(); done(); };
+    im.onload = () => { filmImgs[set][i] = im; if (!i) filmDraw(0); done(); };
     im.onerror = done;
     im.src = `assets/hero/${set}/${String(i).padStart(3, '0')}.webp`;
   });
@@ -1464,8 +1500,8 @@ function frame(now) {
   // hero film: the scroll steps through the stills across the whole 300vh
   const v = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, filmLen));
   const p = reduced ? 0 : clamp((sy - storyTop - filmLen) / Math.max(1, storyH - H - filmLen));
-  filmWant = Math.round(v * (FILM_N - 1));
-  filmDraw();
+  filmGoal = v * (FILM_N - 1);
+  filmDraw(dt);
   // over its last 15% the film leans in and clears for the cards
   const filmOut = seg(v, FILM_FADE, 1);
   film.style.opacity = (1 - filmOut).toFixed(3);
