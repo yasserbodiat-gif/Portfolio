@@ -1047,37 +1047,43 @@ const filmLite = filmConn.saveData || /2g|3g/.test(filmConn.effectiveType || '')
 const FILM_W = { m: 960, d: 1600, h: 2560 };
 const filmBase = filmSmall ? 'm' : 'd';
 const filmBest = filmLite ? filmBase : filmPx > 1900 && !filmSmall ? 'h' : filmPx > 1100 ? 'd' : 'm';
-const filmImgs = { [filmBase]: new Array(FILM_N).fill(null), [filmBest]: new Array(FILM_N).fill(null) };
+// Memory: every still is kept only as its small compressed file. Just the few stills around the playhead are ever
+// unpacked (a 2560 still is about 15 MB unpacked), and each is released as the playhead moves on.
+const filmFiles = { [filmBase]: new Array(FILM_N).fill(null), [filmBest]: new Array(FILM_N).fill(null) };
 const filmCtx = film.getContext('2d');
 let filmShown = '', filmGoal = 0, filmPos = 0, filmLast = 0;
 film.width = FILM_W[filmBest]; film.height = FILM_W[filmBest] * 9 / 16;
-// stills near the playhead are decoded ahead of time (off the main thread), so drawing one never waits on a decode
-const FILM_NEAR = 4, FILM_KEEP = 6;
-const filmBmp = new Map();                // still index → { set, bmp }, bmp is null while it is being decoded
-const filmSrc = k => filmImgs[filmBest][k] ? filmBest : filmImgs[filmBase][k] ? filmBase : '';
+const FILM_NEAR = 3, FILM_KEEP = 4;       // unpack ±3 stills around the playhead (+1 ahead for the blend), release beyond ±4
+const filmBmp = new Map();                // still index → { set, pic, dead }; pic is null while it is being unpacked
+const filmSrc = k => filmFiles[filmBest][k] ? filmBest : filmFiles[filmBase][k] ? filmBase : '';
+// unpack one compressed still off the main thread; browsers without createImageBitmap get an <img> on a blob URL
+const filmOpen = blob => window.createImageBitmap ? createImageBitmap(blob) : new Promise((ok, no) => {
+  const im = new Image(), url = URL.createObjectURL(blob);
+  im.close = () => { URL.revokeObjectURL(url); im.src = ''; };
+  im.onload = () => ok(im); im.onerror = () => { im.close(); no(); };
+  im.src = url;
+});
 function filmWarm(c) {
-  if (!window.createImageBitmap) return;
-  for (const [k, e] of filmBmp) if (Math.abs(k - c) > FILM_KEEP && e.bmp) { e.bmp.close(); filmBmp.delete(k); }
+  for (const [k, e] of filmBmp) if (Math.abs(k - c) > FILM_KEEP) { e.dead = true; if (e.pic) e.pic.close(); filmBmp.delete(k); }
   for (let k = Math.max(0, c - FILM_NEAR); k <= Math.min(FILM_N - 1, c + FILM_NEAR + 1); k++) {
     const set = filmSrc(k), e = filmBmp.get(k);
-    if (!set || (e && (e.set === set || !e.bmp))) continue;      // nothing to decode, already sharp, or busy
-    const slot = { set, bmp: e ? e.bmp : null, busy: true };
+    if (!set || (e && (e.set === set || e.busy))) continue;      // not downloaded yet, already at its best, or being unpacked
+    const slot = e || { set: '', pic: null, dead: false, busy: false };
+    slot.busy = true;
     filmBmp.set(k, slot);
-    createImageBitmap(filmImgs[set][k]).then(b => {
-      if (filmBmp.get(k) !== slot) { b.close(); return; }
-      if (slot.bmp) slot.bmp.close();
-      slot.bmp = b; slot.busy = false; filmShown = '';
-    }, () => { if (filmBmp.get(k) === slot && !slot.bmp) filmBmp.delete(k); });
+    filmOpen(filmFiles[set][k]).then(pic => {
+      slot.busy = false;
+      if (slot.dead) { pic.close(); return; }
+      if (slot.pic) slot.pic.close();
+      slot.pic = pic; slot.set = set; filmShown = '';
+    }, () => { slot.busy = false; if (!slot.dead && !slot.pic) filmBmp.delete(k); });
   }
 }
-// what to draw for still k: [source, tag], or the nearest still that has arrived
+// the unpacked still nearest to k: [picture, tag, index]
 function filmPick(k) {
-  for (let d = 0; d < FILM_N; d++) for (const q of d ? [k - d, k + d] : [k]) {
-    const e = filmBmp.get(q), set = filmSrc(q);
-    if (e && e.bmp) return [e.bmp, e.set + q];
-    if (set) return [filmImgs[set][q], set + q];
-  }
-  return null;
+  let best = null, gap = 1e9;
+  for (const [q, e] of filmBmp) if (e.pic && Math.abs(q - k) < gap) { gap = Math.abs(q - k); best = [e.pic, e.set + q, q]; }
+  return best;
 }
 function filmDraw(dt) {
   // the playhead glides after the scroll; once the scroll rests it drifts onto a whole still, so a pause never shows a blend
@@ -1090,23 +1096,20 @@ function filmDraw(dt) {
   const k = Math.min(FILM_N - 1, Math.floor(filmPos)), f = Math.round((filmPos - k) * 40) / 40;
   filmWarm(k);
   // between two stills the next one is laid over the first, so slow movement flows instead of stepping
-  const a = filmPick(k), b = f > 0 && k < FILM_N - 1 ? filmPick(k + 1) : null;
+  const a = filmPick(k), b = a && a[2] === k && f > 0 ? filmPick(k + 1) : null;
   if (!a) return;
-  const key = a[1] + (b && b[1] !== a[1] ? '+' + b[1] + '@' + f : '');
+  const blend = b && b[2] === k + 1;
+  const key = a[1] + (blend ? '+' + b[1] + '@' + f : '');
   if (key === filmShown) return;
   filmShown = key;
   filmCtx.globalAlpha = 1;
   filmCtx.drawImage(a[0], 0, 0, film.width, film.height);
-  if (b && b[1] !== a[1]) { filmCtx.globalAlpha = f; filmCtx.drawImage(b[0], 0, 0, film.width, film.height); }
+  if (blend) { filmCtx.globalAlpha = f; filmCtx.drawImage(b[0], 0, 0, film.width, film.height); filmCtx.globalAlpha = 1; }
 }
 function filmLoad(set, i) {
-  return new Promise(done => {
-    const im = new Image();
-    im.decoding = 'async';
-    im.onload = () => { filmImgs[set][i] = im; if (!i) filmDraw(0); done(); };
-    im.onerror = done;
-    im.src = `assets/hero/${set}/${String(i).padStart(3, '0')}.webp`;
-  });
+  return fetch(`assets/hero/${set}/${String(i).padStart(3, '0')}.webp`)
+    .then(r => r.ok ? r.blob() : null)
+    .then(blob => { if (blob) { filmFiles[set][i] = blob; if (!i) filmDraw(0); } }, () => {});
 }
 // one set in order, four stills at a time
 const filmRun = (set, from) => new Promise(done => {
