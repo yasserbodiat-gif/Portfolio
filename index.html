@@ -19,7 +19,7 @@
   The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
   and assets/butterfly_still.jpg.
   The hero film is real: 120 stills of Yasser's "Video 3" in assets/hero/
-  (d = 1600 wide, m = 960 wide), stepped through by the scroll.
+  (h = 2560 wide, d = 1600 wide, m = 960 wide), stepped through by the scroll.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
 */
 @font-face{
@@ -1038,37 +1038,50 @@ $$('.zh').forEach(h => $$('.w', h).forEach((el, i) => el.style.setProperty('--i'
 const FILM_N = 120;                       // every second frame of the 10 s film
 const FILM_VH = 3, STORY_VH = 19;         // #story is 1900vh tall; the film owns the first 300vh
 const FILM_FADE = .85;                    // the film fades out over its last 15%, while it is still playing
-const filmSet = Math.min(innerWidth, innerHeight * 1.2) < 820 ? 'm' : 'd';
-const filmImgs = new Array(FILM_N).fill(null);
+// two passes: a light set first so the scroll works at once, then the sharp set for this screen
+// (m = 960 wide, d = 1600, h = 2560; the film is drawn up to twice the screen's width on tall screens)
+const filmPx = Math.max(innerWidth, Math.min(innerHeight * 16 / 9, 2 * innerWidth)) * Math.min(devicePixelRatio || 1, 3);
+const filmSmall = Math.min(innerWidth, innerHeight * 1.2) < 820;
+const filmConn = navigator.connection || {};
+const filmLite = filmConn.saveData || /2g|3g/.test(filmConn.effectiveType || '');      // data saver or a slow line: light set only
+const FILM_W = { m: 960, d: 1600, h: 2560 };
+const filmBase = filmSmall ? 'm' : 'd';
+const filmBest = filmLite ? filmBase : filmPx > 1900 && !filmSmall ? 'h' : filmPx > 1100 ? 'd' : 'm';
+const filmImgs = { [filmBase]: new Array(FILM_N).fill(null), [filmBest]: new Array(FILM_N).fill(null) };
 const filmCtx = film.getContext('2d');
-let filmShown = -1, filmWant = 0;
-film.width = filmSet === 'm' ? 960 : 1600; film.height = filmSet === 'm' ? 540 : 900;
+let filmShown = '', filmWant = 0;
+film.width = FILM_W[filmBest]; film.height = FILM_W[filmBest] * 9 / 16;
 function filmDraw() {
-  // nearest still that has arrived, preferring the one just before
-  let k = -1;
-  for (let d = 0; d < FILM_N && k < 0; d++) {
-    if (filmImgs[filmWant - d]) k = filmWant - d;
-    else if (filmImgs[filmWant + d]) k = filmWant + d;
+  // the wanted still, sharp if it has arrived, else light; failing both, the nearest still that has arrived
+  const hi = filmImgs[filmBest], lo = filmImgs[filmBase];
+  let im = hi[filmWant] || lo[filmWant], key = (hi[filmWant] ? 'h' : 'l') + filmWant;
+  for (let d = 1; d < FILM_N && !im; d++) {
+    const k = lo[filmWant - d] || hi[filmWant - d] ? filmWant - d : lo[filmWant + d] || hi[filmWant + d] ? filmWant + d : -1;
+    if (k >= 0) { im = hi[k] || lo[k]; key = (hi[k] ? 'h' : 'l') + k; }
   }
-  if (k < 0 || k === filmShown) return;
-  filmShown = k;
-  filmCtx.drawImage(filmImgs[k], 0, 0, film.width, film.height);
+  if (!im || key === filmShown) return;
+  filmShown = key;
+  filmCtx.drawImage(im, 0, 0, film.width, film.height);
 }
-function filmLoad(i) {
+function filmLoad(set, i) {
   return new Promise(done => {
     const im = new Image();
     im.decoding = 'async';
-    im.onload = () => { filmImgs[i] = im; filmDraw(); done(); };
+    im.onload = () => { filmImgs[set][i] = im; filmDraw(); done(); };
     im.onerror = done;
-    im.src = `assets/hero/${filmSet}/${String(i).padStart(3, '0')}.webp`;
+    im.src = `assets/hero/${set}/${String(i).padStart(3, '0')}.webp`;
   });
 }
-// the first still alone, then the rest in order, four at a time (reduced motion keeps the first still only)
-filmLoad(0).then(() => {
-  if (reduced) return;
-  let next = 1;
-  const run = () => next < FILM_N ? filmLoad(next++).then(run) : 0;
+// one set in order, four stills at a time
+const filmRun = (set, from) => new Promise(done => {
+  let next = from, live = 4;
+  const run = () => next < FILM_N ? filmLoad(set, next++).then(run) : --live || done();
   for (let k = 0; k < 4; k++) run();
+});
+// the first still alone (sharp straight away), then the light set, then the sharp set; reduced motion keeps the first still only
+filmLoad(filmBest, 0).then(() => {
+  if (reduced) return;
+  (filmBest === filmBase ? Promise.resolve() : filmRun(filmBase, 1)).then(() => filmRun(filmBest, 1));
 });
 
 /* ───────────── cards ───────────── */
