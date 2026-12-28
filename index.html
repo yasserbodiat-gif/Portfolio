@@ -63,8 +63,32 @@ h1,h2,p{margin:0}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ───────────── Nav ───────────── */
+/* ───────────── TL;DR strip: a bright band across the very top of the page; the nav sits under it ───────────── */
+.tldr{position:fixed;left:0;right:0;top:0;z-index:60;background:#FFD43B;color:#1F2430;overflow:hidden}
+.tldr-btn{
+  display:block;width:100%;min-height:34px;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden;
+  text-align:left;cursor:pointer;color:inherit;font-family:inherit;-webkit-tap-highlight-color:transparent;
+  font-size:13px;font-weight:600;letter-spacing:.005em;line-height:34px;
+}
+.tldr-btn:focus-visible{outline:2px solid #1F2430;outline-offset:-3px}
+.tldr-track{display:flex;width:max-content;animation:tldr var(--tdur,40s) linear infinite;will-change:transform}
+.tldr-btn[aria-pressed="true"] .tldr-track{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.tldr-btn:hover .tldr-track{animation-play-state:paused}}
+.tldr-set{display:flex;flex:none;align-items:center;white-space:nowrap}
+.tldr-set span{padding:0 18px}
+.tldr-set svg{flex:none;width:11px;height:11px}
+@keyframes tldr{to{transform:translateX(-50%)}}
+/* reduced motion: one still copy, centred; it wraps on narrow screens */
+@media (prefers-reduced-motion:reduce){
+  .tldr-btn{cursor:default;line-height:1.35}
+  .tldr-track{animation:none;width:auto;display:block}
+  .tldr-set{flex-wrap:wrap;justify-content:center;padding:8px 10px;row-gap:3px}
+  .tldr-set~.tldr-set{display:none}
+  .tldr-set span{padding:0 10px}
+  .tldr-set svg:last-child{display:none}
+}
 .nav{
-  position:fixed;left:0;right:0;top:0;z-index:50;
+  position:fixed;left:0;right:0;top:var(--bar,34px);z-index:50;
   height:calc(86px*var(--n));padding:0 calc(40px*var(--n));
   display:flex;align-items:center;justify-content:flex-end;pointer-events:none;
 }
@@ -769,6 +793,11 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   </symbol>
 </svg>
 
+<aside class="tldr" aria-label="In short">
+  <p class="sr">Yasser Bodiat. Design Lead for Auto&amp;General, Dialdirect, Budget Insurance and First For Women.</p>
+  <button class="tldr-btn" type="button" aria-pressed="false" aria-label="Pause the moving banner"><span class="tldr-track" aria-hidden="true"></span></button>
+</aside>
+
 <nav class="nav" aria-label="Primary">
   <div class="links">
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
@@ -1010,6 +1039,29 @@ const smooth = finePointer && !reduced;
 
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
+/* ───────────── TL;DR strip ───────────── */
+// the items run in a loop: enough copies to fill the screen, twice over, sliding left by half their width
+const TLDR = ['Yasser Bodiat', 'Design Lead for Auto&General', 'Dialdirect', 'Budget Insurance', 'First For Women'];
+const tldr = $('.tldr'), tldrBtn = $('.tldr-btn'), tldrTrack = $('.tldr-track');
+const tldrSet = '<span class="tldr-set">' + TLDR.map(t => `<span>${t.replace(/&/g, '&amp;')}</span><svg><use href="#spark"/></svg>`).join('') + '</span>';
+let tldrN = 0;
+function tldrFit() {
+  if (!tldrN) tldrTrack.innerHTML = tldrSet;
+  const one = tldrTrack.firstElementChild.offsetWidth || 600;
+  const n = reduced ? 1 : 2 * Math.max(1, Math.ceil((root.clientWidth || innerWidth) / one));
+  if (n !== tldrN) { tldrN = n; tldrTrack.innerHTML = tldrSet.repeat(n); }
+  tldrTrack.style.setProperty('--tdur', (one * n / 2 / 45).toFixed(1) + 's');      // about 45px a second
+  root.style.setProperty('--bar', tldr.offsetHeight + 'px');                         // the nav starts below the strip
+}
+if (reduced) tldrBtn.disabled = true;               // nothing moves, so there is nothing to pause
+else tldrBtn.addEventListener('click', () => {
+  const on = tldrBtn.getAttribute('aria-pressed') !== 'true';
+  tldrBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  tldrBtn.setAttribute('aria-label', on ? 'Play the moving banner' : 'Pause the moving banner');
+});
+tldrFit();
+addEventListener('resize', tldrFit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(tldrFit);
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
 const heroSub = $('.hero-sub'), heroGo = $('.hero-go'), film = $('.hero-film');
 const processEl = $('.process'), cardsEl = $('.cards');
