@@ -468,19 +468,20 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
 
 /* SummaryChips: one big two-tone paragraph; the stickers in it open proof cards */
 .sc{
-  position:relative;z-index:5;text-align:left;
+  position:relative;z-index:5;text-align:center;
   max-width:calc(1100px*var(--n));margin:0 auto;padding:calc(120px*var(--n)) 0 calc(64px*var(--n));
 }
 body.m .sc{max-width:none;padding:72px 0 24px}
+.sc>.eb{justify-content:center}
 .sc-p{
   position:relative;margin-top:calc(36px*var(--n));
-  font-size:max(28px,calc(46px*var(--n)));font-weight:500;line-height:1.32;letter-spacing:-.025em;color:var(--ink);
+  font-size:max(19px,calc(25px*var(--n)));font-weight:500;line-height:1.7;letter-spacing:-.015em;color:var(--ink);
 }
-body.m .sc-p{font-size:clamp(23px,calc(39px*var(--n)),30px);margin-top:24px}
+body.m .sc-p{font-size:18px;margin-top:22px}
 .sc-p .g{color:var(--muted)}
 .sc-nb{white-space:nowrap}
 .sc-chip{
-  font-size:.72em;vertical-align:.12em;cursor:pointer;margin:0 .1em;
+  font-size:.84em;vertical-align:.06em;cursor:pointer;margin:0 .1em;
   transition:transform .18s var(--eo),box-shadow .18s var(--eo);-webkit-tap-highlight-color:transparent;
 }
 @media (hover:hover) and (pointer:fine){
