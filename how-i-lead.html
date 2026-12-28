@@ -335,7 +335,7 @@ body.m .dk-out{font-size:19px;max-width:none;margin-top:22px}
 body.m #lesson{padding-top:64px}
 .ls-2{margin-top:calc(220px*var(--n))}
 body.m .ls-2{margin-top:120px}
-/* the four motivators: big tilted stickers; the chosen one straightens and lifts, and its panel opens below */
+/* the four motivators: big straight stickers; the chosen one lifts, and its panel opens below */
 .mv{margin-top:calc(96px*var(--n))}
 body.m .mv{margin-top:56px}
 .mv-row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(30px*var(--n)) calc(34px*var(--n))}
@@ -346,12 +346,21 @@ body.m .mv-row{gap:20px 16px}
 }
 body.m .mv-s{font-size:clamp(22px,6.6vw,30px)}
 @media (hover:hover) and (pointer:fine){
-  .mv-s:hover{transform:translateY(-3px) rotate(var(--r,-3deg))}
+  .mv-s:hover{transform:translateY(-3px)}
 }
-.mv-s[aria-selected="true"]{transform:translateY(-8px) rotate(0deg);box-shadow:0 16px 30px rgba(31,36,48,.24)}
+.mv-s[aria-selected="true"]{transform:translateY(-8px);box-shadow:0 16px 30px rgba(31,36,48,.24)}
+/* each sticker is a button, and says so: a plus that turns into a minus on the open one, and a line of help above the row */
+.mv-s{display:inline-flex;align-items:center;gap:.4em;transform:none;padding-right:.42em}
+.mv-s i{position:relative;flex:none;width:.62em;height:.62em;border-radius:50%;background:rgba(31,36,48,.14)}
+.mv-s.st-navy i,.mv-s.st-slate i{background:rgba(255,255,255,.2)}
+.mv-s i::before,.mv-s i::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:.05em;min-height:1.5px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .25s var(--eo)}
+.mv-s i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.mv-s[aria-selected="true"] i::after{transform:translate(-50%,-50%) rotate(0deg)}
+.mv-hint{font-size:max(14px,calc(15px*var(--n)));font-weight:400;line-height:1.4;color:var(--muted-s);margin-bottom:calc(26px*var(--n))}
+body.m .mv-hint{margin-bottom:18px}
 .mv-s:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 /* they fall into place one by one, 120ms apart, the first time the row is seen */
-.js .mv-row:not(.in) .mv-s{opacity:0;transform:translateY(-54px) rotate(calc(var(--r,-3deg) - 9deg))}
+.js .mv-row:not(.in) .mv-s{opacity:0;transform:translateY(-54px)}
 .js .mv-row.in:not(.done) .mv-s{
   transition:transform .6s cubic-bezier(.3,1.45,.5,1) calc(var(--i)*120ms),opacity .18s linear calc(var(--i)*120ms),box-shadow .25s var(--eo);
 }
@@ -530,9 +539,9 @@ body.m .end{margin-top:80px;padding-top:16px}
   .pf{transform:rotate(-1deg)}
   .pf.inl{transform:none}
   .js .mv-row .mv-s,.js .mv-row.in:not(.done) .mv-s{opacity:1;transition:none}
-  .js .mv-row:not(.in) .mv-s{transform:rotate(var(--r,-3deg))}
-  .mv-s:hover{transform:rotate(var(--r,-3deg))}
-  .mv-s[aria-selected="true"]{transform:translateY(-8px) rotate(0deg)}
+  .js .mv-row:not(.in) .mv-s,.mv-s:hover{transform:none}
+  .mv-s[aria-selected="true"]{transform:translateY(-8px)}
+  .mv-s i::before,.mv-s i::after{transition:none}
   .fr li::before,.fr-n,.fr-l .stk,.fr-links a,.end a{transition:none}
   .js .rg .rg-c,.js .rg:not(.in) .rg-c{stroke-dashoffset:0;transition:none}
   .js .rg .rl,.js .rg .rg-d,.rg-lines button{transition:none}
@@ -610,7 +619,7 @@ body.m .end{margin-top:80px;padding-top:16px}
             <p class="pf-stat"><b>4</b> verticals</p>
             <p class="pf-stat"><b>5</b> brands</p>
           </div>
-          <p class="pf-cap pf-foot">Pre-login and sales, across Auto&amp;General, Budget, First for Women, Dial Direct and Virseker.</p>
+          <p class="pf-cap pf-foot">Pre-login and sales, across Auto&amp;General, Budget, First For Women, Dialdirect and Virseker.</p>
         </div></div>
         <div class="pf" id="pf-2" role="group" aria-label="People are driven differently: the four motivators" tabindex="-1" hidden><div class="pf-in">
           <a class="pf-go" href="#lesson">
@@ -675,6 +684,7 @@ body.m .end{margin-top:80px;padding-top:16px}
     <p class="xl-sub ri">Ambition. Craft. Progress. It took managing a team to learn that's just me.</p>
     <p class="xl ls-2 wr"><span>They're not.</span> <span class="g">So I lead each person differently.</span></p>
     <div class="mv">
+      <p class="mv-hint" id="mv-hint">Pick one to see how I lead that person.</p>
       <div class="mv-row" role="tablist" aria-label="What drives each person"></div>
       <div class="mv-panel" id="mv-panel" role="tabpanel" tabindex="0"></div>
     </div>
@@ -1041,21 +1051,21 @@ function summaryChips(box) {
 
 /* ───────────── 3. The lesson: the four motivators ─────────────
    [[CONFIRM]] The panel copy below is a DRAFT in Yasser's voice. Edit the text between the quotes; nothing else needs to change.
-   colour is one of: sand, rose, navy, slate. tilt is in degrees. The first one is open when the page loads. */
+   colour is one of: sand, rose, navy, slate. The first one is open when the page loads. */
 const MOTIVATORS = [
-  { name: 'Stability', colour: 'sand', tilt: -3,
+  { name: 'Stability', colour: 'sand',
     goals:    'Clear and steady, no surprises.',
     feedback: 'Regular and private, so nothing builds up.',
     work:     'Well-scoped, predictable streams they can own.' },
-  { name: 'The team', colour: 'rose', tilt: 2,
+  { name: 'The team', colour: 'rose',
     goals:    'Shared with the group, wins celebrated together.',
     feedback: 'Often, and face to face.',
     work:     'Collaborative pieces, pairing, being the go-to person for others.' },
-  { name: 'Progress', colour: 'navy', tilt: -2,
+  { name: 'Progress', colour: 'navy',
     goals:    'Tied to the next level, with what “ready” looks like spelled out.',
     feedback: 'Direct and frequent, framed around growth.',
     work:     'Stretch projects and visibility with senior stakeholders.' },
-  { name: 'The craft', colour: 'slate', tilt: 3,
+  { name: 'The craft', colour: 'slate',
     goals:    'Quality bars, not just deadlines.',
     feedback: 'In the detail, in the file.',
     work:     'The hardest design problems and room to explore.' }
@@ -1065,7 +1075,7 @@ const MOTIVATOR_COLUMNS = [['goals', 'How I set goals'], ['feedback', 'How I giv
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const mvRow = $('.mv-row'), mvPanel = $('.mv-panel');
 mvRow.innerHTML = MOTIVATORS.map((m, i) =>
-  `<button class="stk mv-s st-${m.colour}" style="--r:${m.tilt}deg;--i:${i}" type="button" role="tab" id="mv-t${i}" aria-controls="mv-panel" aria-selected="false" tabindex="-1">${esc(m.name)}</button>`).join('');
+  `<button class="stk mv-s st-${m.colour}" style="--i:${i}" type="button" role="tab" id="mv-t${i}" aria-controls="mv-panel" aria-selected="false" tabindex="-1">${esc(m.name)}<i aria-hidden="true"></i></button>`).join('');
 const mvTabs = $$('.mv-s', mvRow);
 let mvCur = -1;
 function setMotivator(i, anim) {
