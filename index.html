@@ -651,16 +651,10 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 .cr-detail{position:absolute;left:0;right:0;bottom:calc(26px*var(--n));z-index:2;text-align:center;padding:0 16px}
 .cr-d.swap{animation:crSwap .4s var(--eo) both}
 @keyframes crSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cr-d1{font-size:max(17px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.25;color:#F1ECEA}
-.cr-d2{font-size:max(12px,calc(14px*var(--n)));font-weight:400;line-height:1.4;color:#8C8F9A;margin-top:calc(6px*var(--n))}
-.cr-d3{font-size:max(13px,calc(15px*var(--n)));font-weight:400;line-height:1.4;color:#C9C5C6;margin-top:calc(4px*var(--n))}
-.cr-legend{
-  display:flex;justify-content:center;gap:calc(18px*var(--n));margin-top:calc(16px*var(--n));
-  font-size:max(11px,calc(12px*var(--n)));font-weight:400;line-height:1.2;color:#8C8F9A;
-}
-.cr-legend span{display:inline-flex;align-items:center;gap:.5em}
-.cr-legend i{display:block;width:8px;height:8px;border-radius:50%;background:#F1ECEA}
-.cr-legend i.ring{background:#111111;border:1.5px solid #F1ECEA}
+.cr-d1{font-size:max(18px,calc(24px*var(--n)));font-weight:700;letter-spacing:-.025em;line-height:1.2;color:#FFFFFF}
+.cr-d2{font-size:max(12px,calc(14px*var(--n)));font-weight:400;line-height:1.4;color:#8C8F9A;margin-top:calc(8px*var(--n))}
+.cr-d2 b{font-weight:600;color:#E4DFDD}
+.cr-d3{font-size:max(13px,calc(15px*var(--n)));font-weight:300;line-height:1.45;color:#B4B1B3;margin-top:calc(10px*var(--n))}
 /* narrow screens: the arc becomes a strip that scrolls sideways, with the detail lines under it */
 #career.strip .cr-arc{height:auto}
 #career.strip .cr-scroll{
@@ -922,7 +916,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
     <div class="cr-fade" aria-hidden="true"></div>
     <div class="cr-detail">
       <div class="cr-d" aria-live="polite"><p class="cr-d1"></p><p class="cr-d2"></p><p class="cr-d3"></p></div>
-      <p class="cr-legend" aria-hidden="true"><span><i></i>Work</span><span><i class="ring"></i>Study</span></p>
     </div>
   </div>
 </section>
@@ -1765,10 +1758,10 @@ const crD = $('.cr-d'), crLines = $$('p', crD);
     sp += `<circle cx="${(700 + rx * Math.cos(a)).toFixed(1)}" cy="${(430 + ry * Math.sin(a)).toFixed(1)}" r="${(.5 + rnd() * 1.5).toFixed(2)}" fill="#F2F7F6" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`;
   }
   $('#cr-sparks').innerHTML = sp;
-  $('#cr-nodes').innerHTML = CR_ITEMS.map(([kind], i) => {
+  $('#cr-nodes').innerHTML = CR_ITEMS.map((it, i) => {
     const x = 150 + i * 220, y = (430 - 200 * Math.sqrt(1 - Math.pow((x - 700) / 860, 2))).toFixed(1);
     return `<g class="cr-n"><circle class="cr-halo" cx="${x}" cy="${y}" r="14" fill="#C3B3A1" filter="url(#cr-soft)"/>`
-      + `<circle class="cr-core" cx="${x}" cy="${y}" r="4" ${kind === 'work' ? 'fill="#F1ECEA"' : 'fill="#111111" stroke="#F1ECEA" stroke-width="1.5"'}/></g>`;
+      + `<circle class="cr-core" cx="${x}" cy="${y}" r="4" fill="#F1ECEA"/></g>`;
   }).join('');
   crLabels.innerHTML = CR_ITEMS.map(it =>
     `<div class="cr-l"><span class="cr-stem"></span><button class="cr-b" type="button" aria-pressed="false">${it[1]}</button></div>`).join('');
@@ -1805,6 +1798,13 @@ function crSet(i, byUser) {
   crLs.forEach((el, j) => el.classList.toggle('act', j === i));
   crBtns.forEach((el, j) => el.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
   crLines.forEach((el, k) => { el.textContent = CR_ITEMS[i][k + 2]; });
+  // meta line: the place in a heavier weight, the dates left quiet
+  const meta = CR_ITEMS[i][3], cut = meta.lastIndexOf(' · ');
+  if (cut > 0) {
+    const b = document.createElement('b');
+    b.textContent = meta.slice(0, cut);
+    crLines[1].replaceChildren(b, meta.slice(cut));
+  }
   crD.classList.remove('swap'); void crD.offsetWidth; crD.classList.add('swap');
   crCentre(true);
 }
