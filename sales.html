@@ -148,24 +148,12 @@ body.m .vn-bars i{height:calc(3px + 19px*var(--h,.4))}
 }
 body.m .pill{border-radius:26px;padding:0 16px}
 .pill i{width:max(7px,calc(8px*var(--n)));height:max(7px,calc(8px*var(--n)));border-radius:50%;background:var(--live);flex:none}
-.tr-btn{
-  display:inline-flex;align-items:center;min-height:38px;margin-top:calc(8px*var(--n));
-  font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--muted-s);
-}
-.tr-btn:hover{text-decoration:underline;text-underline-offset:.2em}
-.tr{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--glide),visibility 0s .45s}
-.tr.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.tr>div{overflow:hidden;min-height:0}
-.tr p{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);line-height:1.5;max-width:calc(520px*var(--n));margin-top:.7em}
-body.m .tr p{max-width:none}
-.tr p:first-child{margin-top:.2em}
-/* the header is one centred column: tile, headline, intro, controls, transcript */
+/* the header is one centred column: tile, headline, intro, controls */
 .tl-head,body.m .tl-head{flex-direction:column;align-items:center;gap:0;text-align:center}
 .tile,body.m .tile{margin-bottom:calc(28px*var(--n))}
 .tl-text{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
-.tl-h,.role,.tr p{margin-left:auto;margin-right:auto}
+.tl-h,.role{margin-left:auto;margin-right:auto}
 .ctl{width:100%;justify-content:center}
-.tr{width:100%}
 
 /* ───────────── Card grid ───────────── */
 .grid{margin-top:calc(56px*var(--n));display:flex;flex-direction:column;gap:calc(20px*var(--n))}
@@ -676,7 +664,7 @@ body.m .im-end{margin-top:64px;padding-top:16px}
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
   .gt img,.gt-cap,.lb,.lb-img,.sy-tile,.sy-tile span{transition:none}
@@ -740,15 +728,6 @@ body.m .im-end{margin-top:64px;padding-top:16px}
           </div>
           <div class="pill"><i aria-hidden="true"></i>Approved proof of concept</div>
         </div>
-
-        <button class="tr-btn rv" type="button" aria-expanded="false" aria-controls="transcript">Read transcript</button>
-        <div class="tr" id="transcript"><div>
-          <p>This is a new way to buy car and home insurance online.</p>
-          <p>It started as a proposal: a redesigned journey, built to lift conversion and, with it, sales.</p>
-          <p>I designed a proof of concept to show it could work. The business backed it.</p>
-          <p>The new journeys go live in 2027, across all five of our insurance brands.</p>
-          <p>The full story is below.</p>
-        </div></div>
       </div>
     </header>
 
@@ -927,12 +906,12 @@ body.m .im-end{margin-top:64px;padding-top:16px}
       <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Gallery</h2>
       <div class="g-grid">
         <div class="g-row g-row1">
-        <button class="gt" type="button" data-i="0" aria-haspopup="dialog"><img src="assets/gallery-1.jpg" width="1600" height="1120" alt="Dial Direct · Car details step" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car details step</span></button>
+        <button class="gt" type="button" data-i="0" aria-haspopup="dialog"><img src="assets/gallery-1.jpg" width="1600" height="1120" alt="Dialdirect · Car details step" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">Dialdirect · Car details step</span></button>
         <button class="gt" type="button" data-i="1" aria-haspopup="dialog"><img src="assets/gallery-2.jpg" width="1600" height="1064" alt="Auto&amp;General · Your premium" loading="lazy" decoding="async" style="object-position:47% 50%"><span class="gt-cap" aria-hidden="true">Auto&amp;General · Your premium</span></button>
         </div>
         <div class="g-row g-row2">
-        <button class="gt" type="button" data-i="2" aria-haspopup="dialog"><img src="assets/gallery-onboard.jpg" width="1600" height="1200" alt="Dial Direct · Start my quote" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="gt-cap" aria-hidden="true">Dial Direct · Start my quote</span></button>
-        <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-ffw.jpg" width="1600" height="1066" alt="First for Women · Parking questions" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">First for Women · Parking questions</span></button>
+        <button class="gt" type="button" data-i="2" aria-haspopup="dialog"><img src="assets/gallery-onboard.jpg" width="1600" height="1200" alt="Dialdirect · Start my quote" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="gt-cap" aria-hidden="true">Dialdirect · Start my quote</span></button>
+        <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-ffw.jpg" width="1600" height="1066" alt="First For Women · Parking questions" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">First For Women · Parking questions</span></button>
         <button class="gt" type="button" data-i="4" aria-haspopup="dialog"><img src="assets/gallery-figma.jpg" width="1600" height="1066" alt="The working file · Five brands, one system" loading="lazy" decoding="async" style="object-position:52% 40%"><span class="gt-cap" aria-hidden="true">The working file · Five brands, one system</span></button>
         </div>
       </div>
@@ -1073,7 +1052,7 @@ const FIGURES = [                                    // shown as −N%: the sign
 ];
 const BRAND_REST = '';                               // nothing at rest; the brand's name shows here when a circle is picked
 const BRANDS = [                                     // left to right
-  { name: 'Dial Direct',      color: '#0D28BE' },
+  { name: 'Dialdirect',      color: '#0D28BE' },
   { name: 'Budget Insurance', color: '#51A8DC' },
   { name: 'Virseker',         color: '#7CC4C1' },
   { name: 'First For Women',  color: '#C93B75' },
@@ -1253,15 +1232,6 @@ function decodeBars() {
     .catch(() => {});
 }
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(decodeBars);
-
-// transcript
-const trBtn = $('.tr-btn'), tr = $('.tr');
-trBtn.addEventListener('click', () => {
-  const open = !tr.classList.contains('open');
-  tr.classList.toggle('open', open);
-  trBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  trBtn.textContent = open ? 'Hide transcript' : 'Read transcript';
-});
 
 /* ───────────── card 1: timeline (slider) ───────────── */
 const tSlider = $('.t-slider'), tFill = $('.t-fill'), tCarry = $('.t-carry'), tText = $('.t-text');
