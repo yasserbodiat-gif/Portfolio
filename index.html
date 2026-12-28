@@ -16,8 +16,6 @@
   The remaining pictures on this page (sky plate, sky video,
   conch / pearl / capsule) are CSS or SVG placeholders.
   The About me photo is real: assets/portrait.jpg.
-  The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
-  and assets/butterfly_still.jpg.
   The hero film is real: 120 stills of Yasser's "Video 3" in assets/hero/
   (h = 2560 wide, d = 1600 wide, m = 960 wide), stepped through by the scroll.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
@@ -41,13 +39,13 @@
 }
 :root{
   --bg:#F1ECEA; --ink:#1F2430; --muted:#938B90;
-  /* the dark side: one background (deep), paper text, three quiet accents sampled from the butterfly */
+  /* the dark side: one background (deep), paper text, three quiet accents */
   --deep:#111111; --paper:#F1ECEA; --gword:#6E7180; --bgrey:#8C8F9A; --hair:rgba(241,236,234,.12);
   --mist:#98A8A8; --dsand:#C3B3A1; --sparkle:#F2F7F6;
   --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
   --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
   /* sizes below are overwritten by the script on load and on resize */
-  --u:1px; --n:1; --hfs:106px; --hy:30%; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
+  --u:1px; --n:1; --hfs:106px; --hy:30%; --pfs:48px; --sfs:60px; --mfs:72px;
   --eo:cubic-bezier(.215,.61,.355,1); --eg:cubic-bezier(.25,.75,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -481,27 +479,10 @@ body.m .ab-dots i{width:10px;height:10px}
 .spark svg{display:block;width:100%;height:100%}
 .spacer{flex:none;width:30vw;height:1px}
 
-/* ───────────── The deep: FAQ + Contact over the pinned butterfly ───────────── */
+/* ───────────── The deep: FAQ + Contact ───────────── */
 #deep{position:relative;background:var(--deep);color:var(--paper);color-scheme:dark}
 #deep ::selection{background:var(--dsand);color:#111111}
 #deep :focus-visible{outline:2px solid var(--mist);outline-offset:3px}
-.deep-bg{
-  position:sticky;top:0;z-index:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;
-  overflow:hidden;pointer-events:none;
-}
-/* the butterfly box: only transform and opacity change here. Outer mask fades the sides, inner mask the top and the drips */
-.fly{
-  position:absolute;left:0;top:0;width:calc(var(--flyh)*16/9);height:var(--flyh);opacity:0;will-change:transform,opacity;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
-}
-.fly-m{
-  position:absolute;inset:0;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 80%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 80%,transparent 100%);
-}
-.fly-m img,.fly-m video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.fly-m video{opacity:0}
 .deep-content{position:relative;z-index:1}
 
 /* zone headlines: sky-words size, two-tone, word-by-word reveal (the process recipe) */
@@ -528,8 +509,9 @@ body.m .ab-dots i{width:10px;height:10px}
 
 /* ───────────── FAQ ───────────── */
 #faq{position:relative;min-height:100vh;min-height:100svh;padding:22vh 0 18vh}
-.f-wrap{margin-left:calc(40px*var(--n));width:min(40vw,calc(600px*var(--n)))}
+.f-wrap{margin:0 auto;width:min(92%,calc(760px*var(--n)))}
 body.m .f-wrap{margin:0 16px;width:auto}
+.f-wrap>.eyebrow,.f-head{text-align:center}
 .f-head{margin:1.5em 0 calc(44px*var(--n))}
 .faq-row{
   border-top:1px solid var(--hair);
@@ -572,11 +554,6 @@ body.m .f-wrap{margin:0 16px;width:auto}
 body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 .c-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vh 0}
 .c-block{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
-/* soft veil so the text stays readable over the butterfly */
-.c-block::before{
-  content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at center,rgba(17,17,17,.7),rgba(17,17,17,0) 70%);
-}
 .c-head{margin-top:1.5em}
 .c-sub{font-size:max(15px,calc(16px*var(--n)));font-weight:400;line-height:1.5;color:var(--bgrey);max-width:36ch;margin-top:calc(24px*var(--n))}
 .c-links{
@@ -760,7 +737,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   .faq-row{opacity:1;transform:none;transition:none}
   .faq-a,.faq-q,.faq-q svg{transition:none}
   .zh .w{opacity:1;transform:none;filter:none;transition:none}
-  .fly-m video{display:none}
   .cr-arc{opacity:1;transition:none}
   .cr-light{display:none}
   .cr-halo,.cr-core,.cr-b,.cr-stem{transition:none}
@@ -921,12 +897,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 </section>
 
 <section id="deep" aria-label="FAQ and contact">
-  <div class="deep-bg" aria-hidden="true">
-    <div class="fly"><div class="fly-m">
-      <img src="assets/butterfly_still.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" width="1600" height="900" tabindex="-1"></video>
-    </div></div>
-  </div>
   <div class="deep-content">
 <section id="faq">
   <div class="f-wrap">
@@ -1069,11 +1039,10 @@ if (!reduced) abNum.textContent = '0';
   if (im && im.complete && im.naturalWidth) ok(); else if (im) im.addEventListener('load', ok);
 }
 const manifesto = $('#manifesto'), track = $('.track'), faq = $('#faq'), contact = $('#contact');
-const deep = $('#deep'), fly = $('.fly'), flyVideo = $('.fly video');
+const deep = $('#deep');
 const fHead = $('.f-head'), cHead = $('.c-head'), faqRows = $$('.faq-row');
 const career = $('#career');
 const themeMeta = $('meta[name="theme-color"]');
-const FLY_SRC = 'assets/butterfly_web.mp4';
 const navLinks = $$('.links a');
 navLinks.forEach((a, i) => a.style.setProperty('--i', i));
 $$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
@@ -1284,7 +1253,7 @@ const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 /* ───────────── layout / scaling ───────────── */
 let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
-let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [], flyF = [0, 0, 1, 0], flyC = [0, 0, 1, 0];
+let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [];
 let careerTop = 0, careerOn = false;
 const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
 const DEG = 180 / Math.PI;
@@ -1322,14 +1291,6 @@ function layout() {
   const set = (k, v) => root.style.setProperty(k, v);
   set('--u', u + 'px'); set('--n', n);
   set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px');
-  set('--flyh', (mobile ? W * 1.0125 : Math.min(H * .92, W * .56)) + 'px');
-  // butterfly poses: [x, y, scale, opacity] of the box centre
-  flyF = mobile ? [W * .5, H * .34, 1, .38] : [W * .74, H * .52, 1, .9];
-  flyC = mobile ? [W * .5, H * .5, 1.15, .38] : [W * .5, H * .5, 1.22, .5];
-  if (reduced) {      // the still rests at the FAQ pose: no bob, no glide, no video
-    fly.style.transform = `translate3d(${flyF[0]}px,${flyF[1]}px,0) translate(-50%,-50%)`;
-    fly.style.opacity = mobile ? .3 : .5;
-  }
   cardsEl.style.setProperty('--cw', cw);
 
   // hero film: covers the screen where it can; on tall screens it shows half its width (the arch is the middle third)
@@ -1514,11 +1475,8 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
 /* ───────────── frame loop ───────────── */
 const T0 = performance.now();
 let last = T0, skyP = 0, section = 'home', contactOn = false, faqOn = false;
-let flyE = 0, flyG = 0, flySet = false, flyWant = false, flyT0 = 0, dark = false;
+let dark = false;
 const rowOn = faqRows.map(() => false);
-flyVideo.muted = true;
-flyVideo.addEventListener('playing', () => { if (!flyT0) flyT0 = performance.now(); });
-
 // dark nav, the page behind the page (overscroll) and the phone's browser bar switch in the same frame
 function setDark(on) {
   if (on === dark) return;
@@ -1668,31 +1626,6 @@ function frame(now) {
       : sky.getBoundingClientRect().top <= H * .5 ? 'about' : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
     // no dive: the sky panel cross-fades to the dark colour as it scrolls away
     skyFade.style.opacity = seg(-sky.getBoundingClientRect().top, H * .3, H * .9);
-  }
-  // ── the deep: butterfly pinned behind FAQ and Contact (dark above, so no colour transition here) ──
-  const zoneOn = sy + H > deepTop && sy < deepTop + deepH;
-  if (!reduced) {
-    const k = 1 - Math.pow(1 - .09, dt / 16.67);
-    const eT = clamp((sy - (deepTop - H)) / H), gT = clamp((sy - (contactTop - H)) / H);
-    flyE += (eT - flyE) * k; if (Math.abs(eT - flyE) < .0005) flyE = eT;
-    flyG += (gT - flyG) * k; if (Math.abs(gT - flyG) < .0005) flyG = gT;
-    if (zoneOn || flyE > 0) {
-      const a = eInOut(seg(flyE, .35, 1)), g = eGlide(flyG);      // enters like the sky plate, glides FAQ pose → Contact pose
-      const bob = Math.sin(now / 1000 * 1.6) * 6 * n;
-      fly.style.transform = `translate3d(${lerp(flyF[0], flyC[0], g).toFixed(2)}px,${(lerp(flyF[1], flyC[1], g) + bob).toFixed(2)}px,0) translate(-50%,-50%) scale(${(lerp(flyF[2], flyC[2], g) * lerp(1.18, 1, a)).toFixed(4)})`;
-      fly.style.opacity = (lerp(flyF[3], flyC[3], g) * a).toFixed(3);
-    }
-    // video: loaded when the zone is within one viewport, plays only while the zone is on screen
-    if (!flySet && sy > deepTop - 2 * H && sy < deepTop + deepH + H) { flySet = true; flyVideo.src = FLY_SRC; }
-    if (flySet && zoneOn !== flyWant) {
-      flyWant = zoneOn;
-      if (zoneOn) { const pr = flyVideo.play(); if (pr) pr.catch(() => {}); } else flyVideo.pause();
-    }
-    if (flyT0) {
-      // fades in over the still, and fades back to the still (frame 1) in the last 0.6 s so the loop has no jump
-      const d = flyVideo.duration, left = d ? d - flyVideo.currentTime : 9;
-      flyVideo.style.opacity = (seg(now - flyT0, 0, 1200) * (1 - eInOut(seg(left, .6, 0)))).toFixed(3);
-    }
   }
   // headlines: words reveal once; the label pops 120 ms later; the rest of the block follows
   const line = sy + H * (mobile ? .92 : .86);
