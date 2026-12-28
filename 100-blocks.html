@@ -150,24 +150,12 @@ body.m .vn-bars i{height:calc(3px + 19px*var(--h,.4))}
 }
 body.m .pill{border-radius:26px;padding:0 16px}
 .pill i{width:max(7px,calc(8px*var(--n)));height:max(7px,calc(8px*var(--n)));border-radius:50%;background:var(--live);flex:none}
-.tr-btn{
-  display:inline-flex;align-items:center;min-height:38px;margin-top:calc(8px*var(--n));
-  font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--muted-s);
-}
-.tr-btn:hover{text-decoration:underline;text-underline-offset:.2em}
-.tr{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--glide),visibility 0s .45s}
-.tr.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.tr>div{overflow:hidden;min-height:0}
-.tr p{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);line-height:1.5;max-width:calc(520px*var(--n));margin-top:.7em}
-body.m .tr p{max-width:none}
-.tr p:first-child{margin-top:.2em}
-/* the header is one centred column: tile, headline, intro, controls, transcript */
+/* the header is one centred column: tile, headline, intro, controls */
 .tl-head,body.m .tl-head{flex-direction:column;align-items:center;gap:0;text-align:center}
 .tile,body.m .tile{margin-bottom:calc(28px*var(--n))}
 .tl-text{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
-.tl-h,.role,.tr p{margin-left:auto;margin-right:auto}
+.tl-h,.role{margin-left:auto;margin-right:auto}
 .ctl{width:100%;justify-content:center}
-.tr{width:100%}
 
 /* ───────────── Card grid ───────────── */
 .grid{margin-top:calc(56px*var(--n));display:flex;flex-direction:column;gap:calc(20px*var(--n))}
@@ -791,7 +779,7 @@ body.m .tk-hours{font-size:12px;margin-left:8px}
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw,.g-mini>.in{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
   .gt img,.gt-cap,.lb,.lb-img,.bx-chip,.bx-sw,.bx-canvas,.bx-drop,.cb,.wb{transition:none}
@@ -856,13 +844,6 @@ body.m .tk-hours{font-size:12px;margin-left:8px}
           </div>
           <div class="pill"><i aria-hidden="true"></i>Live in production</div>
         </div>
-
-        <button class="tr-btn rv" type="button" aria-expanded="false" aria-controls="transcript">Read transcript</button>
-        <div class="tr" id="transcript"><div>
-          <p>One email said our websites were cookie cutter.</p>
-          <p>I could have fixed a few pages. Instead, I took it to leadership as a systems problem, designed the library, wrote the spec our developers build from, and set the rules marketing works within.</p>
-          <p>That's the job, really. Not designing the page. Designing how pages get made.</p>
-        </div></div>
       </div>
     </header>
 
@@ -1393,15 +1374,6 @@ function decodeBars() {
     .catch(() => {});
 }
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(decodeBars);
-
-// transcript
-const trBtn = $('.tr-btn'), tr = $('.tr');
-trBtn.addEventListener('click', () => {
-  const open = !tr.classList.contains('open');
-  tr.classList.toggle('open', open);
-  trBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  trBtn.textContent = open ? 'Hide transcript' : 'Read transcript';
-});
 
 /* ───────────── card 1: timeline (slider) ───────────── */
 const tSlider = $('.t-slider'), tFill = $('.t-fill'), tCarry = $('.t-carry'), tText = $('.t-text');
