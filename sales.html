@@ -459,6 +459,175 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
 .lb-next{right:16px;top:50%;margin-top:-22px}
 @media (max-width:700px){.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}}
 
+/* ───────────── In short + Business impact: the shared parts ─────────────
+   These two blocks (this one, and the one with the same title in the script) are the same in sales.html and 100-blocks.html.
+   Change one page, then copy the block to the other. Each page's own proof cards and main visual follow in the next block. */
+/* SummaryChips: a paragraph with chips in the sentence; each chip opens a proof card */
+.sc{
+  position:relative;z-index:5;display:flex;flex-direction:column;text-align:left;
+  max-width:clamp(600px,calc(860px*var(--n)),940px);margin:calc(72px*var(--n)) auto 0;
+  --c-sub:var(--subg);--c-trk:var(--trk);
+}
+body.m .sc{max-width:none;margin-top:44px}
+.sc-p{
+  position:relative;margin-top:calc(20px*var(--n));
+  font-size:clamp(22px,calc(30px*var(--n)),32px);font-weight:400;line-height:1.45;letter-spacing:-.015em;color:var(--ink);
+}
+body.m .sc-p{font-size:clamp(20px,calc(30px*var(--n)),22px);margin-top:16px}
+/* inline, with em padding: the pill sits on the baseline, wraps with the sentence, and never changes the line height */
+.sc-chip{
+  display:inline;cursor:pointer;border-radius:999px;border:1px solid rgba(31,36,48,.16);background-color:#FBF9F7;
+  padding:.05em .5em .07em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-color .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent;
+}
+.sc-chip .nw{white-space:nowrap}
+.sc-chip i{display:inline-block;font-style:normal;font-weight:400;margin-left:.3em;color:var(--muted-s);transition:transform .2s var(--eo),color .2s}
+@media (hover:hover) and (pointer:fine){.sc-chip:hover{background-color:#FFFFFF;border-color:rgba(31,36,48,.45)}}
+.sc-chip[aria-expanded="true"]{background-color:var(--ink);border-color:var(--ink);color:#F1ECEA}
+.sc-chip[aria-expanded="true"] i{transform:rotate(45deg);color:#C9C5C6}
+.sc-proofs{display:none}
+/* the proof card: floats under its chip; on mobile (.inl) it is full width and the text below the chip's line moves down to make room */
+.pf{
+  border-radius:18px;font-size:max(13px,calc(14px*var(--n)));font-weight:400;line-height:1.4;letter-spacing:0;color:var(--ink);text-align:left;
+  position:absolute;z-index:6;left:0;top:0;width:clamp(320px,calc(360px*var(--n)),380px);max-width:100%;
+  opacity:0;transform:translateY(6px);transition:opacity .2s var(--eo),transform .2s var(--eo);
+}
+.pf[hidden]{display:none}
+.pf.open{opacity:1;transform:none}
+.pf-in{
+  background:var(--card);border:1px solid var(--card-line);border-radius:18px;padding:18px;
+  box-shadow:0 2px 6px rgba(31,36,48,.06),0 18px 44px rgba(31,36,48,.16);
+}
+.pf.inl{width:100%}
+.pf.inl .pf-in{box-shadow:none;border-color:rgba(31,36,48,.12)}
+.sc-strut{display:inline-block;width:0;height:0;vertical-align:top;transition:height .32s var(--glide)}
+.pf-cap{font-size:max(12px,calc(13px*var(--n)));line-height:1.45;color:var(--muted-s)}
+.pf-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(31,36,48,.1)}
+.pf-big{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.pf-lbl{font-size:max(13px,calc(14px*var(--n)));color:var(--subg);margin-top:6px}
+/* the facts strip */
+.sc-facts{display:flex;margin:calc(36px*var(--n)) 0 0;padding:calc(18px*var(--n)) 0 0;border-top:1px solid rgba(31,36,48,.1)}
+.sc-facts>div{flex:1 1 auto;min-width:0;padding:0 calc(18px*var(--n));border-left:1px solid rgba(31,36,48,.1)}
+.sc-facts>div:first-child{padding-left:0;border-left:0}
+.sc-facts>div:last-child{padding-right:0}
+.sc-facts dt{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:var(--muted-s)}
+.sc-facts dd{margin:.45em 0 0;font-size:14px;font-weight:400;line-height:1.4;color:var(--ink)}
+body.m .sc-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0;margin-top:28px;padding-top:16px}
+body.m .sc-facts>div{padding:0 0 0 14px}
+body.m .sc-facts>div:nth-child(odd){padding:0 14px 0 0;border-left:0}
+body.m .sc-facts>div:last-child:nth-child(odd){grid-column:1 / 3;padding-right:0}
+
+/* ImpactSection: labels, headline, outcome sentence, main visual, who it's for */
+#impact{
+  border-top:1px solid rgba(31,36,48,.1);padding:calc(72px*var(--n)) 0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  --c-sub:var(--subg);--c-trk:var(--trk);
+}
+.im-labs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#impact .lab{align-self:center;margin:0}
+.im-status{
+  display:inline-flex;align-items:center;font-size:max(12px,calc(13px*var(--n)));font-weight:500;line-height:1.2;color:var(--subg);
+  border:1px solid rgba(31,36,48,.24);border-radius:999px;padding:calc(4px*var(--n)) calc(10px*var(--n));
+}
+.im-out{
+  font-size:clamp(21px,calc(26px*var(--n)),28px);font-weight:400;line-height:1.35;letter-spacing:-.015em;color:var(--ink);
+  max-width:clamp(560px,calc(760px*var(--n)),820px);margin-top:calc(18px*var(--n));
+}
+body.m .im-out{font-size:clamp(19px,calc(28px*var(--n)),21px);max-width:none;margin-top:14px}
+.im-vis{width:100%;margin-top:calc(44px*var(--n));padding:calc(28px*var(--n));text-align:left}
+body.m .im-vis{margin-top:28px;padding:16px;border-radius:18px}
+.im-base{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-top:calc(22px*var(--n))}
+.im-cap{font-size:12px;font-weight:400;line-height:1.45;color:var(--muted-s);max-width:64ch}
+.im-replay{
+  flex:none;display:inline-flex;align-items:center;min-height:38px;margin:-11px 0;
+  font-size:max(13px,calc(14px*var(--n)));font-weight:500;color:var(--ink);
+  text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;
+}
+.im-replay:hover{color:var(--hover)}
+#impact .im-whoh{margin-top:calc(56px*var(--n))}
+.im-who{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20px*var(--n));margin-top:calc(16px*var(--n))}
+.im-for{display:flex;flex-direction:column;padding:calc(20px*var(--n))}
+#impact .im-for .lab{align-self:flex-start}
+.im-for ul{list-style:none;margin:calc(16px*var(--n)) 0 0;padding:0;display:flex;flex-direction:column;gap:.65em}
+.im-for li{font-size:max(15px,calc(16px*var(--n)));font-weight:400;line-height:1.4;color:var(--ink)}
+.im-q{margin:auto 0 0;padding-top:calc(18px*var(--n))}
+.im-q blockquote{margin:0;padding-top:calc(14px*var(--n));border-top:1px solid rgba(31,36,48,.1);font-style:italic;font-size:max(14px,calc(15px*var(--n)));line-height:1.45;color:var(--subg)}
+.im-q figcaption{font-size:max(12px,calc(13px*var(--n)));font-weight:400;line-height:1.35;color:var(--muted-s);margin-top:.6em}
+body.m .im-who{grid-template-columns:minmax(0,1fr);gap:12px}
+body.m .im-for{padding:16px;border-radius:18px}
+body.m .im-base{flex-direction:column;align-items:flex-start}
+body.m .im-replay{align-self:flex-end;margin:-6px 0 -8px}
+.js #impact .ri{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo) var(--d,0s),transform .6s var(--eo) var(--d,0s)}
+.js #impact.on .ri{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .sc-chip,.sc-chip i,.pf,.sc-strut{transition:none}
+  .pf{transform:none}
+  .js #impact .ri{opacity:1;transform:none;transition:none}
+  .im-replay{display:none}
+}
+
+/* ───────────── In short + Business impact: this page's proof cards and main visual ───────────── */
+.pf-stat{font-size:max(14px,calc(15px*var(--n)));color:var(--subg);line-height:1.2}
+.pf-stat+.pf-stat{margin-top:10px}
+.pf-stat b{display:inline-block;min-width:3.4em;font-size:26px;font-weight:500;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-lad{list-style:none;margin:0;padding:0}
+.pf-lad li{position:relative;padding:0 0 16px 24px;font-size:max(14px,calc(15px*var(--n)));font-weight:500;line-height:1.3}
+.pf-lad li:last-child{padding-bottom:0}
+.pf-lad li::before{content:"";position:absolute;left:0;top:.2em;width:11px;height:11px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--muted-s)}
+.pf-lad li::after{content:"";position:absolute;left:5px;top:calc(.2em + 13px);bottom:-.2em;width:1px;margin-bottom:2px;background:rgba(31,36,48,.3)}
+.pf-lad li:last-child::after{display:none}
+.pf-lad li:last-child::before{background:var(--ink);box-shadow:none}
+.pf-bars{display:grid;gap:10px}
+.pf-bars>div{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.4em;align-items:center;gap:10px}
+.pf-bars span{font-size:max(12px,calc(13px*var(--n)));color:var(--muted-s)}
+.pf-bars b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.pf-bars .t{height:10px;border-radius:99px;overflow:hidden}
+.pf-bars .t i{display:block;height:100%;border-radius:99px;background:rgba(31,36,48,.2)}
+.pf-bars .t .a{background:var(--ink);transform:translateX(-66.67%)}
+.pf.open .pf-bars .t .a{animation:pfShrink .7s var(--glide) .12s both}
+@keyframes pfShrink{from{transform:none}to{transform:translateX(-66.67%)}}
+.pf-ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pf-ticks li{display:flex;align-items:center;gap:10px;font-size:max(14px,calc(15px*var(--n)));line-height:1.3}
+.pf-ticks svg{flex:none;width:16px;height:16px;padding:3px;border-radius:50%;background:var(--ink);color:#F1ECEA}
+
+/* main visual: 30 steps and a drop-off, then about 10 steps and a finish */
+.iv-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.iv-t{font-size:max(13px,calc(14px*var(--n)));font-weight:500;color:var(--subg)}
+.iv-count{font-size:max(13px,calc(14px*var(--n)));color:var(--subg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-count b{font-size:max(24px,calc(30px*var(--n)));font-weight:500;letter-spacing:-.03em;color:var(--ink);margin-right:.2em}
+.iv-stage{position:relative;margin-top:calc(18px*var(--n))}
+.iv-b{position:absolute;left:0;top:0;border-radius:28%;background:#FFFFFF;border:1px solid rgba(31,36,48,.16)}
+.iv-end{
+  position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;height:30px;padding:0 12px 0 9px;
+  border-radius:999px;border:1px solid rgba(31,36,48,.16);background-color:#FBF9F7;font-size:max(12px,calc(13px*var(--n)));font-weight:500;
+  transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s;
+}
+.iv-end i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.55;transition:background-color .35s,opacity .35s}
+.iv-hand{color:var(--muted-s);border-style:dashed;border-color:rgba(31,36,48,.3)}
+.iv-hand.hit{border-color:rgba(31,36,48,.5)}
+.iv-buy{color:var(--ink)}
+.iv-two .iv-buy{flex-direction:row-reverse;padding:0 9px 0 12px}
+.iv-buy.hit{background-color:var(--ink);border-color:var(--ink);color:#F1ECEA;box-shadow:0 0 0 4px rgba(31,36,48,.1)}
+.iv-buy.hit i{background-color:#F1ECEA;box-shadow:none;opacity:1}
+.iv-path{position:absolute;left:0;top:0;border:0 dashed rgba(31,36,48,.32);border-left-width:1.5px;border-bottom-width:1.5px;border-bottom-left-radius:10px}
+.iv-line{position:absolute;left:0;top:0;background:rgba(31,36,48,.3)}
+.iv-m{position:absolute;left:0;top:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.iv-bars{display:grid;gap:max(10px,calc(12px*var(--n)));margin-top:calc(28px*var(--n))}
+.iv-bar{
+  display:grid;grid-template-columns:max(104px,calc(120px*var(--n))) minmax(0,1fr) max(110px,calc(120px*var(--n)));align-items:center;gap:12px;
+  font-size:max(12px,calc(13px*var(--n)));line-height:1.3;
+}
+.iv-bar span{color:var(--subg)}
+.iv-bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.iv-bar .t{height:4px;border-radius:9px;background:var(--trk);overflow:hidden}
+.iv-bar .t i{display:block;height:100%;border-radius:9px;background:var(--ink)}
+body.m .iv-bars{margin-top:22px;gap:12px}
+body.m .iv-bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+body.m .iv-bar .t{grid-column:1 / 3;grid-row:2}
+@media (prefers-reduced-motion:reduce){
+  .pf.open .pf-bars .t .a{animation:none}
+  .iv-end,.iv-end i{transition:none}
+}
+
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
@@ -487,6 +656,7 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
   <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.8 14.2V2.4M3.8 2.9h8.6l-2.2 3 2.2 3H3.8"/></symbol>
   <symbol id="i-image" viewBox="0 0 16 16"><rect x="2.3" y="2.8" width="11.4" height="10.4" rx="2.2"/><circle cx="5.9" cy="6.3" r="1.1"/><path d="M2.6 11.4 6 8.4l2.4 2.1 2-1.8 3.2 2.9"/></symbol>
   <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><path d="M3.2 8.4l3.1 3.1 6.5-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.2 14 5.4 8 8.6 2 5.4zM2.2 8.4 8 11.5l5.8-3.1M2.2 11 8 14.1l5.8-3.1"/></symbol>
 </svg>
 
@@ -539,6 +709,57 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
         </div></div>
       </div>
     </header>
+
+    <!-- In short: the executive summary. Each chip in the paragraph opens the proof card it points to -->
+    <section class="sc rv" id="short" aria-labelledby="short-h">
+      <h2 class="lab" id="short-h">In short</h2>
+      <div class="sc-p">Our car insurance quote journey was <span class="sc-chip" role="button" tabindex="0" aria-expanded="false" aria-controls="pf-1">losing people</span>. I built the case for fixing it, took it <span class="sc-chip" role="button" tabindex="0" aria-expanded="false" aria-controls="pf-2">all the way to the CEO</span>, and led the team that redesigned it. The new journey has <span class="sc-chip" role="button" tabindex="0" aria-expanded="false" aria-controls="pf-3">two thirds fewer steps</span>, <span class="sc-chip" role="button" tabindex="0" aria-expanded="false" aria-controls="pf-4">a third of the loading</span>, and <span class="sc-chip" role="button" tabindex="0" aria-expanded="false" aria-controls="pf-5">beat the old one on every measure we tested</span>. It launches across all five brands in March.</div>
+      <div class="sc-proofs">
+        <div class="pf" id="pf-1" role="group" aria-label="Losing people: the numbers" tabindex="-1" hidden><div class="pf-in">
+          <p class="pf-stat"><b>30</b> steps</p>
+          <p class="pf-stat"><b>~60s</b> loading</p>
+          <p class="pf-stat"><b>~3 min</b> to a price</p>
+          <p class="pf-cap pf-foot">On a journey 9 in 10 customers do on their phone.</p>
+        </div></div>
+        <div class="pf" id="pf-2" role="group" aria-label="All the way to the CEO: who approved it" tabindex="-1" hidden><div class="pf-in">
+          <ol class="pf-lad">
+            <li>Platform owner</li>
+            <li>Head of Digital</li>
+            <li>Exec Head of CX</li>
+            <li>CEO ✓</li>
+          </ol>
+          <p class="pf-cap pf-foot">Approved and put on the company roadmap.</p>
+        </div></div>
+        <div class="pf" id="pf-3" role="group" aria-label="Two thirds fewer steps: before and after" tabindex="-1" hidden><div class="pf-in">
+          <div class="pf-bars" role="img" aria-label="Before 30 steps, after about 10 steps">
+            <div><span>Before</span><span class="t"><i></i></span><b>30</b></div>
+            <div><span>After</span><span class="t"><i class="a"></i></span><b>~10</b></div>
+          </div>
+          <p class="pf-cap pf-foot">−66% steps · −82% content below the fold</p>
+        </div></div>
+        <div class="pf" id="pf-4" role="group" aria-label="A third of the loading: the figure" tabindex="-1" hidden><div class="pf-in">
+          <p class="pf-big">−67%</p>
+          <p class="pf-lbl">time spent loading</p>
+          <p class="pf-cap pf-foot">Time to a price: ≈ −33% (est.)</p>
+        </div></div>
+        <div class="pf" id="pf-5" role="group" aria-label="Beat the old one on every measure we tested: the measures" tabindex="-1" hidden><div class="pf-in">
+          <ul class="pf-ticks">
+            <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Overall experience</li>
+            <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Compared to competitors</li>
+            <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Professionalism</li>
+            <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Motivation to complete</li>
+            <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Likelihood of abandoning</li>
+          </ul>
+          <p class="pf-cap pf-foot">Moderated usability testing, old vs new journey.</p>
+        </div></div>
+      </div>
+      <dl class="sc-facts">
+        <div><dt>Role</dt><dd>Design Lead</dd></div>
+        <div><dt>Team</dt><dd>My design team, BA, developers</dd></div>
+        <div><dt>Scope</dt><dd>5 brands · single and multi-vehicle</dd></div>
+        <div><dt>Status</dt><dd>In build · launching March 2027</dd></div>
+      </dl>
+    </section>
 
     <div class="grid">
       <div class="row row1">
@@ -704,6 +925,59 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
         <div class="sy-card sy-rule rs"><i>04</i><b>Choose, don't type</b><span>Pick from options wherever possible.</span></div>
         <div class="sy-card sy-rule rs"><i>05</i><b>Plain words</b><span>No insurance jargon in the questions.</span></div>
         <div class="sy-card sy-rule rs"><i>06</i><b>Mark the milestones</b><span>A small moment of feedback per section.</span></div>
+      </div>
+    </div>
+    <!-- Business impact. Everything here is expected, or measured against the current journey: no production results, no conversion figures -->
+    <div id="impact">
+      <div class="im-labs ri"><h2 class="lab">Business impact</h2><span class="im-status">Expected impact · launching March 2027</span></div>
+      <p class="sy-h ri" role="heading" aria-level="2">More people buying online, <span class="g">start to finish.</span></p>
+      <p class="im-out ri">The goal is more full digital sales: customers who get a quote and buy, without needing a call to finish.</p>
+      <div class="sy-card im-vis ri" id="iv">
+        <div role="img" aria-label="Today the journey has 30 steps, and a customer can drop off part-way and be handed to the call centre. The new journey has about 10 steps, 66% fewer, and the customer reaches the end and buys online.">
+          <div class="iv-top" aria-hidden="true"><p class="iv-t">Start of quote to a price</p><p class="iv-count"><b>30</b>steps</p></div>
+          <div class="iv-stage" aria-hidden="true">
+            <span class="iv-path"></span><span class="iv-line"></span>
+            <span class="iv-end iv-hand"><i></i>Hand-off to call centre</span>
+            <span class="iv-end iv-buy"><i></i>Bought online ✓</span>
+          </div>
+        </div>
+        <div class="iv-bars">
+          <div class="iv-bar"><span>Steps</span><span class="t" aria-hidden="true"><i></i></span><b>−66%</b></div>
+          <div class="iv-bar"><span>Loading</span><span class="t" aria-hidden="true"><i></i></span><b>−67%</b></div>
+          <div class="iv-bar"><span>Time to a price</span><span class="t" aria-hidden="true"><i></i></span><b>≈ −33% (est.)</b></div>
+        </div>
+        <div class="im-base">
+          <p class="im-cap">Measured against the current journey, start of quote to premium view. No production data yet.</p>
+          <button class="im-replay" type="button">Replay</button>
+        </div>
+      </div>
+      <h3 class="lab im-whoh ri">Who it's for</h3>
+      <div class="im-who">
+        <article class="sy-card im-for ri">
+          <h4 class="lab">Customers</h4>
+          <ul>
+            <li>They can finish on their phone, in one go, with less effort.</li>
+            <li>In testing, the new journey beat the old one on motivation to complete and likelihood of abandoning.</li>
+          </ul>
+        </article>
+        <article class="sy-card im-for ri">
+          <h4 class="lab">The business</h4>
+          <ul>
+            <li>More sales completed digitally, with less reliance on call-centre follow-up.</li>
+            <li>Ready for multi-risk and multi-vehicle products, so future products sell online too.</li>
+            <li>One design system for all five brands.</li>
+          </ul>
+        </article>
+        <article class="sy-card im-for ri">
+          <h4 class="lab">The team</h4>
+          <ul>
+            <li>One design intent everyone works to: faster, simpler, lower-effort.</li>
+          </ul>
+          <figure class="im-q">
+            <blockquote>“…not just redesigning sales, but also shaping our sales design and customer-oriented culture.”</blockquote>
+            <figcaption>Senior Product Owner, Sales</figcaption>
+          </figure>
+        </article>
       </div>
     </div>
     <!-- PLACEHOLDER: the long story goes here -->
@@ -1239,6 +1513,253 @@ addEventListener('resize', () => {
 addEventListener('load', () => { layout(); [seg3, seg5, seg6].forEach(s => s.refit()); });
 [seg3, seg5, seg6].forEach(s => s.refit());
 requestAnimationFrame(frame);
+
+/* ───────────── In short + Business impact: the shared parts ─────────────
+   The same in sales.html and 100-blocks.html (see the note on the matching block in the styles). */
+// SummaryChips: hover shows a chip's proof card, a click or tap pins it (and moves focus into it); one card at a time.
+// Wide screens: the card floats under the chip. Mobile: the text below the chip's line moves down and the card opens in the gap.
+function summaryChips(box) {
+  const p = $('.sc-p', box), chips = $$('.sc-chip', p);
+  const cardOf = c => document.getElementById(c.getAttribute('aria-controls'));
+  const inText = () => body.classList.contains('m');
+  chips.forEach(c => {
+    // the glyph stays on the same line as the chip's last word
+    const ws = c.textContent.trim().split(/\s+/), lastW = ws.pop();
+    c.textContent = ws.length ? ws.join(' ') + ' ' : '';
+    const nw = document.createElement('span');
+    nw.className = 'nw'; nw.textContent = lastW;
+    const g = document.createElement('i');
+    g.setAttribute('aria-hidden', 'true'); g.textContent = '+';
+    nw.append(g); c.append(nw);
+  });
+  // mobile: a zero-width strut on the chip's line grows to make room under that line, and the card sits in the room
+  const strut = document.createElement('span');
+  strut.className = 'sc-strut'; strut.setAttribute('aria-hidden', 'true');
+
+  let cur = null, pinned = false, timer = 0, swap = 0;
+  function place(chip, card) {
+    strut.style.transition = 'none'; strut.style.height = '0px'; strut.remove();       // measure the text as it is at rest
+    chips.forEach(c => { if (c !== chip) cardOf(c).hidden = true; });
+    chip.after(card);
+    const rs = chip.getClientRects(), r = rs[rs.length - 1], pr = p.getBoundingClientRect();
+    if (inText()) {
+      const lh = parseFloat(getComputedStyle(p).lineHeight) || r.height, lineTop = r.top - Math.max(0, (lh - r.height) / 2);
+      card.style.left = '0px';
+      card.style.top = (r.bottom - pr.top + 12) + 'px';
+      $('.nw', chip).prepend(strut);
+      void strut.offsetWidth;
+      strut.style.transition = '';
+      strut.style.height = Math.ceil(r.bottom - lineTop + 12 + card.offsetHeight + 16) + 'px';
+    } else {
+      card.style.left = clamp(r.left - pr.left, 0, Math.max(0, pr.width - card.offsetWidth)) + 'px';
+      card.style.top = (r.bottom - pr.top + 8) + 'px';
+    }
+  }
+  function shut(now) {
+    clearTimeout(timer);
+    if (!cur) return;
+    const chip = cur, card = cardOf(chip), inl = card.classList.contains('inl'), wait = inl ? 320 : 200;
+    cur = null; pinned = false;
+    chip.setAttribute('aria-expanded', 'false');
+    card.classList.remove('open');
+    if (inl) { if (now || reduced) strut.style.transition = 'none'; strut.style.height = '0px'; }
+    const done = () => { if (cur !== chip) card.hidden = true; if (inl && !cur) strut.remove(); };
+    if (now || reduced) done(); else setTimeout(done, wait);
+  }
+  function open(chip, pin) {
+    clearTimeout(timer); clearTimeout(swap);
+    if (cur && cur !== chip) shut(true);
+    const card = cardOf(chip);
+    if (cur !== chip) {
+      cur = chip;
+      card.classList.remove('open');
+      card.classList.toggle('inl', inText());
+      card.hidden = false;
+      place(chip, card);
+      chip.setAttribute('aria-expanded', 'true');
+      void card.offsetWidth;
+      card.classList.add('open');
+    }
+    pinned = pin;
+    if (pin) card.focus({ preventScroll: true });
+  }
+  const later = () => { clearTimeout(timer); if (cur && !pinned) timer = setTimeout(() => { if (!pinned) shut(); }, 160); };
+  chips.forEach(chip => {
+    const card = cardOf(chip);
+    // with a card already showing, another chip has to be hovered for a moment: the pointer may only be crossing it on the way to the card
+    chip.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || pinned || inText()) return;
+      clearTimeout(swap);
+      if (cur && cur !== chip) swap = setTimeout(() => { if (!pinned) open(chip, false); }, 140); else open(chip, false);
+    });
+    chip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(swap); later(); } });
+    card.addEventListener('pointerenter', () => clearTimeout(timer));
+    card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
+    chip.addEventListener('click', () => { if (cur === chip && pinned) shut(); else open(chip, true); });
+    chip.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); }
+    });
+    // tabbing on, out of a pinned card, closes it
+    card.addEventListener('focusout', e => {
+      if (cur === chip && e.relatedTarget && !card.contains(e.relatedTarget) && e.relatedTarget !== chip) shut();
+    });
+  });
+  document.addEventListener('pointerdown', e => { if (cur && !e.target.closest('.sc-chip,.pf')) shut(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !cur) return;
+    const chip = cur, back = pinned || cardOf(chip).contains(document.activeElement);
+    shut();
+    if (back) chip.focus();
+  });
+  let w0 = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; shut(true); } });
+}
+// ImpactSection: the section arrives once; its main visual plays once when 40% of it is on screen, and Replay plays it again
+function impactSection(el, visual) {
+  const vis = $('.im-vis', el);
+  $$('.ri', el).forEach((r, i) => r.style.setProperty('--d', (Math.min(i, 5) * .07).toFixed(2) + 's'));
+  $('.im-replay', el).addEventListener('click', () => visual.run());
+  if (!('IntersectionObserver' in window)) { el.classList.add('on'); visual.run(); return; }
+  const arrive = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { arrive.disconnect(); el.classList.add('on'); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  arrive.observe(el);
+  const play = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio >= .4) { play.disconnect(); visual.run(); }
+  }), { threshold: .4 });
+  play.observe(vis);
+}
+summaryChips($('.sc'));
+
+/* ───────────── business impact: the main visual ─────────────
+   One clock (ivT, in ms) drives everything, so Replay, a resize part-way and reduced motion (straight to the end) all draw from the same function.
+   Phase 1: a customer crosses the 30 steps, slows and drops off at step 18, onto the hand-off path.
+   Phase 2: two of every three steps fold into their neighbour; the counter and the three bars shrink with them.
+   Phase 3: a new customer crosses the 10 steps that are left and lands on "Bought online". */
+const iv = $('#iv'), ivStage = $('.iv-stage'), ivCount = $('.iv-count'), ivPath = $('.iv-path'), ivLine = $('.iv-line');
+const ivHand = $('.iv-hand'), ivBuy = $('.iv-buy'), ivFills = $$('.iv-bar .t i'), ivVals = $$('.iv-bar b');
+const IV_N = 30, IV_DROP = 17, IV_FRAC = [.34, .33, .67];              // the bars end at 34%, 33% and 67% of their length
+const IV_P1 = 1100, IV_FALL = 500, IV_T2 = 1850, IV_P2 = 1200, IV_T3 = 3250, IV_P3 = 1200, IV_END = 4700;
+const ivMake = cls => { const e = document.createElement('span'); e.className = cls; ivStage.append(e); return e; };
+const ivBlocks = Array.from({ length: IV_N }, () => ivMake('iv-b'));
+const ivM1 = ivMake('iv-m'), ivM2 = ivMake('iv-m');
+const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let ivG = null, ivT = reduced ? IV_END : 0, ivRaf = 0, ivText = '';
+const ivPut = (el, x, y) => { el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+
+// one row of 30 with the two end points to its right; when that gets too tight (and on mobile), two rows of 15 with the end points below
+function ivLayout() {
+  const Ws = ivStage.clientWidth;
+  if (!Ws) return;
+  const ph = ivHand.offsetHeight, endW = Math.max(ivHand.offsetWidth, ivBuy.offsetWidth);
+  const two = mobile || (Ws - endW - 28) / IV_N < 15;
+  iv.classList.toggle('iv-two', two);
+  const cols = two ? 15 : 30, Wt = two ? Ws : Ws - endW - 28;
+  const s = Math.min(26, Math.floor(Wt / cols * .8)), h = s / 2, rg = Math.max(6, Math.round(s * .4));
+  const pitch = (Wt - s) / (cols - 1), kp = (Wt - s) / (cols / 3 - 1);
+  const top = two ? 0 : Math.max(0, (ph - s) / 2);
+  const A = [], B = [];
+  ivBlocks.forEach((b, i) => {
+    const c = i % cols, y = top + Math.floor(i / cols) * (s + rg);
+    A.push({ x: c * pitch, y });
+    B.push({ x: Math.floor(c / 3) * kp, y });       // the two that go slide into the one that stays
+    b.style.width = b.style.height = s + 'px';
+  });
+  const cA = i => ({ x: A[i].x + h, y: A[i].y + h }), cB = i => ({ x: B[i].x + h, y: B[i].y + h });
+  const rowB = A[IV_N - 1].y + s, rowCy = rowB - h, dropX = A[IV_DROP].x + h;
+  let pathY, hand, buy, height;
+  const box = (el, x, y, w, hh) => { ivPut(el, x, y); el.style.width = w + 'px'; el.style.height = hh + 'px'; };
+  if (two) {
+    pathY = rowB + 12 + ph / 2;
+    const buyTop = pathY + ph / 2 + 10, buyX = Ws - ivBuy.offsetWidth;
+    ivPut(ivHand, dropX + 22, pathY - ph / 2);
+    ivPut(ivBuy, buyX, buyTop);
+    hand = { x: dropX + 22 + 16, y: pathY };
+    buy = { x: Ws - 16, y: buyTop + ph / 2 };
+    box(ivPath, dropX, rowB + 4, 16, pathY - rowB - 4);
+    box(ivLine, buy.x - .75, rowB + 5, 1.5, buyTop - rowB - 9);
+    height = buyTop + ph;
+  } else {
+    pathY = Math.max(rowB + 12 + ph / 2, rowCy + ph + 14);
+    const endX = Wt + 28;
+    ivPut(ivHand, endX, pathY - ph / 2);
+    ivPut(ivBuy, endX, rowCy - ph / 2);
+    hand = { x: endX + 16, y: pathY };
+    buy = { x: endX + 16, y: rowCy };
+    box(ivPath, dropX, rowB + 4, endX - 6 - dropX, pathY - rowB - 4);
+    box(ivLine, Wt + 6, rowCy - .75, 16, 1.5);
+    height = pathY + ph / 2;
+  }
+  ivStage.style.height = Math.ceil(height + 2) + 'px';
+  const d = Math.max(8, Math.round(s * .5));
+  [ivM1, ivM2].forEach(m => { m.style.width = m.style.height = d + 'px'; m.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px'; });
+  const last = IV_N - 3;                                // the last step that stays
+  ivG = {
+    A, B, s, pathY, hand, drop: cA(IV_DROP),
+    m1: two ? [[cA(0), cA(14)], [cA(15), cA(IV_DROP)]] : [[cA(0), cA(IV_DROP)]],
+    m2: two ? [[cB(0), cB(12)], [cB(15), cB(last)], [cB(last), buy]] : [[cB(0), cB(last)], [cB(last), buy]]
+  };
+}
+// a point u (0 to 1) along a run of straight legs; where one leg does not start at the end of the last (a new row), the marker fades out and back in
+function ivAlong(legs, u, fadeLen) {
+  const len = legs.map(([a, b]) => Math.hypot(b.x - a.x, b.y - a.y)), total = len.reduce((x, y) => x + y, 0);
+  let d = clamp(u) * total, i = 0;
+  while (i < legs.length - 1 && d > len[i]) { d -= len[i]; i++; }
+  const [a, b] = legs[i], k = len[i] ? d / len[i] : 0;
+  const gap = (p, q) => Math.abs(p.x - q.x) + Math.abs(p.y - q.y) > 1;
+  let o = 1;
+  if (i < legs.length - 1 && gap(b, legs[i + 1][0])) o = Math.min(o, (len[i] - d) / fadeLen);
+  if (i > 0 && gap(legs[i - 1][1], a)) o = Math.min(o, d / fadeLen);
+  return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), o: clamp(o) };
+}
+function ivRender(t) {
+  const g = ivG;
+  ivT = t;
+  if (!g) return;
+  const k2 = inOut(clamp((t - IV_T2) / IV_P2));
+  ivBlocks.forEach((b, i) => {
+    const keep = i % 3 === 0;
+    b.style.transform = `translate(${lerp(g.A[i].x, g.B[i].x, k2).toFixed(1)}px,${g.A[i].y.toFixed(1)}px)` + (keep ? '' : ` scale(${lerp(1, .5, k2).toFixed(3)})`);
+    b.style.opacity = keep ? '' : (1 - clamp(k2 * 1.5)).toFixed(3);
+  });
+  const txt = t < IV_T2 ? '<b>30</b>steps'
+    : t < IV_T2 + IV_P2 ? `<b>${Math.round(lerp(30, 10, clamp((t - IV_T2) / (IV_P2 * .85))))}</b>steps` : '<b>−66%</b>steps';
+  if (txt !== ivText) { ivText = txt; ivCount.innerHTML = txt; }
+  ivFills.forEach((f, i) => { f.style.transform = `translateX(${(-(1 - IV_FRAC[i]) * 100 * k2).toFixed(2)}%)`; });
+  ivVals.forEach(v => { v.style.opacity = clamp(k2 * 1.6).toFixed(3); });
+
+  // the first customer
+  let x, y, o = 1;
+  if (t < IV_P1) { const q = ivAlong(g.m1, 1 - Math.pow(1 - t / IV_P1, 2.2), g.s * .7); x = q.x; y = q.y; o = q.o; }
+  else if (t < IV_P1 + IV_FALL) { x = g.drop.x; y = lerp(g.drop.y, g.pathY, inOut((t - IV_P1) / IV_FALL)); }
+  else { x = lerp(g.drop.x, g.hand.x, k2); y = g.pathY; o = lerp(1, .5, k2); }
+  ivPut(ivM1, x, y); ivM1.style.opacity = o.toFixed(3);
+  ivHand.classList.toggle('hit', t >= IV_P1 + IV_FALL);
+
+  // the second
+  const k3 = (t - IV_T3) / IV_P3, q = ivAlong(g.m2, .5 - Math.cos(Math.PI * clamp(k3)) / 2, g.s * .7);
+  ivPut(ivM2, q.x, q.y);
+  ivM2.style.opacity = k3 <= 0 || k3 >= 1 ? 0 : (q.o * clamp(k3 * 8)).toFixed(3);
+  ivBuy.classList.toggle('hit', k3 >= 1);
+}
+function ivRun() {
+  cancelAnimationFrame(ivRaf);
+  if (reduced) { ivRender(IV_END); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const t = clamp(now - t0, 0, IV_END);
+    ivRender(t);
+    if (t < IV_END) ivRaf = requestAnimationFrame(step);
+  };
+  ivRender(0);
+  ivRaf = requestAnimationFrame(step);
+}
+const ivFit = () => { ivLayout(); ivRender(ivT); };
+ivFit();
+addEventListener('resize', () => requestAnimationFrame(ivFit));
+addEventListener('load', ivFit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ivFit);
+impactSection($('#impact'), { run: ivRun });
 })();
 </script>
 </body>
