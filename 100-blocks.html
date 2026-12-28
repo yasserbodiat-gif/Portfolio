@@ -363,11 +363,12 @@ body.m .tr p{max-width:none}
 body.m #long{padding:0 16px 64px}
 .long-wrap{max-width:calc(1180px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1)}
 .long-in{
-  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  display:flex;justify-content:flex-end;align-items:baseline;gap:16px;flex-wrap:wrap;
   font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);
 }
 .long-in a{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:38px}
 .long-in a:hover{color:var(--ink)}
+body.m .long-in{justify-content:flex-start}
 
 /* ───────────── Gallery ───────────── */
 #gallery{padding:calc(48px*var(--n)) 0 calc(72px*var(--n));--c-sub:var(--subg);--c-trk:var(--trk)}
@@ -1110,7 +1111,6 @@ body.m .tk-a .tk-bar>span{padding:0}
     </div>
     <!-- PLACEHOLDER: the long story goes here -->
     <div class="long-in">
-      <p>The full story is being written.</p>
       <a href="index.html#case-02">Back to all case studies</a>
     </div>
   </div>
