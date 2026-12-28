@@ -63,8 +63,32 @@ h1,h2,p{margin:0}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ───────────── Nav ───────────── */
+/* ───────────── TL;DR strip: a bright band across the very top of the page; the nav sits under it ───────────── */
+.tldr{position:fixed;left:0;right:0;top:0;z-index:60;background:#FFD43B;color:#1F2430;overflow:hidden}
+.tldr-btn{
+  display:block;width:100%;min-height:34px;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden;
+  text-align:left;cursor:pointer;color:inherit;font-family:inherit;-webkit-tap-highlight-color:transparent;
+  font-size:13px;font-weight:600;letter-spacing:.005em;line-height:34px;
+}
+.tldr-btn:focus-visible{outline:2px solid #1F2430;outline-offset:-3px}
+.tldr-track{display:flex;width:max-content;animation:tldr var(--tdur,40s) linear infinite;will-change:transform}
+.tldr-btn[aria-pressed="true"] .tldr-track{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.tldr-btn:hover .tldr-track{animation-play-state:paused}}
+.tldr-set{display:flex;flex:none;align-items:center;white-space:nowrap}
+.tldr-set span{padding:0 18px}
+.tldr-set svg{flex:none;width:11px;height:11px}
+@keyframes tldr{to{transform:translateX(-50%)}}
+/* reduced motion: one still copy, centred; it wraps on narrow screens */
+@media (prefers-reduced-motion:reduce){
+  .tldr-btn{cursor:default;line-height:1.35}
+  .tldr-track{animation:none;width:auto;display:block}
+  .tldr-set{flex-wrap:wrap;justify-content:center;padding:8px 10px;row-gap:3px}
+  .tldr-set~.tldr-set{display:none}
+  .tldr-set span{padding:0 10px}
+  .tldr-set svg:last-child{display:none}
+}
 .nav{
-  position:fixed;left:0;right:0;top:0;z-index:50;
+  position:fixed;left:0;right:0;top:var(--bar,34px);z-index:50;
   height:calc(86px*var(--n));padding:0 calc(40px*var(--n));
   display:flex;align-items:center;justify-content:flex-end;pointer-events:none;
 }
@@ -627,16 +651,10 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 .cr-detail{position:absolute;left:0;right:0;bottom:calc(26px*var(--n));z-index:2;text-align:center;padding:0 16px}
 .cr-d.swap{animation:crSwap .4s var(--eo) both}
 @keyframes crSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cr-d1{font-size:max(17px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.25;color:#F1ECEA}
-.cr-d2{font-size:max(12px,calc(14px*var(--n)));font-weight:400;line-height:1.4;color:#8C8F9A;margin-top:calc(6px*var(--n))}
-.cr-d3{font-size:max(13px,calc(15px*var(--n)));font-weight:400;line-height:1.4;color:#C9C5C6;margin-top:calc(4px*var(--n))}
-.cr-legend{
-  display:flex;justify-content:center;gap:calc(18px*var(--n));margin-top:calc(16px*var(--n));
-  font-size:max(11px,calc(12px*var(--n)));font-weight:400;line-height:1.2;color:#8C8F9A;
-}
-.cr-legend span{display:inline-flex;align-items:center;gap:.5em}
-.cr-legend i{display:block;width:8px;height:8px;border-radius:50%;background:#F1ECEA}
-.cr-legend i.ring{background:#111111;border:1.5px solid #F1ECEA}
+.cr-d1{font-size:max(18px,calc(24px*var(--n)));font-weight:700;letter-spacing:-.025em;line-height:1.2;color:#FFFFFF}
+.cr-d2{font-size:max(12px,calc(14px*var(--n)));font-weight:400;line-height:1.4;color:#8C8F9A;margin-top:calc(8px*var(--n))}
+.cr-d2 b{font-weight:600;color:#E4DFDD}
+.cr-d3{font-size:max(13px,calc(15px*var(--n)));font-weight:300;line-height:1.45;color:#B4B1B3;margin-top:calc(10px*var(--n))}
 /* narrow screens: the arc becomes a strip that scrolls sideways, with the detail lines under it */
 #career.strip .cr-arc{height:auto}
 #career.strip .cr-scroll{
@@ -769,6 +787,11 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   </symbol>
 </svg>
 
+<aside class="tldr" aria-label="In short">
+  <p class="sr">Yasser Bodiat. Design Lead for Auto&amp;General, Dialdirect, Budget Insurance and First For Women.</p>
+  <button class="tldr-btn" type="button" aria-pressed="false" aria-label="Pause the moving banner"><span class="tldr-track" aria-hidden="true"></span></button>
+</aside>
+
 <nav class="nav" aria-label="Primary">
   <div class="links">
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
@@ -893,7 +916,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
     <div class="cr-fade" aria-hidden="true"></div>
     <div class="cr-detail">
       <div class="cr-d" aria-live="polite"><p class="cr-d1"></p><p class="cr-d2"></p><p class="cr-d3"></p></div>
-      <p class="cr-legend" aria-hidden="true"><span><i></i>Work</span><span><i class="ring"></i>Study</span></p>
     </div>
   </div>
 </section>
@@ -1010,6 +1032,29 @@ const smooth = finePointer && !reduced;
 
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
+/* ───────────── TL;DR strip ───────────── */
+// the items run in a loop: enough copies to fill the screen, twice over, sliding left by half their width
+const TLDR = ['Yasser Bodiat', 'Design Lead for Auto&General', 'Dialdirect', 'Budget Insurance', 'First For Women'];
+const tldr = $('.tldr'), tldrBtn = $('.tldr-btn'), tldrTrack = $('.tldr-track');
+const tldrSet = '<span class="tldr-set">' + TLDR.map(t => `<span>${t.replace(/&/g, '&amp;')}</span><svg><use href="#spark"/></svg>`).join('') + '</span>';
+let tldrN = 0;
+function tldrFit() {
+  if (!tldrN) tldrTrack.innerHTML = tldrSet;
+  const one = tldrTrack.firstElementChild.offsetWidth || 600;
+  const n = reduced ? 1 : 2 * Math.max(1, Math.ceil((root.clientWidth || innerWidth) / one));
+  if (n !== tldrN) { tldrN = n; tldrTrack.innerHTML = tldrSet.repeat(n); }
+  tldrTrack.style.setProperty('--tdur', (one * n / 2 / 45).toFixed(1) + 's');      // about 45px a second
+  root.style.setProperty('--bar', tldr.offsetHeight + 'px');                         // the nav starts below the strip
+}
+if (reduced) tldrBtn.disabled = true;               // nothing moves, so there is nothing to pause
+else tldrBtn.addEventListener('click', () => {
+  const on = tldrBtn.getAttribute('aria-pressed') !== 'true';
+  tldrBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  tldrBtn.setAttribute('aria-label', on ? 'Play the moving banner' : 'Pause the moving banner');
+});
+tldrFit();
+addEventListener('resize', tldrFit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(tldrFit);
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
 const heroSub = $('.hero-sub'), heroGo = $('.hero-go'), film = $('.hero-film');
 const processEl = $('.process'), cardsEl = $('.cards');
@@ -1713,10 +1758,10 @@ const crD = $('.cr-d'), crLines = $$('p', crD);
     sp += `<circle cx="${(700 + rx * Math.cos(a)).toFixed(1)}" cy="${(430 + ry * Math.sin(a)).toFixed(1)}" r="${(.5 + rnd() * 1.5).toFixed(2)}" fill="#F2F7F6" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`;
   }
   $('#cr-sparks').innerHTML = sp;
-  $('#cr-nodes').innerHTML = CR_ITEMS.map(([kind], i) => {
+  $('#cr-nodes').innerHTML = CR_ITEMS.map((it, i) => {
     const x = 150 + i * 220, y = (430 - 200 * Math.sqrt(1 - Math.pow((x - 700) / 860, 2))).toFixed(1);
     return `<g class="cr-n"><circle class="cr-halo" cx="${x}" cy="${y}" r="14" fill="#C3B3A1" filter="url(#cr-soft)"/>`
-      + `<circle class="cr-core" cx="${x}" cy="${y}" r="4" ${kind === 'work' ? 'fill="#F1ECEA"' : 'fill="#111111" stroke="#F1ECEA" stroke-width="1.5"'}/></g>`;
+      + `<circle class="cr-core" cx="${x}" cy="${y}" r="4" fill="#F1ECEA"/></g>`;
   }).join('');
   crLabels.innerHTML = CR_ITEMS.map(it =>
     `<div class="cr-l"><span class="cr-stem"></span><button class="cr-b" type="button" aria-pressed="false">${it[1]}</button></div>`).join('');
@@ -1753,6 +1798,13 @@ function crSet(i, byUser) {
   crLs.forEach((el, j) => el.classList.toggle('act', j === i));
   crBtns.forEach((el, j) => el.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
   crLines.forEach((el, k) => { el.textContent = CR_ITEMS[i][k + 2]; });
+  // meta line: the place in a heavier weight, the dates left quiet
+  const meta = CR_ITEMS[i][3], cut = meta.lastIndexOf(' · ');
+  if (cut > 0) {
+    const b = document.createElement('b');
+    b.textContent = meta.slice(0, cut);
+    crLines[1].replaceChildren(b, meta.slice(cut));
+  }
   crD.classList.remove('swap'); void crD.offsetWidth; crD.classList.add('swap');
   crCentre(true);
 }
