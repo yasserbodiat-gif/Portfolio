@@ -246,16 +246,16 @@ body.m .tr p{max-width:none}
   grid-template-rows:1fr auto;
 }
 .q-tile{
-  grid-row:1 / 3;align-self:start;width:100%;aspect-ratio:1;border-radius:calc(12px*var(--n));
+  grid-row:1;align-self:start;width:100%;aspect-ratio:1;border-radius:calc(12px*var(--n));
   position:relative;overflow:hidden;background-color:#EFCEBE;color:var(--ink);transition:background-color .45s linear;
 }
 .q-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .q-live{min-width:0}
 .q-quote{font-size:max(14px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
-.q-ctl{min-width:0;padding-top:calc(12px*var(--n))}
+.q-ctl{grid-column:1 / 3;min-width:0;padding-top:calc(12px*var(--n))}      /* the dots sit centred along the bottom of the card */
 /* three dots: the filled one is the quote on show. Each is a button, so a quote can also be picked */
-.q-dots{display:flex;gap:2px;margin:0 0 -8px -9px}
+.q-dots{display:flex;justify-content:center;gap:2px;margin:0 0 -8px}
 .q-dots button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%}
 .q-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s linear}
 .q-dots button[aria-current="true"]::before{opacity:1}
