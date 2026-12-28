@@ -173,11 +173,12 @@ body.dark-nav .nav .btn:hover{background:var(--sparkle)}
 .hero-go:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @keyframes goBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--bg)}      /* the tallest the screen gets, so nothing shows under it when a phone's browser bars slide away; what must stay in view is laid out in the shortest (svh) */
+.lv{position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}      /* measures that tallest screen for the script */
 
 /* Process block */
-.process{position:absolute;left:0;right:0;top:20%;z-index:4;padding:0 16px;text-align:center;opacity:0;visibility:hidden}
-body.m .process{top:17%}
+.process{position:absolute;left:0;right:0;top:20%;top:20svh;z-index:4;padding:0 16px;text-align:center;opacity:0;visibility:hidden}
+body.m .process{top:17%;top:17svh}
 .process h2{font-size:var(--pfs);font-weight:500;line-height:1.12;letter-spacing:-.03em}
 .process .g{color:var(--muted)}
 .process .w{
@@ -340,7 +341,7 @@ body.m .process{top:17%}
 .sky-video.play::before{animation-play-state:running}
 @keyframes drift{to{transform:translate3d(-50%,0,0)}}
 /* About me (inside the sky panel) */
-.about{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.about{position:absolute;left:0;right:0;top:0;height:100%;height:100svh;z-index:2;display:flex;align-items:center;justify-content:center}
 .ab-block{
   position:relative;width:100%;max-width:calc(1200px*var(--n));padding:0 calc(60px*var(--n));
   display:grid;grid-template-columns:1.1fr .9fr;gap:calc(100px*var(--n));align-items:start;
@@ -784,6 +785,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 <main id="top">
 <section id="story">
   <div class="stage">
+    <div class="lv" aria-hidden="true"></div>
     <canvas class="hero-film" width="1600" height="900" aria-hidden="true"></canvas>
     <header class="hero">
       <h1 class="headline" aria-label="Yasser Bodiat, Design Lead"><span aria-hidden="true">YASSER BODIAT</span></h1>
@@ -1043,6 +1045,7 @@ const deep = $('#deep');
 const fHead = $('.f-head'), cHead = $('.c-head'), faqRows = $$('.faq-row');
 const career = $('#career');
 const themeMeta = $('meta[name="theme-color"]');
+const lvProbe = $('.lv');
 const navLinks = $$('.links a');
 navLinks.forEach((a, i) => a.style.setProperty('--i', i));
 $$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
@@ -1251,7 +1254,7 @@ const LIVE_P0 = .235, LIVE_P1 = .62;      // the wheel is formed and on screen
 const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 
 /* ───────────── layout / scaling ───────────── */
-let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, navH = 86;
+let W = 0, H = 0, HL = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
 let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [];
 let careerTop = 0, careerOn = false;
@@ -1278,7 +1281,8 @@ function wheelRot(p) {
 
 function layout() {
   W = root.clientWidth || innerWidth;
-  H = hero.offsetHeight || innerHeight;
+  H = hero.offsetHeight || innerHeight;      // the shortest the screen gets (a phone's browser bars showing): everything that must be seen fits in this
+  HL = Math.max(H, lvProbe.offsetHeight || 0);      // the tallest it gets (bars away): the pinned stage and its backdrops fill this
   mobile = W < 820 && W < H * 1.1;
   body.classList.toggle('m', mobile);
   u = Math.min(W / 1440, H / 800);
@@ -1295,14 +1299,14 @@ function layout() {
 
   // hero film: covers the screen where it can; on tall screens it shows half its width (the arch is the middle third)
   // and sits on the bottom edge, with its sky melting into the page above it
-  const fw = Math.max(W, Math.min(H * 16 / 9, 2 * W)), fh = fw * 9 / 16;
+  const fw = Math.max(W, Math.min(HL * 16 / 9, 2 * W)), fh = fw * 9 / 16;
   // wider than the film: it slides up to leave sand under the man's feet (89% down the picture) for the scroll cue,
   // but never loses more than a tenth off the top, where the arch ends
   const goS = heroGo.offsetHeight, goRoom = goS + 22;
-  const ft = fh <= H ? H - fh : Math.max(H - fh, -.1 * fh, Math.min(0, H - goRoom - fh * .89));
+  const ft = fh <= HL ? HL - fh : Math.max(HL - fh, -.1 * fh, Math.min(0, H - goRoom - fh * .89));
   film.style.width = fw.toFixed(1) + 'px'; film.style.height = fh.toFixed(1) + 'px';
   film.style.left = ((W - fw) / 2).toFixed(1) + 'px'; film.style.top = ft.toFixed(1) + 'px';
-  film.classList.toggle('fade', fh < H - 1);
+  film.classList.toggle('fade', fh < HL - 1);
   // the name and sub-line share the sky, from the nav down to the film's horizon; the name spans about 69% of a wide screen
   const horizon = ft + fh * .5, skyH = horizon - navH;
   const hs = $('span', headline), nameW = hs.offsetWidth / (parseFloat(getComputedStyle(headline).fontSize) || 1);      // width per 1px of font size
@@ -1310,7 +1314,7 @@ function layout() {
   set('--hfs', hfs.toFixed(2) + 'px');
   set('--hy', (navH + skyH * (mobile ? .36 : .5)).toFixed(1) + 'px');
   // scroll cue: on the sand under the man's feet where the film fills the screen; on tall screens, under the sub-line
-  const subB = heroSub.offsetTop + heroSub.offsetHeight, onSand = fh >= H - 1;
+  const subB = heroSub.offsetTop + heroSub.offsetHeight, onSand = fh >= HL - 1;
   heroGo.classList.toggle('sand', onSand);
   heroGo.style.top = (onSand ? Math.min(ft + fh * .89 + 10, H - goS - 10) : Math.max(subB + 12, Math.min(subB + 48 * n, horizon - goS - 12))).toFixed(1) + 'px';
 
@@ -1320,7 +1324,7 @@ function layout() {
   abBlock.style.transformOrigin = `${ax.toFixed(2)}px ${ay.toFixed(2)}px`;
   // past this scale the card already covers the whole screen, so growing it further only costs frames
   const acx = abBlock.offsetLeft + ax, acy = abBlock.offsetTop + ay, ar = parseFloat(getComputedStyle(abStat).borderRadius) || 0;
-  abMax = 1.1 * Math.max(Math.max(acx, W - acx) / Math.max(1, abStat.offsetWidth / 2 - ar), Math.max(acy, H - acy) / Math.max(1, abStat.offsetHeight / 2 - ar));
+  abMax = 1.1 * Math.max(Math.max(acx, W - acx) / Math.max(1, abStat.offsetWidth / 2 - ar), Math.max(acy, HL - acy) / Math.max(1, abStat.offsetHeight / 2 - ar));
 
   crLayout();
   measureSections();
@@ -1334,7 +1338,7 @@ function layout() {
 }
 let snapCards = true, filmLen = 0;
 // page position of story progress p (the story starts once the hero film has played)
-const pY = p => storyTop + filmLen + p * (storyH - H - filmLen);
+const pY = p => storyTop + filmLen + p * (storyH - HL - filmLen);
 function measureSections() {
   const r = story.getBoundingClientRect(), m = manifesto.getBoundingClientRect();
   storyTop = r.top + scrollY; storyH = r.height;
@@ -1363,7 +1367,7 @@ function cardTarget(i, p) {
   if (p >= .24 || wp[4] <= 0) return wp;
   const d = Math.abs((i + 6) % NC - 6);
   const raw = seg(p, .09 + d * .025, .17 + d * .025), e = backOut(raw);
-  return [wp[0], lerp(H + cw * 1.2, wp[1], e), wp[2] + 8 * (1 - e), wp[3], raw > 0 ? wp[4] : 0];
+  return [wp[0], lerp(HL + cw * 1.2, wp[1], e), wp[2] + 8 * (1 - e), wp[3], raw > 0 ? wp[4] : 0];
 }
 
 /* ───────────── "portfolio in progress" note ───────────── */
@@ -1505,7 +1509,7 @@ function frame(now) {
 
   // hero film: the scroll steps through the stills across the whole 300vh
   const v = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, filmLen));
-  const p = reduced ? 0 : clamp((sy - storyTop - filmLen) / Math.max(1, storyH - H - filmLen));
+  const p = reduced ? 0 : clamp((sy - storyTop - filmLen) / Math.max(1, storyH - HL - filmLen));
   filmGoal = v * (FILM_N - 1);
   filmDraw(dt);
   // over its last 15% the film leans in and clears for the cards
