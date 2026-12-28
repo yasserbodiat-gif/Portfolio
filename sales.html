@@ -254,15 +254,11 @@ body.m .tr p{max-width:none}
 .q-quote{font-size:max(14px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
 .q-ctl{min-width:0;padding-top:calc(12px*var(--n))}
-.q-prog{display:flex;align-items:center;gap:12px}
-.q-rail{position:relative;flex:1;height:2px;border-radius:2px;background:var(--trk);overflow:hidden}
-.q-fill{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
-.q-count{font-size:max(12px,calc(13px*var(--n)));font-weight:400;color:var(--c-mut);font-variant-numeric:tabular-nums}
-.q-btns{display:flex;gap:4px;margin:6px 0 -6px -9px}
-.q-btns button{width:max(38px,calc(36px*var(--n)));height:max(38px,calc(36px*var(--n)));display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink)}
-.q-btns svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)))}
-.q-btns .i-play,.q-btns .held .i-pause{display:none}
-.q-btns .held .i-play{display:block}
+/* three dots: the filled one is the quote on show. Each is a button, so a quote can also be picked */
+.q-dots{display:flex;gap:2px;margin:0 0 -8px -9px}
+.q-dots button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.q-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s linear}
+.q-dots button[aria-current="true"]::before{opacity:1}
 .stack .q-body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px 14px;margin-top:14px}
 .stack .q-live{display:contents}
 .stack .q-quote{grid-column:1 / 3;grid-row:1;font-size:max(16px,calc(18px*var(--n)))}
@@ -632,7 +628,7 @@ body.m .iv-bar .t{grid-column:1 / 3;grid-row:2}
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
   .gt img,.gt-cap,.lb,.lb-img,.sy-tile,.sy-tile span{transition:none}
@@ -647,8 +643,6 @@ body.m .iv-bar .t{grid-column:1 / 3;grid-row:2}
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.6 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.5 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 16 16"><rect x="3.2" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/><rect x="9.4" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M13 3.3v9.4a.5.5 0 0 1-.8.4L6 8.4a.5.5 0 0 1 0-.8l6.2-4.7a.5.5 0 0 1 .8.4z" fill="currentColor"/><path d="M3.6 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-next" viewBox="0 0 16 16"><path d="M3 3.3v9.4a.5.5 0 0 0 .8.4L10 8.4a.5.5 0 0 0 0-.8L3.8 2.9a.5.5 0 0 0-.8.4z" fill="currentColor"/><path d="M12.4 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2.2"/><path d="M2.3 6.9h11.4M5.4 1.8v2.8M10.6 1.8v2.8"/></symbol>
   <symbol id="i-quote" viewBox="0 0 16 16"><path d="M6.6 4.2C4.3 5 3 6.8 3 9.4v2.4h3.6V8.6H5M13 4.2c-2.3.8-3.6 2.6-3.6 5.2v2.4H13V8.6h-1.6"/></symbol>
   <symbol id="i-rise" viewBox="0 0 16 16"><path d="M2.3 11.6 6 7.9l2.5 2.5 5-5M10 5.2h3.6v3.6"/></symbol>
@@ -793,11 +787,10 @@ body.m .iv-bar .t{grid-column:1 / 3;grid-row:2}
               <p class="q-who">Senior Product Owner, Sales</p>
             </div>
             <div class="q-ctl">
-              <div class="q-prog"><div class="q-rail" aria-hidden="true"><div class="q-fill"></div></div><span class="q-count" aria-hidden="true">1 / 3</span></div>
-              <div class="q-btns">
-                <button type="button" class="q-prev" aria-label="Previous quote"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-                <button type="button" class="q-hold" aria-label="Pause quotes"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-                <button type="button" class="q-next" aria-label="Next quote"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+              <div class="q-dots" role="group" aria-label="Quotes">
+                <button type="button" aria-label="Quote 1 of 3" aria-current="true"></button>
+                <button type="button" aria-label="Quote 2 of 3"></button>
+                <button type="button" aria-label="Quote 3 of 3"></button>
               </div>
             </div>
           </div>
@@ -1275,30 +1268,23 @@ setPhase(ph, false); tPos(ph / TN, false);
 
 /* ───────────── card 2: what they said (player) ───────────── */
 const c2 = C[1], qTile = $('.q-tile'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
-const qFill = $('.q-fill'), qCount = $('.q-count'), qHoldBtn = $('.q-hold');
+const qDots = $$('.q-dots button');
 const Q_MS = 6000;
-let qi = 0, qT = 0, qUser = reduced, qHover = false, qFocus = false, qVis = false;
+let qi = 0, qT = 0, qHover = false, qFocus = false, qVis = false;
 function setQuote(i, manual) {
   qi = (i + QUOTES.length) % QUOTES.length; qT = 0;
   const q = QUOTES[qi];
   qLive.setAttribute('aria-live', manual ? 'polite' : 'off');      // quiet while it advances by itself
   qTile.style.backgroundColor = q.color;
   qQuote.textContent = q.quote; qWho.textContent = q.who;
-  qCount.textContent = `${qi + 1} / ${QUOTES.length}`;
+  qDots.forEach((d, j) => { if (j === qi) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   rise(qQuote, 500); rise(qWho, 500);
 }
-function qHoldUI() {
-  qHoldBtn.classList.toggle('held', qUser);
-  qHoldBtn.setAttribute('aria-label', qUser ? 'Play quotes' : 'Pause quotes');
-}
-$('.q-prev').addEventListener('click', () => setQuote(qi - 1, true));
-$('.q-next').addEventListener('click', () => setQuote(qi + 1, true));
-qHoldBtn.addEventListener('click', () => { qUser = !qUser; qHoldUI(); });
+qDots.forEach((d, j) => d.addEventListener('click', () => { if (j !== qi) setQuote(j, true); }));
 c2.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') qHover = true; });
 c2.addEventListener('pointerleave', () => { qHover = false; });
 c2.addEventListener('focusin', e => { let v = true; try { v = e.target.matches(':focus-visible'); } catch (_) {} qFocus = v; });
 c2.addEventListener('focusout', () => { qFocus = false; });
-qHoldUI();
 
 /* ───────────── card 3: at a glance (segmented control) ───────────── */
 const gFig = $('.g-num'), gSr = $('.g-sr');
@@ -1477,12 +1463,11 @@ function frame(now) {
   vUpdate(dt);
   const talking = vPlaying();                       // cards 2 and 6 hold while the voice note plays
 
-  // card 2: the rail fills over 6 s, then the next quote
-  if (!(qUser || qHover || qFocus || !qVis || talking)) {
+  // card 2: the next quote every 6 s; it holds while the card is hovered or focused, and never moves by itself under reduced motion
+  if (!(reduced || qHover || qFocus || !qVis || talking)) {
     qT += dt;
     if (qT >= Q_MS) setQuote(qi + 1, false);
   }
-  qFill.style.transform = `scaleX(${(qT / Q_MS).toFixed(4)})`;
 
   // card 3: count up, the first time it is seen (after its entry) and on every switch
   if (gPending && entered && (reduced || now >= enteredAt + (+C[2].dataset.delay || 0) + 150)) {
