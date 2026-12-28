@@ -350,7 +350,7 @@ body.m .process{top:17%;top:17svh}
 .ab-left,.ab-right{min-width:0}
 .ab-right{position:relative}
 .ab-label{
-  font-size:max(11px,calc(11px*var(--n)));font-weight:700;text-transform:uppercase;letter-spacing:.2em;line-height:1.2;
+  font-size:max(11px,calc(14px*var(--n)));font-weight:500;text-transform:uppercase;letter-spacing:.12em;line-height:1.2;
   color:#5B5A62;margin-bottom:calc(40px*var(--n));
 }
 .ab-h{
@@ -580,11 +580,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 #career{position:relative;background:var(--deep);color:var(--paper);color-scheme:dark;padding-top:calc(140px*var(--n))}
 #career ::selection{background:var(--dsand);color:#111111}
 .cr-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;margin-bottom:calc(96px*var(--n))}
-.cr-chip{
-  display:inline-block;white-space:nowrap;background:rgba(241,236,234,.1);color:var(--paper);
-  font-size:max(12px,calc(14px*var(--n)));font-weight:500;line-height:1.2;
-  padding:calc(7px*var(--n)) calc(14px*var(--n));border-radius:calc(8px*var(--n));
-}
 .cr-h{margin-top:calc(24px*var(--n))}
 .cr-arc{position:relative;overflow:hidden;height:clamp(300px,30vw,420px);opacity:0;transition:opacity .8s var(--eo)}
 #career.on .cr-arc{opacity:1}
@@ -864,7 +859,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 
 <section id="career" aria-labelledby="cr-h">
   <div class="cr-head">
-    <span class="cr-chip rv">Career and studies</span>
+    <p class="eyebrow rv">Career and studies</p>
     <h2 class="zh cr-h" id="cr-h" aria-label="Where I've worked. And what I studied.">
       <span class="row" aria-hidden="true"><span class="w">Where</span> <span class="w">I've</span> <span class="w">worked.</span></span>
       <span class="row g" aria-hidden="true"><span class="w">And</span> <span class="w">what</span> <span class="w">I</span> <span class="w">studied.</span></span>
