@@ -256,15 +256,11 @@ body.m .tr p{max-width:none}
 .q-quote{font-size:max(14px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
 .q-ctl{min-width:0;padding-top:calc(12px*var(--n))}
-.q-prog{display:flex;align-items:center;gap:12px}
-.q-rail{position:relative;flex:1;height:2px;border-radius:2px;background:var(--trk);overflow:hidden}
-.q-fill{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
-.q-count{font-size:max(12px,calc(13px*var(--n)));font-weight:400;color:var(--c-mut);font-variant-numeric:tabular-nums}
-.q-btns{display:flex;gap:4px;margin:6px 0 -6px -9px}
-.q-btns button{width:max(38px,calc(36px*var(--n)));height:max(38px,calc(36px*var(--n)));display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink)}
-.q-btns svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)))}
-.q-btns .i-play,.q-btns .held .i-pause{display:none}
-.q-btns .held .i-play{display:block}
+/* three dots: the filled one is the quote on show. Each is a button, so a quote can also be picked */
+.q-dots{display:flex;gap:2px;margin:0 0 -8px -9px}
+.q-dots button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.q-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s linear}
+.q-dots button[aria-current="true"]::before{opacity:1}
 .stack .q-body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px 14px;margin-top:14px}
 .stack .q-live{display:contents}
 .stack .q-quote{grid-column:1 / 3;grid-row:1;font-size:max(16px,calc(18px*var(--n)))}
@@ -367,11 +363,12 @@ body.m .tr p{max-width:none}
 body.m #long{padding:0 16px 64px}
 .long-wrap{max-width:calc(1180px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1)}
 .long-in{
-  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  display:flex;justify-content:flex-end;align-items:baseline;gap:16px;flex-wrap:wrap;
   font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);
 }
 .long-in a{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:38px}
 .long-in a:hover{color:var(--ink)}
+body.m .long-in{justify-content:flex-start}
 
 /* ───────────── Gallery ───────────── */
 #gallery{padding:calc(48px*var(--n)) 0 calc(72px*var(--n));--c-sub:var(--subg);--c-trk:var(--trk)}
@@ -414,17 +411,15 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 .sy-intro{font-size:max(15px,calc(17px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;max-width:calc(620px*var(--n));margin-top:calc(14px*var(--n))}
 .sy-card{background:var(--card);border:1px solid var(--card-line);border-radius:calc(20px*var(--n));box-shadow:var(--card-shadow);text-align:left}
 /* the system: a simplified page builder for one brand. A sample of 10 blocks, one page of up to 6, and the five themes */
-.bx{
-  width:100%;margin-top:calc(44px*var(--n));display:grid;
-  grid-template-columns:max(190px,calc(230px*var(--n))) minmax(0,1fr) max(190px,calc(260px*var(--n)));
-  gap:calc(32px*var(--n));align-items:start;text-align:left;
-}
+.bx{width:100%;margin-top:calc(44px*var(--n));display:flex;flex-direction:column;gap:calc(24px*var(--n));text-align:left}
 #system .bx .lab{align-self:flex-start}
-.bx-lib{padding:calc(18px*var(--n));display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.bx-pick,.bx-theme{width:100%;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.bx-theme{margin-top:calc(22px*var(--n))}
+/* the block types and the themes: one bar across the top */
+.bx-lib{padding:calc(18px*var(--n)) calc(20px*var(--n));display:flex;align-items:flex-start;gap:calc(28px*var(--n));min-width:0}
+.bx-pick,.bx-theme{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bx-pick{flex:1 1 0}
+.bx-theme{flex:none;width:max(190px,calc(230px*var(--n)));padding-left:calc(28px*var(--n));border-left:1px solid rgba(31,36,48,.1)}
 .bx-note{font-size:12px;font-weight:400;color:var(--muted-s);line-height:1.35;margin-top:calc(8px*var(--n))}
-.bx-chips{display:grid;grid-template-columns:1fr 1fr;gap:calc(8px*var(--n));width:100%;margin-top:calc(12px*var(--n))}
+.bx-chips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:calc(8px*var(--n));width:100%;margin-top:calc(12px*var(--n))}
 .bx-chip{
   height:max(36px,calc(38px*var(--n)));border-radius:calc(10px*var(--n));background-color:#FFFFFF;border:1px solid rgba(31,36,48,.08);
   font-size:max(12px,calc(13px*var(--n)));font-weight:600;letter-spacing:.06em;color:var(--subg);cursor:grab;touch-action:none;
@@ -439,7 +434,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
   width:72px;height:40px;margin:-20px 0 0 -36px;border-radius:10px;background:var(--ink);color:#FFFFFF;
   font-size:13px;font-weight:600;letter-spacing:.06em;box-shadow:0 10px 24px rgba(31,36,48,.28);
 }
-.bx-sws{display:flex;gap:calc(8px*var(--n));width:100%;margin-top:calc(14px*var(--n))}
+.bx-sws{display:flex;gap:calc(8px*var(--n));width:100%;margin-top:calc(12px*var(--n))}
 .bx-sw{
   position:relative;flex:1 1 0;max-width:32px;height:24px;border-radius:7px;background-color:var(--sw);
   box-shadow:inset 0 0 0 1px rgba(31,36,48,.14);transition:box-shadow .25s var(--inout),opacity .25s linear;
@@ -447,8 +442,8 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 .bx-sw::after{content:"";position:absolute;inset:-8px -4px}      /* a taller hit area */
 .bx-sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(31,36,48,.14),0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .bx-sw:disabled{opacity:.4;cursor:default}
-.bx-tname{font-size:12px;font-weight:400;color:var(--subg);line-height:1.35;margin-top:calc(12px*var(--n));min-height:1.35em}
-.bx-reset{font-size:12px;font-weight:400;color:var(--muted-s);min-height:34px;margin-top:calc(4px*var(--n));text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.bx-tname{font-size:12px;font-weight:400;color:var(--subg);line-height:1.35;margin-top:calc(10px*var(--n));min-height:1.35em}
+.bx-reset{font-size:12px;font-weight:400;color:var(--muted-s);min-height:28px;margin-top:0;text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
 .bx-reset:hover{color:var(--ink)}
 /* the page */
 .bx-main{min-width:0}
@@ -484,11 +479,10 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 }
 .bx-canvas.over .bx-drop{border-color:var(--ink);background-color:rgba(31,36,48,.04)}
 .bx-mark{flex:none;height:4px;margin:-2px 0;border-radius:9px;background:var(--accent)}
-/* what this is, and the stat */
-.bx-side{min-width:0;padding-top:calc(28px*var(--n))}
-.bx-about{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;margin-top:calc(12px*var(--n))}
+/* what this is, and the stat: a simple write-up under the page */
+.bx-side{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) max(240px,calc(340px*var(--n)));gap:calc(48px*var(--n));align-items:start;padding:calc(8px*var(--n)) calc(4px*var(--n)) 0}
+.bx-about{font-size:max(15px,calc(17px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;margin-top:calc(12px*var(--n));max-width:calc(620px*var(--n))}
 .bx-about b{font-weight:500;color:var(--ink)}
-.bx-stat{margin-top:calc(28px*var(--n));padding-top:calc(22px*var(--n));border-top:1px solid rgba(31,36,48,.1)}
 .bx-stat b{display:block;font-size:max(26px,calc(30px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.15;color:var(--ink);white-space:nowrap}
 .bx-stat span{display:block;font-size:13px;font-weight:400;color:var(--subg);line-height:1.4;margin-top:.35em}
 /* wireframe parts, drawn in the theme's ink */
@@ -513,18 +507,13 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 .wq{display:flex;align-items:center;gap:12px}
 .wq .wl{flex:1 1 0;width:auto}
 .wc{flex:none;width:7px;height:7px;margin:-3px 4px 0 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.55}
-/* mid widths: the note and stat move under the page */
-@media (max-width:1099px){
-  .bx{grid-template-columns:max(190px,calc(230px*var(--n))) minmax(0,1fr)}
-  .bx-side{grid-column:2;padding-top:0}
-}
-/* narrow screens: no card wrapper; blocks, then the page, then the themes */
-.bxm .bx{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
-.bxm .bx-lib{display:contents}
-.bxm .bx-pick{order:1}
-.bxm .bx-main{order:2}
-.bxm .bx-theme{order:3;margin-top:0}
-.bxm .bx-side{order:4;grid-column:auto;padding-top:4px}
+/* narrow screens: no card wrapper, everything in one column */
+.bxm .bx{gap:20px;margin-top:28px}
+.bxm .bx-lib{flex-direction:column;gap:18px;background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+.bxm .bx-pick,.bxm .bx-theme{flex:none;width:100%}
+.bxm .bx-theme{padding-left:0;border-left:0}
+.bxm .bx-side{grid-template-columns:minmax(0,1fr);gap:22px;padding:0}
+.bxm .bx-about{max-width:none}
 .bxm .bx-chips{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
 .bxm .bx-chip{height:40px;border-radius:10px;font-size:12px;letter-spacing:.04em}
 .bxm .bx-sws{gap:10px;margin-top:12px}
@@ -766,7 +755,7 @@ body.m .tk-a .tk-bar>span{padding:0}
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-dots button::before,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw,.g-mini>.in{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
   .gt img,.gt-cap,.lb,.lb-img,.bx-chip,.bx-sw,.bx-canvas,.bx-drop,.cb,.wb{transition:none}
@@ -781,8 +770,6 @@ body.m .tk-a .tk-bar>span{padding:0}
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.6 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.5 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 16 16"><rect x="3.2" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/><rect x="9.4" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M13 3.3v9.4a.5.5 0 0 1-.8.4L6 8.4a.5.5 0 0 1 0-.8l6.2-4.7a.5.5 0 0 1 .8.4z" fill="currentColor"/><path d="M3.6 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-next" viewBox="0 0 16 16"><path d="M3 3.3v9.4a.5.5 0 0 0 .8.4L10 8.4a.5.5 0 0 0 0-.8L3.8 2.9a.5.5 0 0 0-.8.4z" fill="currentColor"/><path d="M12.4 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2.2"/><path d="M2.3 6.9h11.4M5.4 1.8v2.8M10.6 1.8v2.8"/></symbol>
   <symbol id="i-quote" viewBox="0 0 16 16"><path d="M6.6 4.2C4.3 5 3 6.8 3 9.4v2.4h3.6V8.6H5M13 4.2c-2.3.8-3.6 2.6-3.6 5.2v2.4H13V8.6h-1.6"/></symbol>
   <symbol id="i-rise" viewBox="0 0 16 16"><path d="M2.3 11.6 6 7.9l2.5 2.5 5-5M10 5.2h3.6v3.6"/></symbol>
@@ -920,17 +907,16 @@ body.m .tk-a .tk-bar>span{padding:0}
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>What they said</h2>
           <div class="q-body">
             <!-- [[IMG-Q: block library or live page detail | 1:1]] -->
-            <div class="q-tile slot"><img src="assets/blocks-quote.jpg" width="800" height="800" alt="A close-up of the 100 Blocks library." decoding="async"><span class="slot-id" aria-hidden="true">IMG-Q</span></div>
+            <div class="q-tile slot"><img src="assets/blocks-quote.jpg" width="800" height="800" alt="A laptop seen from above, surrounded by website pages built from the same blocks." decoding="async"><span class="slot-id" aria-hidden="true">IMG-Q</span></div>
             <div class="q-live" aria-live="off">
               <p class="q-quote">“Well researched and considered, not shoot from the hip.”</p>
               <p class="q-who">Head of Marketing, Auto&amp;General</p>
             </div>
             <div class="q-ctl">
-              <div class="q-prog"><div class="q-rail" aria-hidden="true"><div class="q-fill"></div></div><span class="q-count" aria-hidden="true">1 / 3</span></div>
-              <div class="q-btns">
-                <button type="button" class="q-prev" aria-label="Previous quote"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-                <button type="button" class="q-hold" aria-label="Pause quotes"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-                <button type="button" class="q-next" aria-label="Next quote"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+              <div class="q-dots" role="group" aria-label="Quotes">
+                <button type="button" aria-label="Quote 1 of 3" aria-current="true"></button>
+                <button type="button" aria-label="Quote 2 of 3"></button>
+                <button type="button" aria-label="Quote 3 of 3"></button>
               </div>
             </div>
           </div>
@@ -1014,13 +1000,13 @@ body.m .tk-a .tk-bar>span{padding:0}
       <div class="g-grid">
         <!-- [[IMG-01]] to [[IMG-05]]: each tile is a placeholder until its file exists -->
         <div class="g-row g-row1">
-        <button class="gt slot" type="button" data-i="0" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-1.jpg" width="1600" height="900" alt="The 100 Blocks library in Figma on a large screen: coded block families, each shown in its colour themes." data-cap="The library · 10 block families" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-01<small>16:9</small></span><span class="gt-cap" aria-hidden="true">The library · 10 block families</span></button>
-        <button class="gt slot" type="button" data-i="1" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-2.jpg" width="1280" height="1600" alt="A hand holding a phone that shows the Auto&amp;General business insurance page." data-cap="Auto&amp;General · Business insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-02<small>4:5</small></span><span class="gt-cap" aria-hidden="true">Auto&amp;General · Business insurance</span></button>
+        <button class="gt slot" type="button" data-i="0" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-1.jpg" width="1512" height="913" alt="A laptop seen from above, surrounded by website pages designed for several insurance brands, all built from the same blocks." data-cap="One library · designed for five brands" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="slot-id" aria-hidden="true">IMG-01<small>16:9</small></span><span class="gt-cap" aria-hidden="true">One library · designed for five brands</span></button>
+        <button class="gt slot" type="button" data-i="1" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-2.jpg" width="1600" height="1066" alt="A laptop showing the Auto&amp;General car insurance page, with a callback form over the hero image." data-cap="Auto&amp;General · Car insurance" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="slot-id" aria-hidden="true">IMG-02<small>4:5</small></span><span class="gt-cap" aria-hidden="true">Auto&amp;General · Car insurance</span></button>
         </div>
         <div class="g-row g-row2">
-        <button class="gt slot" type="button" data-i="2" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-3.jpg" width="1600" height="1280" alt="A close-up of product blocks in all five colour themes: white, red, maroon, teal and cream." data-cap="One block · five themes" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-03<small>5:4</small></span><span class="gt-cap" aria-hidden="true">One block · five themes</span></button>
-        <button class="gt slot" type="button" data-i="3" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-4.jpg" width="1600" height="1280" alt="The Auto&amp;General pet insurance page with tabbed price tables, on a laptop and a phone." data-cap="Auto&amp;General · Pet insurance" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-04<small>5:4</small></span><span class="gt-cap" aria-hidden="true">Auto&amp;General · Pet insurance</span></button>
-        <button class="gt slot" type="button" data-i="4" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-5.jpg" width="1600" height="1280" alt="The master technical spec for the block library on a wall screen in an office." data-cap="The master technical spec" loading="lazy" decoding="async"><span class="slot-id" aria-hidden="true">IMG-05<small>5:4</small></span><span class="gt-cap" aria-hidden="true">The master technical spec</span></button>
+        <button class="gt slot" type="button" data-i="2" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-3.jpg" width="1600" height="1066" alt="Printed pages of the technical spec in a folder: the theme colour mapping and the anatomy of a block on desktop and mobile." data-cap="The spec · themes and block anatomy" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="slot-id" aria-hidden="true">IMG-03<small>5:4</small></span><span class="gt-cap" aria-hidden="true">The spec · themes and block anatomy</span></button>
+        <button class="gt slot" type="button" data-i="3" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-4.jpg" width="1600" height="1067" alt="A laptop showing slides from the pitch: inspiration scanning, from gaps to design patterns, and best practice in action." data-cap="The pitch · from gaps to design patterns" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="slot-id" aria-hidden="true">IMG-04<small>5:4</small></span><span class="gt-cap" aria-hidden="true">The pitch · from gaps to design patterns</span></button>
+        <button class="gt slot" type="button" data-i="4" aria-haspopup="dialog" aria-disabled="true"><img src="assets/blocks-5.jpg" width="1600" height="1072" alt="A printed page of the master technical spec, open at the section “Why we’re doing this”." data-cap="The master technical spec" loading="lazy" decoding="async" style="object-position:45% 50%"><span class="slot-id" aria-hidden="true">IMG-05<small>5:4</small></span><span class="gt-cap" aria-hidden="true">The master technical spec</span></button>
         </div>
       </div>
     </div>
@@ -1048,8 +1034,10 @@ body.m .tk-a .tk-bar>span{padding:0}
           <p class="sr bx-say" aria-live="polite"></p>
         </div>
         <div class="bx-side rs">
-          <h3 class="lab">A simplified example</h3>
-          <p class="bx-about">This shows one brand, <b>Auto&amp;General</b>. The same thinking applies to every other brand, and each has its own bespoke collection of blocks.</p>
+          <div>
+            <h3 class="lab">A simplified example</h3>
+            <p class="bx-about">This shows one brand, <b>Auto&amp;General</b>. The same thinking applies to every other brand, and each has its own bespoke collection of blocks.</p>
+          </div>
           <div class="bx-stat"><b>40 × 5 = 200</b><span>Auto&amp;General block variations from one library, before a single new design. Every block has a desktop and a mobile twin.</span></div>
         </div>
       </div>
@@ -1123,7 +1111,6 @@ body.m .tk-a .tk-bar>span{padding:0}
     </div>
     <!-- PLACEHOLDER: the long story goes here -->
     <div class="long-in">
-      <p>The full story is being written.</p>
       <a href="index.html#case-02">Back to all case studies</a>
     </div>
   </div>
@@ -1435,30 +1422,23 @@ setPhase(ph, false); tPos(ph / TN, false);
 
 /* ───────────── card 2: what they said (player) ───────────── */
 const c2 = C[1], qTile = $('.q-tile'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
-const qFill = $('.q-fill'), qCount = $('.q-count'), qHoldBtn = $('.q-hold');
+const qDots = $$('.q-dots button');
 const Q_MS = 6000;
-let qi = 0, qT = 0, qUser = reduced, qHover = false, qFocus = false, qVis = false;
+let qi = 0, qT = 0, qHover = false, qFocus = false, qVis = false;
 function setQuote(i, manual) {
   qi = (i + QUOTES.length) % QUOTES.length; qT = 0;
   const q = QUOTES[qi];
   qLive.setAttribute('aria-live', manual ? 'polite' : 'off');      // quiet while it advances by itself
   qTile.style.backgroundColor = q.color;
   qQuote.textContent = q.quote; qWho.textContent = q.who;
-  qCount.textContent = `${qi + 1} / ${QUOTES.length}`;
+  qDots.forEach((d, j) => { if (j === qi) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   rise(qQuote, 500); rise(qWho, 500);
 }
-function qHoldUI() {
-  qHoldBtn.classList.toggle('held', qUser);
-  qHoldBtn.setAttribute('aria-label', qUser ? 'Play quotes' : 'Pause quotes');
-}
-$('.q-prev').addEventListener('click', () => setQuote(qi - 1, true));
-$('.q-next').addEventListener('click', () => setQuote(qi + 1, true));
-qHoldBtn.addEventListener('click', () => { qUser = !qUser; qHoldUI(); });
+qDots.forEach((d, j) => d.addEventListener('click', () => { if (j !== qi) setQuote(j, true); }));
 c2.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') qHover = true; });
 c2.addEventListener('pointerleave', () => { qHover = false; });
 c2.addEventListener('focusin', e => { let v = true; try { v = e.target.matches(':focus-visible'); } catch (_) {} qFocus = v; });
 c2.addEventListener('focusout', () => { qFocus = false; });
-qHoldUI();
 
 /* ───────────── card 3: at a glance (segmented control) ───────────── */
 const gFig = $('.g-num'), gSr = $('.g-sr'), gCap = $('.g-cap'), gMini = $('.g-mini');
@@ -1765,7 +1745,7 @@ function bxRove(box, els, cols) {
     if (els[i + d] && !els[i + d].disabled) els[i + d].focus();
   });
 }
-bxRove(bxChips, chipEls, () => body.classList.contains('bxm') ? 5 : 2);
+bxRove(bxChips, chipEls, () => body.classList.contains('bxm') ? 5 : 10);
 bxRove(bxSws, swEls, () => 1);
 bxStart();
 $$('#system .rs').forEach((el, i) => el.style.setProperty('--d', (i * .07).toFixed(2) + 's'));
@@ -1789,12 +1769,11 @@ function frame(now) {
   vUpdate(dt);
   const talking = vPlaying();                       // cards 2 and 6 hold while the voice note plays
 
-  // card 2: the rail fills over 6 s, then the next quote
-  if (!(qUser || qHover || qFocus || !qVis || talking)) {
+  // card 2: the next quote every 6 s; it holds while the card is hovered or focused, and never moves by itself under reduced motion
+  if (!(reduced || qHover || qFocus || !qVis || talking)) {
     qT += dt;
     if (qT >= Q_MS) setQuote(qi + 1, false);
   }
-  qFill.style.transform = `scaleX(${(qT / Q_MS).toFixed(4)})`;
 
   // card 3: count up, the first time it is seen (after its entry) and on every switch
   if (gPending && entered && (reduced || now >= enteredAt + (+C[2].dataset.delay || 0) + 150)) {
